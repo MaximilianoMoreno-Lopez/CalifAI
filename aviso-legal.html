@@ -3,33 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aviso legal — CALIFAI</title>
+  <title>Aviso legal | CALIFAI</title>
   <meta name="description" content="Aviso legal de CALIFAI CONSULTING, S.L.U." />
   <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#1B2A8E" />
   <link rel="icon" type="image/svg+xml" href="assets/califai_icono_metalico.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600..700&family=Inter:wght@400..700&display=swap" rel="stylesheet" />
+  <script>document.documentElement.classList.add('js')</script>
   <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
   <header class="site-header">
     <div class="container nav">
-      <a class="nav__logo" href="index.html" aria-label="CALIFAI — inicio">
-        <img src="assets/logo-califai.svg" alt="CALIFAI" width="190" height="58" />
+      <a class="nav__logo" href="index.html" aria-label="CALIFAI, inicio">
+        <img src="assets/logo-califai.svg" alt="CALIFAI" width="780" height="240" />
       </a>
-      <nav class="nav__menu" aria-label="Navegación principal">
+      <nav class="nav__menu nav__menu--simple" aria-label="Navegación principal">
         <a class="btn btn--small" href="index.html">Volver al inicio</a>
       </nav>
     </div>
   </header>
 
-  <main class="legal">
+  <main class="legal" id="main" tabindex="-1">
     <div class="container">
-      <a class="back" href="index.html">&larr; Volver al inicio</a>
+      <a class="backlink" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Volver al inicio</a>
       <h1>Aviso legal</h1>
 
-      <p class="note"><strong>Nota:</strong> esta es una plantilla estándar orientativa. Antes de publicar, completa los datos marcados como <em>[pendiente]</em> y haz que la revise un profesional. No constituye asesoramiento jurídico.</p>
+      <p class="note">Este texto parte de una plantilla estándar y todavía no lo ha revisado un profesional. Quedan datos por completar, marcados como [pendiente]. No constituye asesoramiento jurídico.</p>
 
       <h2>1. Datos identificativos</h2>
       <p>En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se informa de los siguientes datos:</p>
@@ -38,7 +43,7 @@
         <li><strong>CIF:</strong> [pendiente]</li>
         <li><strong>Domicilio:</strong> [pendiente], Córdoba (Andalucía), España</li>
         <li><strong>Correo electrónico:</strong> hola@califai.es [pendiente]</li>
-        <li><strong>Datos registrales:</strong> [pendiente — inscripción en el Registro Mercantil]</li>
+        <li><strong>Datos registrales:</strong> [pendiente, inscripción en el Registro Mercantil]</li>
       </ul>
 
       <h2>2. Objeto</h2>
@@ -55,14 +60,16 @@
 
       <h2>6. Legislación aplicable</h2>
       <p>Las presentes condiciones se rigen por la legislación española. Para la resolución de cualquier controversia, las partes se someten a los juzgados y tribunales que correspondan conforme a derecho.</p>
+
+      <p>Última actualización: 4 de agosto de 2026. Documento pendiente de completar con los datos registrales.</p>
     </div>
   </main>
 
   <footer class="site-footer">
     <div class="container footer__bottom">
       <p>&copy; <span id="year">2026</span> CALIFAI CONSULTING, S.L.U. Todos los derechos reservados.</p>
+      <p class="footer__links"><a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Política de privacidad</a></p>
     </div>
   </footer>
-  <script src="script.js"></script>
 </body>
 </html>
