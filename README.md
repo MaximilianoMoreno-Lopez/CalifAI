@@ -79,11 +79,34 @@ son obvias. Lo que conviene saber antes de tocarlo:
   decorativos. Cualquier **texto** de acento sobre fondo claro usa `--accent-ink`, que es
   el que cumple contraste AA. No los intercambies.
 - **Componentes de página larga.** Las páginas de Avanta usan un bloque de componentes
-  propio al final del CSS: `.pagenav` (subnavegación pegajosa), `.svc` (servicio en dos
-  columnas), `.spec` (tabla que se convierte en fichas en móvil, con `data-th` en cada
-  celda), `.faq` (acordeón nativo con `<details>`), `.cal`, `.plans`, `.scope`,
-  `.glossary`, `.offer`, `.flow`, `.stats`, `.next-pages` y los avisos `.note`, `.risk`
-  y `.datum`.
+  propio al final del CSS: `.pagenav` (subnavegación pegajosa), `.gist` (el resumen de
+  arriba), `.deliver` (las tarjetas de «qué te entregamos»), `.disclose` (las secciones
+  plegables), `.spec` (tabla que se convierte en fichas en móvil, con `data-th` en cada
+  celda), `.faq`, `.cal`, `.plans`, `.scope`, `.glossary`, `.offer`, `.flow`, `.stats`,
+  `.next-pages` y los avisos `.note`, `.risk` y `.datum`.
+
+### La regla de oro de estas páginas
+
+Las páginas de especialidad siguen todas la misma estructura, y conviene mantenerla:
+
+```
+Hero            → qué resolvemos, en una frase
+.gist           → el problema y nuestra respuesta, en tres párrafos
+.deliver        → qué te entregamos: cuatro tarjetas concretas
+[una sección visible de apoyo: una tabla, un glosario…]
+.disclose       → TODO el detalle normativo, plegado
+.faq            → las preguntas de la primera llamada
+CTA
+```
+
+**El detalle técnico va siempre plegado.** La primera versión de estas páginas tenía
+hasta 36 pantallas de scroll en móvil y 24 minutos de lectura: explicaba estupendamente
+el derecho de asociaciones y no explicaba qué compra el cliente. Ahora ninguna pasa de 13
+pantallas con los plegables cerrados, y el contenido sigue entero dentro del HTML, así
+que los buscadores lo indexan igual.
+
+Si añades material técnico nuevo, va **dentro de un `<details>`**, no suelto en la página.
+La norma es la prueba, no el mensaje.
 - **Avisos.** Tres tonos y ninguno más: `.note` es informativo (crema), `.risk` es
   advertencia (rojo propio, porque el naranja de Avanta se confunde con una alerta) y
   `.datum` es dato o contexto (azul).

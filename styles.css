@@ -585,6 +585,61 @@ p.note > .note__label, p.risk > .risk__label, p.datum > .datum__label { display:
 .section--dark .cal__what b { color: #fff; }
 .section--dark .cal__what span { color: var(--on-dark-2); }
 
+/* ---------- Qué te entregamos ----------
+   Va arriba del todo en las páginas de especialidad. Es lo primero que
+   necesita entender quien llega: qué compra, no qué dice la ley. */
+.deliver { display: grid; grid-template-columns: 1fr; gap: var(--sp-3); }
+@media (min-width: 700px)  { .deliver { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1050px) { .deliver { grid-template-columns: repeat(4, 1fr); } }
+.deliver__item { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 1.4rem 1.35rem; }
+.deliver__item h3 { font-size: 1.0625rem; font-weight: 700; color: var(--navy); margin-bottom: .35rem; line-height: 1.3; }
+.deliver__item p { margin: 0; font-size: var(--fs-sm); color: var(--gray); line-height: 1.5; text-wrap: pretty; }
+.deliver__ico { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-ink); margin-bottom: .8rem; }
+.deliver__ico svg { width: 19px; height: 19px; stroke-width: 2; }
+
+/* Resumen rápido: la respuesta en veinte segundos, antes de cualquier norma */
+.gist { background: var(--cream); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius-sm); padding: 1.6rem 1.7rem; max-width: 74ch; }
+.gist p { margin: 0 0 .7rem; font-size: var(--fs-lead); line-height: 1.5; color: var(--ink); text-wrap: pretty; }
+.gist p:last-child { margin-bottom: 0; }
+.gist strong { color: var(--accent-ink-strong); }
+
+/* ---------- Secciones plegables ----------
+   El detalle normativo vive aquí. Quien quiere el servicio no lo ve;
+   quien quiere comprobar que sabemos del tema, lo abre. Al ir en <details>
+   el contenido sigue en el HTML, así que los buscadores lo leen igual. */
+.disclose { display: grid; gap: var(--sp-3); }
+.disclose > details {
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm);
+  transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
+}
+.disclose > details[open] { border-color: var(--accent); box-shadow: var(--shadow-sm); }
+.disclose > details:hover { border-color: var(--line-strong); }
+.disclose > details[open]:hover { border-color: var(--accent); }
+.disclose summary {
+  display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; align-items: center;
+  padding: 1.15rem 1.4rem; cursor: pointer; list-style: none;
+}
+.disclose summary::-webkit-details-marker { display: none; }
+.disclose summary::after {
+  content: ""; width: 22px; height: 22px; background-color: var(--accent-ink);
+  transition: transform .25s var(--ease);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/22px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/22px no-repeat;
+}
+.disclose details[open] > summary::after { transform: rotate(180deg); }
+.disclose__title { font-family: var(--font-head); font-size: var(--fs-h4); font-weight: 700; color: var(--navy); line-height: 1.3; display: block; }
+.disclose__hint { display: block; font-size: var(--fs-sm); color: var(--gray); margin-top: .2rem; font-weight: 400; font-family: var(--font-body); text-wrap: pretty; }
+.disclose__body { padding: 0 1.4rem 1.5rem; border-top: 1px solid var(--line); margin-top: -1px; padding-top: 1.4rem; }
+.disclose__body > :first-child { margin-top: 0; }
+.disclose__body > :last-child { margin-bottom: 0; }
+.disclose__body h4 { font-size: var(--fs-body); font-weight: 700; color: var(--navy); margin: var(--sp-4) 0 .4rem; font-family: var(--font-head); }
+.disclose__body ul, .disclose__body ol { padding-left: 1.25rem; margin: 0 0 1rem; }
+.disclose__body li { margin-bottom: .4rem; font-size: var(--fs-sm); line-height: 1.55; }
+.disclose__body p { font-size: var(--fs-sm); line-height: 1.6; }
+.disclose__body .svc__grid li { font-size: var(--fs-sm); }
+/* Los avisos dentro de un plegable se ajustan al ancho reducido */
+.disclose__body .note, .disclose__body .risk, .disclose__body .datum { margin: var(--sp-3) 0; }
+
 /* ---------- Preguntas frecuentes ---------- */
 .faq { max-width: 76ch; margin-inline: auto; border-top: 1px solid var(--line); }
 .faq details { border-bottom: 1px solid var(--line); }
