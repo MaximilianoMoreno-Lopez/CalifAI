@@ -8,9 +8,9 @@
   <meta name="robots" content="noindex" />
   <meta name="theme-color" content="#1B2A8E" />
   <link rel="icon" type="image/svg+xml" href="assets/califai_icono_metalico.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600..700&family=Inter:wght@400..700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/fonts.css" />
   <script>document.documentElement.classList.add('js')</script>
   <link rel="stylesheet" href="styles.css" />
   <script src="script.js" defer></script>
@@ -27,7 +27,7 @@
         <span></span><span></span><span></span>
       </button>
       <nav class="nav__menu" id="nav-menu" aria-label="Navegación principal">
-        <a href="index.html#marcas">Marcas</a>
+        <a href="index.html#marcas">Grupo</a>
         <a href="avanta.html">Avanta</a>
         <a href="seneca.html">Séneca</a>
         <a href="axioma.html">Axioma</a>
@@ -40,13 +40,15 @@
   <main class="legal" id="main" tabindex="-1">
     <div class="container">
       <h1>Esta página no existe</h1>
-      <p>Puede que el enlace esté mal escrito o que la página se haya movido. Desde aquí puedes volver a la portada o entrar directamente en cualquiera de las cuatro marcas del grupo.</p>
+      <p>Puede que el enlace esté mal escrito o que la página se haya movido. Desde aquí vuelves a la portada o entras directamente en la marca que buscabas.</p>
       <p><a class="btn btn--primary" href="index.html">Ir a la portada</a></p>
       <ul class="marca-links">
-        <li data-c="avanta"><a href="avanta.html"><b>Avanta</b><span>Asesoría para ONG y tercer sector</span></a></li>
-        <li data-c="seneca"><a href="seneca.html"><b>Séneca</b><span>Movilidad Erasmus+ y proyectos europeos</span></a></li>
-        <li data-c="axioma"><a href="axioma.html"><b>Axioma</b><span>Inteligencia artificial y automatización</span></a></li>
-        <li data-c="olea"><a href="olea.html"><b>Olea</b><span>Sostenibilidad, ESG y financiación verde</span></a></li>
+        <li data-c="avanta"><a href="avanta.html"><b>Avanta</b><span>Asesoría fiscal, contable y laboral</span></a></li>
+        <li data-c="avanta"><a href="avanta-tercer-sector.html"><b>Avanta · Tercer sector</b><span>Constitución y compliance de asociaciones y fundaciones</span></a></li>
+        <li data-c="avanta"><a href="avanta-erasmus.html"><b>Avanta · Fondos europeos</b><span>Justificación y fiscalidad de Erasmus+ y del CES</span></a></li>
+        <li data-c="seneca"><a href="seneca.html"><b>Séneca</b><span>Proyectos Erasmus+ y Cuerpo Europeo de Solidaridad</span></a></li>
+        <li data-c="axioma"><a href="axioma.html"><b>Axioma</b><span>Automatización de procesos e IA aplicada</span></a></li>
+        <li data-c="olea"><a href="olea.html"><b>Olea</b><span>Huella de carbono, ESG y financiación verde</span></a></li>
       </ul>
     </div>
   </main>
@@ -55,13 +57,13 @@
     <div class="container footer">
       <div class="footer__brand">
         <img src="assets/logo-califai-light.svg" alt="CALIFAI" width="780" height="240" />
-        <p>El grupo cordobés que une economía aplicada, proyectos europeos, inteligencia artificial y sostenibilidad para la pyme.</p>
+        <p>Grupo de consultoría con sede en Córdoba: asesoría fiscal, contable y laboral, proyectos europeos, automatización con inteligencia artificial y sostenibilidad.</p>
       </div>
       <div class="footer__col">
         <h2>Marcas</h2>
         <ul>
-          <li><a href="avanta.html">Avanta, asesoría para ONG</a></li>
-          <li><a href="seneca.html">Séneca, movilidad europea</a></li>
+          <li><a href="avanta.html">Avanta, asesoría</a></li>
+          <li><a href="seneca.html">Séneca, proyectos europeos</a></li>
           <li><a href="axioma.html">Axioma, IA y automatización</a></li>
           <li><a href="olea.html">Olea, sostenibilidad y ESG</a></li>
         </ul>

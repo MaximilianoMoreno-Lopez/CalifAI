@@ -1,38 +1,52 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="has-pagenav">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Avanta | Asesoría para ONG y tercer sector | Grupo CALIFAI</title>
-  <meta name="description" content="La asesoría del grupo CALIFAI para asociaciones, fundaciones y ONG. Contabilidad, nóminas, fiscalidad y justificación de subvenciones." />
+  <title>Avanta | Asesoría fiscal, contable y laboral · Empresas, autónomos y tercer sector</title>
+  <meta name="description" content="La asesoría del grupo CALIFAI. Fiscal, contable y laboral para autónomos y sociedades, con especialización en asociaciones, federaciones y fundaciones: constitución, compliance estatutario, subvenciones y fondos Erasmus+." />
   <meta name="theme-color" content="#C9912B" />
   <link rel="canonical" href="https://maximilianomoreno-lopez.github.io/CalifAI/avanta.html" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://maximilianomoreno-lopez.github.io/CalifAI/avanta.html" />
   <meta property="og:locale" content="es_ES" />
-  <meta property="og:title" content="Avanta | Asesoría para ONG y tercer sector" />
-  <meta property="og:description" content="Contabilidad, nóminas, fiscal y subvenciones para asociaciones, fundaciones y ONG. Una marca del grupo CALIFAI." />
+  <meta property="og:title" content="Avanta | Asesoría fiscal, contable y laboral" />
+  <meta property="og:description" content="Asesoría para autónomos, sociedades y entidades sin ánimo de lucro. Especializados en tercer sector y en fondos europeos. Grupo CALIFAI, Córdoba." />
   <meta property="og:image" content="https://maximilianomoreno-lopez.github.io/CalifAI/assets/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="assets/califai_icono_metalico.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600..700&family=Inter:wght@400..700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/fonts.css" />
   <script>document.documentElement.classList.add('js')</script>
   <link rel="stylesheet" href="styles.css" />
   <script src="script.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": "AccountingService",
+    "@id": "https://maximilianomoreno-lopez.github.io/CalifAI/avanta.html#avanta",
     "name": "Avanta",
     "url": "https://maximilianomoreno-lopez.github.io/CalifAI/avanta.html",
-    "description": "Asesoría contable, fiscal y laboral para asociaciones, fundaciones y ONG, incluida la justificación de subvenciones.",
+    "description": "Asesoría fiscal, contable y laboral para autónomos, sociedades y entidades sin ánimo de lucro, con especialización en tercer sector y fondos europeos.",
+    "areaServed": { "@type": "Country", "name": "España" },
     "parentOrganization": {
-      "@type": "ProfessionalService",
+      "@type": "AccountingService",
       "@id": "https://maximilianomoreno-lopez.github.io/CalifAI/#organizacion",
       "name": "CALIFAI",
       "url": "https://maximilianomoreno-lopez.github.io/CalifAI/"
+    },
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Servicios de Avanta",
+      "itemListElement": [
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Asesoría fiscal y tributaria" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Contabilidad y cuentas anuales" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Laboral y nóminas" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Mercantil y societario" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Constitución y compliance de entidades sin ánimo de lucro" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Subvenciones y justificación de fondos europeos" } }
+      ]
     }
   }
   </script>
@@ -49,115 +63,506 @@
         <span></span><span></span><span></span>
       </button>
       <nav class="nav__menu" id="nav-menu" aria-label="Navegación principal">
-        <a href="index.html#marcas">Marcas</a>
+        <a href="index.html#marcas">Grupo</a>
+        <a href="avanta-tercer-sector.html">Tercer sector</a>
+        <a href="avanta-erasmus.html">Erasmus+ y CES</a>
         <a href="seneca.html">Séneca</a>
-        <a href="axioma.html">Axioma</a>
-        <a href="olea.html">Olea</a>
         <a class="btn btn--small" href="index.html#contacto">Contacto</a>
       </nav>
     </div>
   </header>
 
   <main id="main" tabindex="-1">
-    <!-- Hero de marca -->
-    <section class="brandhero">
+
+    <!-- ===== Hero ===== -->
+    <section class="brandhero brandhero--wide">
       <div class="container brandhero__inner">
-        <img class="brandhero__mark" src="assets/mark-avanta.svg" alt="" width="120" height="120" />
         <div>
-          <p class="brandhero__kicker"><a href="index.html">Grupo CALIFAI</a> · Marca</p>
+          <p class="brandhero__kicker"><a href="index.html">Grupo CALIFAI</a> · La asesoría</p>
           <h1>Avanta</h1>
-          <p>La asesoría del tercer sector. Contabilidad, nóminas y fiscalidad para asociaciones, fundaciones y ONG, con la justificación de tus subvenciones incluida, para que tú te dediques a tu causa.</p>
+          <p>Asesoría fiscal, contable y laboral para autónomos y sociedades. Y, sobre todo, para el tipo de cliente al que casi nadie sabe atender bien: asociaciones, federaciones y fundaciones que además manejan fondos públicos y europeos.</p>
           <div class="brandhero__actions">
-            <a class="btn btn--light" href="index.html#contacto">Diagnóstico gratuito</a>
+            <a class="btn btn--light" href="index.html#contacto">Pedir una revisión</a>
             <a class="btn btn--light" href="#servicios">Ver servicios</a>
+          </div>
+          <ul class="brandhero__facts">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg> Autónomos y sociedades</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg> Asociaciones y fundaciones</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></svg> Erasmus+ y CES</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6z"/></svg> Compliance y RGPD</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Subnavegación ===== -->
+    <nav class="pagenav" aria-label="Secciones de esta página">
+      <div class="container pagenav__inner">
+        <span class="pagenav__label">Avanta</span>
+        <a href="#perfiles">A quién asesoramos</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#especialidades">Especialidades</a>
+        <a href="#calendario">Calendario</a>
+        <a href="#novedades">Al día</a>
+        <a href="#cambio">Cambiar de asesoría</a>
+        <a href="#alcance">Qué entra y qué no</a>
+        <a href="#faq">Preguntas</a>
+      </div>
+    </nav>
+
+    <!-- ===== Perfiles ===== -->
+    <section id="perfiles" class="section">
+      <div class="container">
+        <nav class="crumbs" aria-label="Ruta">
+          <ol>
+            <li><a href="index.html">Grupo CALIFAI</a></li>
+            <li><span aria-current="page">Avanta, asesoría</span></li>
+          </ol>
+        </nav>
+
+        <header class="section__head reveal">
+          <span class="eyebrow">A quién asesoramos</span>
+          <h2 class="section__title">Tres tipos de cliente, tres normativas distintas.</h2>
+          <p class="section__lead">Un autónomo, una sociedad limitada y una asociación no se llevan igual, aunque muchas gestorías las traten como si fueran lo mismo con otro membrete. Cada una tiene su plan contable, su régimen fiscal y sus obligaciones propias.</p>
+        </header>
+
+        <div class="audience">
+          <article class="audience__item reveal">
+            <span class="audience__tag">Perfil 01</span>
+            <h3>Autónomos y profesionales</h3>
+            <p>Desde quien empieza y no sabe si le compensa el alta, hasta quien ya factura y quiere dejar de perder deducciones por no llevar las cosas al día.</p>
+            <ul>
+              <li>Alta censal y en el RETA</li>
+              <li>IVA e IRPF trimestrales</li>
+              <li>Libros registro y facturación</li>
+              <li>Renta anual con la actividad dentro</li>
+            </ul>
+          </article>
+
+          <article class="audience__item reveal">
+            <span class="audience__tag">Perfil 02</span>
+            <h3>Sociedades y pymes</h3>
+            <p>Sociedades limitadas y pequeñas empresas que necesitan contabilidad seria, cuentas depositadas en plazo y alguien que levante la mano antes del problema.</p>
+            <ul>
+              <li>Contabilidad y cuentas anuales</li>
+              <li>Impuesto sobre Sociedades y pagos a cuenta</li>
+              <li>Nóminas, contratos y Seguridad Social</li>
+              <li>Libro de actas y acuerdos de socios</li>
+            </ul>
+          </article>
+
+          <article class="audience__item reveal">
+            <span class="audience__tag">Perfil 03 · Especialidad</span>
+            <h3>Asociaciones, federaciones y fundaciones</h3>
+            <p>Entidades sin ánimo de lucro que, además de la parte fiscal, tienen obligaciones de gobierno interno que casi nadie les vigila hasta que salta el problema.</p>
+            <ul>
+              <li>Constitución, estatutos y registro</li>
+              <li>Plan contable de las ESFL</li>
+              <li>Asambleas, actas y libros obligatorios</li>
+              <li>Subvenciones y fondos europeos</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Servicios ===== -->
+    <section id="servicios" class="section section--cream">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="eyebrow">Servicios</span>
+          <h2 class="section__title">Lo que llevamos, con nombre y apellidos.</h2>
+          <p class="section__lead">Sin «gestión integral» ni «asesoramiento 360». Esto es lo que se presenta, lo que se contabiliza y lo que se firma.</p>
+        </header>
+
+        <div class="svc">
+
+          <div class="svc__row reveal">
+            <div class="svc__head">
+              <span class="svc__num">01</span>
+              <h3 class="svc__title">Fiscal y tributario</h3>
+              <p class="svc__intro">Todos los modelos periódicos y anuales, presentados en plazo y revisados antes de enviarlos.</p>
+            </div>
+            <div class="svc__body">
+              <ul class="svc__grid">
+                <li>IVA trimestral y resumen anual</li>
+                <li>Pagos fraccionados de IRPF</li>
+                <li>Retenciones de trabajo y profesionales</li>
+                <li>Retenciones de arrendamientos</li>
+                <li>Impuesto sobre Sociedades y pagos a cuenta</li>
+                <li>Declaración anual de operaciones con terceros</li>
+                <li>Operaciones intracomunitarias y alta en ROI</li>
+                <li>Renta de socios y administradores</li>
+              </ul>
+              <p class="note"><span class="note__label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg> Cómo lo hacemos</span>
+                Antes de presentar cualquier modelo cuadramos el trimestre contra la contabilidad y contra los cobros del banco. Si algo no encaja, preguntamos antes de enviarlo, no después de recibir el requerimiento.</p>
+            </div>
+          </div>
+
+          <div class="svc__row reveal">
+            <div class="svc__head">
+              <span class="svc__num">02</span>
+              <h3 class="svc__title">Contabilidad y cuentas anuales</h3>
+              <p class="svc__intro">Contabilidad con el plan que corresponda a tu figura jurídica, no con el que venga por defecto en el programa.</p>
+            </div>
+            <div class="svc__body">
+              <ul class="svc__grid">
+                <li>Registro contable periódico</li>
+                <li>Conciliación bancaria</li>
+                <li>Amortizaciones y periodificaciones</li>
+                <li>Cierre de ejercicio</li>
+                <li>Cuentas anuales y memoria</li>
+                <li>Depósito en el Registro Mercantil</li>
+                <li>Contabilidad separada por proyecto</li>
+                <li>Informes de seguimiento presupuestario</li>
+              </ul>
+              <p>La contabilidad separada por proyecto no es un extra decorativo. Si tu entidad tiene una subvención y no puedes aislar sus gastos, la justificación se complica y el riesgo de reintegro sube. Lo montamos desde el principio, no cuando llega el requerimiento.</p>
+            </div>
+          </div>
+
+          <div class="svc__row reveal">
+            <div class="svc__head">
+              <span class="svc__num">03</span>
+              <h3 class="svc__title">Laboral y nóminas</h3>
+              <p class="svc__intro">Personal contratado, personal de proyecto y voluntariado. Cada uno con su papeleo.</p>
+            </div>
+            <div class="svc__body">
+              <ul class="svc__grid">
+                <li>Altas, bajas y variaciones</li>
+                <li>Nóminas y seguros sociales</li>
+                <li>Contratos y prórrogas</li>
+                <li>Aplicación del convenio colectivo</li>
+                <li>Finiquitos y liquidaciones</li>
+                <li>Registro de jornada</li>
+                <li>Acuerdos de voluntariado y seguro</li>
+                <li>Certificados y vida laboral</li>
+              </ul>
+              <p>En el tercer sector, la frontera entre personal contratado, colaborador facturando y voluntario es el sitio donde más entidades se meten en un lío. Antes de dar de alta a nadie miramos qué figura toca de verdad.</p>
+            </div>
+          </div>
+
+          <div class="svc__row reveal">
+            <div class="svc__head">
+              <span class="svc__num">04</span>
+              <h3 class="svc__title">Mercantil y societario</h3>
+              <p class="svc__intro">Constituir, modificar y documentar. Lo que sostiene jurídicamente a la entidad.</p>
+            </div>
+            <div class="svc__body">
+              <ul class="svc__grid">
+                <li>Constitución de sociedades</li>
+                <li>Constitución de asociaciones y fundaciones</li>
+                <li>Redacción y reforma de estatutos</li>
+                <li>Libro de actas y certificaciones</li>
+                <li>Renovación de órganos de gobierno</li>
+                <li>Cambios de domicilio y objeto</li>
+                <li>Inscripciones registrales</li>
+                <li>Disolución y liquidación</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="svc__row reveal">
+            <div class="svc__head">
+              <span class="svc__num">05</span>
+              <h3 class="svc__title">Compliance y protección de datos</h3>
+              <p class="svc__intro">Lo que nadie te reclama hasta que te lo reclaman, y entonces ya es tarde.</p>
+            </div>
+            <div class="svc__body">
+              <ul class="svc__grid">
+                <li>Revisión de cumplimiento estatutario</li>
+                <li>Calendario de obligaciones internas</li>
+                <li>Control de conflictos de interés</li>
+                <li>Registro de actividades de tratamiento</li>
+                <li>Cláusulas informativas y consentimientos</li>
+                <li>Contratos de encargado de tratamiento</li>
+                <li>Protocolo de datos de menores</li>
+                <li>Canal interno de información</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="svc__row reveal">
+            <div class="svc__head">
+              <span class="svc__num">06</span>
+              <h3 class="svc__title">Subvenciones y fondos europeos</h3>
+              <p class="svc__intro">Desde la búsqueda de la convocatoria hasta el cierre del expediente, con la contabilidad cuadrada por detrás.</p>
+            </div>
+            <div class="svc__body">
+              <ul class="svc__grid">
+                <li>Búsqueda y encaje de convocatorias</li>
+                <li>Presupuesto y memoria económica</li>
+                <li>Cuenta justificativa</li>
+                <li>Imputación de gastos y costes indirectos</li>
+                <li>Contabilidad y codificación por proyecto</li>
+                <li>Justificación de Erasmus+ y del CES</li>
+                <li>Respuesta a requerimientos</li>
+                <li>Preparación ante auditoría</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Especialidades ===== -->
+    <section id="especialidades" class="section">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="eyebrow">Dónde nos diferenciamos</span>
+          <h2 class="section__title">Dos cosas que aquí no hay que explicarnos.</h2>
+          <p class="section__lead">La parte fiscal ordinaria la hace mucha gente y la hace bien. Estas dos, no.</p>
+        </header>
+
+        <div class="next-pages reveal">
+          <a href="avanta-tercer-sector.html">
+            <em>Especialidad</em>
+            <b>Tercer sector: constitución y compliance</b>
+            <span>Constituir una asociación, federación o fundación con unos estatutos que aguanten. Y después vigilar que la entidad cumple sus propios estatutos: asambleas convocadas cuando toca, actas válidas, libros al día y ningún acuerdo impugnable.</span>
+          </a>
+          <a href="avanta-erasmus.html">
+            <em>Especialidad</em>
+            <b>Fondos Erasmus+ y Cuerpo Europeo de Solidaridad</b>
+            <span>Costes unitarios frente a costes reales, <i>organisational support</i>, apoyo a la organización de envío, qué justificante hay que tener de cada participante y cómo entra todo eso en la contabilidad y en el Impuesto sobre Sociedades.</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Calendario ===== -->
+    <section id="calendario" class="section section--dark">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="eyebrow eyebrow--light">El año</span>
+          <h2 class="section__title section__title--light">Nadie debería enterarse de un plazo el día que vence.</h2>
+          <p class="section__lead">Un año tipo de una entidad con actividad y personal. El calendario exacto depende de tu figura y de tu régimen, y te lo montamos a medida en la primera revisión.</p>
+        </header>
+
+        <ul class="cal reveal">
+          <li>
+            <span class="cal__when">Enero</span>
+            <p class="cal__what"><b>Cierre del cuarto trimestre y resúmenes anuales</b><span>Ojo a la trampa clásica: las retenciones del trimestre vencen el <strong>día 20</strong>, diez días antes que el IVA y el pago fraccionado de IRPF del mismo trimestre, que llegan al <strong>día 30</strong> junto con el resumen anual de IVA. Los resúmenes anuales de retenciones van también en enero. Y si la entidad emite certificados a sus donantes, la declaración de donativos.</span></p>
+          </li>
+          <li>
+            <span class="cal__when">Febrero</span>
+            <p class="cal__what"><b>Declaración anual de operaciones con terceros</b><span>Todos los proveedores y clientes que superan el umbral anual. Es donde más se cruzan datos con terceros, así que conviene que cuadre antes de enviarlo, no después del requerimiento.</span></p>
+          </li>
+          <li>
+            <span class="cal__when">Marzo</span>
+            <p class="cal__what"><b>Formulación de cuentas y preparación de la asamblea</b><span>Se cierra el ejercicio, se formulan las cuentas y se prepara la documentación que el órgano de gobierno tiene que aprobar.</span></p>
+          </li>
+          <li>
+            <span class="cal__when">Abril</span>
+            <p class="cal__what"><b>Primer trimestre y arranque de la campaña de Renta</b><span>Modelos del trimestre, primer pago fraccionado del Impuesto sobre Sociedades y revisión de la situación personal de socios y administradores.</span></p>
+          </li>
+          <li>
+            <span class="cal__when">Mayo y junio</span>
+            <p class="cal__what"><b>Asamblea general ordinaria y aprobación de cuentas</b><span>Convocatoria en forma y plazo, orden del día correcto, quórum, acta firmada y acuerdos anotados en el libro. Aquí es donde se rompen muchas entidades sin saberlo.</span></p>
+          </li>
+          <li>
+            <span class="cal__when">Julio</span>
+            <p class="cal__what"><b>Impuesto sobre Sociedades y segundo trimestre</b><span>Declaración anual del impuesto para ejercicios cerrados en diciembre, más los modelos del trimestre y el depósito de cuentas cuando corresponde.</span></p>
+          </li>
+          <li>
+            <span class="cal__when">Octubre</span>
+            <p class="cal__what"><b>Tercer trimestre y segundo pago a cuenta</b><span>Buen momento para hacer una previsión de cierre y decidir con tiempo, no en la última semana de diciembre.</span></p>
+          </li>
+          <li>
+            <span class="cal__when">Noviembre y diciembre</span>
+            <p class="cal__what"><b>Operaciones vinculadas, cierre y planificación</b><span>La declaración informativa de operaciones vinculadas se presenta en noviembre para ejercicios que cierran en diciembre, y hay que mirarla si el conjunto de operaciones con una misma persona o entidad vinculada supera los umbrales que la obligan. Además, último pago a cuenta, plan de actuación del ejercicio siguiente en fundaciones y decisiones de cierre, que se toman en noviembre y no la última semana de diciembre.</span></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Novedades ===== -->
+    <section id="novedades" class="section">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="eyebrow">Al día</span>
+          <h2 class="section__title">Lo que ha cambiado y te afecta.</h2>
+          <p class="section__lead">Una asesoría se nota en esto: en si te avisa antes de que el cambio te pille o después. Estas son las cosas que estamos revisando con nuestros clientes ahora mismo.</p>
+        </header>
+
+        <div class="prose prose--wide reveal">
+          <h3>Tipos del Impuesto sobre Sociedades en reducción escalonada</h3>
+          <p>Hay una bajada transitoria y por tramos en marcha. Para los periodos impositivos que se inician en 2026, las <strong>microempresas</strong> —las que tuvieron una cifra de negocios inferior a un millón de euros el ejercicio anterior— tributan a un tipo reducido sobre los primeros 50.000 euros de base y a otro sobre el resto, y las <strong>entidades de reducida dimensión</strong> tienen su propio tipo, también por debajo del general. La escala sigue moviéndose en los ejercicios siguientes.</p>
+          <p>Lo que esto significa en la práctica: si tu sociedad está cerca de alguno de esos umbrales, la decisión de cierre —qué se factura en diciembre y qué en enero, qué gasto se adelanta— tiene más recorrido del habitual. Conviene hacer la previsión en octubre.</p>
+
+          <h3>Facturación electrónica y sistemas de facturación verificables</h3>
+          <p>Van dos cosas distintas a la vez y se confunden constantemente. Una es la <strong>factura electrónica obligatoria entre empresas y profesionales</strong>. Otra es la exigencia de que el <strong>programa con el que facturas</strong> cumpla unos requisitos de integridad y trazabilidad. Tienen normas distintas, calendarios distintos y afectan a perfiles distintos.</p>
+          <p>Nuestra recomendación es no esperar al último trimestre antes de la fecha que te toque: cambiar de programa de facturación en caliente, con el año en marcha, sale caro en horas y en errores.</p>
+
+          <h3>Cotización del autónomo por rendimientos reales</h3>
+          <p>La cuota del RETA se calcula sobre tramos de rendimiento neto previsto y después <strong>se regulariza</strong> cruzando lo que declaraste con lo que la Administración tributaria comunica. Si has cotizado de menos, hay ingreso adicional. Si has cotizado de más, la devolución se abona de oficio dentro del plazo previsto.</p>
+          <p>La consecuencia práctica es que <strong>elegir bien la base a principio de año dejó de ser un trámite</strong>. Y que conviene ajustar la previsión a mitad de ejercicio si el negocio se desvía de lo esperado, porque el cambio de tramo se puede pedir varias veces al año.</p>
+
+          <h3>Canal interno de información</h3>
+          <p>A partir de cierto tamaño de plantilla, y también en algunos casos por el sector o por recibir fondos públicos, hay obligación de tener un canal interno de denuncias con su responsable, su procedimiento y sus plazos. No es un buzón de correo con un nombre bonito: tiene requisitos formales y de protección de la persona informante.</p>
+
+          <div class="note">
+            <span class="note__label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg> Por qué aquí no hay fechas exactas</span>
+            <p>Porque varias de estas normas han cambiado ya de calendario más de una vez, y una web con una fecha caducada da peor impresión que una sin fecha. Los plazos concretos que te aplican a ti te los damos por escrito en la primera revisión, con la referencia de la norma vigente ese día.</p>
+            <p><strong>Este apartado se revisó el 7 de agosto de 2026.</strong> Si estás leyendo esto bastante después y no lo hemos actualizado, pregúntanos: significa que algo se nos ha pasado.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Servicios -->
-    <section id="servicios" class="section">
+    <!-- ===== Cambiar de asesoría ===== -->
+    <section id="cambio" class="section section--cream">
       <div class="container">
-        <a class="backlink" href="index.html#marcas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Volver al grupo</a>
+        <div class="offer reveal">
+          <div class="offer__grid">
+            <div>
+              <h2>Si ya tienes asesoría, te igualamos el precio.</h2>
+              <p>No pretendemos convencerte con un descuento. Pásanos una factura de tu asesoría actual y el detalle de lo que te incluye. Si podemos igualar ese precio, lo igualamos, y lo que ganas es lo que va a la derecha.</p>
+              <p>Si no podemos igualarlo, te lo decimos en la primera llamada y ahí se acaba la conversación. Nadie pierde una tarde.</p>
+              <a class="btn btn--light" href="index.html#contacto">Mándanos tu factura actual</a>
+            </div>
+            <div>
+              <ul class="offer__list">
+                <li><b>Lo que ya te hacen, igual.</b> IVA, Sociedades, cuentas anuales, nóminas. Con la revisión de facturas incluida, sin cargos por «extras».</li>
+                <li><b>Control de obligaciones propias de tu figura.</b> No solo las fiscales: asambleas, actas, libros, renovación de cargos y rendición de cuentas.</li>
+                <li><b>Compliance estatutario.</b> Revisamos que lo que hace la entidad cuadre con sus propios estatutos, y te avisamos antes de que un acuerdo sea impugnable.</li>
+                <li><b>Alerta de operaciones vinculadas.</b> Si alguien de la junta o del patronato factura a la entidad, hay que documentarlo bien. Es de los sitios donde más se regulariza.</li>
+                <li><b>Fondos europeos.</b> Si tienes Erasmus+ o Cuerpo Europeo de Solidaridad, entra la parte de justificantes de participantes y su tratamiento contable.</li>
+              </ul>
+              <p class="offer__fine">Los <strong>seis primeros meses</strong> del bloque de compliance van incluidos, sin coste añadido, para que puedas juzgar si te aporta con casos tuyos y no con una promesa. Pasado ese periodo nos sentamos: si te compensa, te decimos qué poco más cuesta mantenerlo; si no, te quedas con la asesoría ordinaria al mismo precio. Sin penalización y sin permanencia.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Alcance ===== -->
+    <section id="alcance" class="section">
+      <div class="container">
         <header class="section__head reveal">
-          <span class="eyebrow">Qué hacemos</span>
-          <h2 class="section__title">Toda la gestión de tu entidad, en un mismo sitio.</h2>
-          <p class="section__lead">Conocemos las cuentas, las obligaciones y las subvenciones de asociaciones, fundaciones y ONG. Nos ocupamos del papeleo y tú, de tu misión.</p>
+          <span class="eyebrow">Alcance</span>
+          <h2 class="section__title">Qué entra en la cuota y qué no.</h2>
+          <p class="section__lead">Casi todos los disgustos entre un cliente y su asesoría vienen de aquí. Así que lo ponemos por delante.</p>
         </header>
 
-        <div class="cards">
-          <article class="card reveal">
-            <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg></div>
-            <h3 class="card__title">Contabilidad</h3>
-            <p class="card__what">Llevamos la contabilidad de tu entidad adaptada al plan contable de las entidades sin fines lucrativos.</p>
-            <ul class="card__list">
-              <li>Contabilidad y libros</li>
-              <li>Cuentas anuales y memoria</li>
-              <li>Control presupuestario</li>
+        <div class="scope reveal">
+          <div class="scope__col scope__col--in">
+            <h3>Entra en la cuota</h3>
+            <ul>
+              <li>Todos los modelos periódicos y anuales de tu figura</li>
+              <li>Contabilidad, cierre y cuentas anuales</li>
+              <li>Revisión de tus facturas emitidas y recibidas</li>
+              <li>Nóminas, altas, bajas y seguros sociales</li>
+              <li>Consultas por teléfono o correo, sin contarlas</li>
+              <li>Aviso previo de cada vencimiento</li>
+              <li>Respuesta a requerimientos ordinarios de Hacienda</li>
+              <li>Tu documentación ordenada y descargable cuando la pidas</li>
             </ul>
-          </article>
-
-          <article class="card reveal">
-            <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 11h-6M19 8v6"/></svg></div>
-            <h3 class="card__title">Nóminas y laboral</h3>
-            <p class="card__what">Nóminas, contratos y voluntariado, con todo lo laboral de tu equipo al día.</p>
-            <ul class="card__list">
-              <li>Nóminas y seguros sociales</li>
-              <li>Altas, bajas y contratos</li>
-              <li>Convenios y voluntariado</li>
+          </div>
+          <div class="scope__col scope__col--out">
+            <h3>Se presupuesta aparte</h3>
+            <ul>
+              <li>Constitución de una sociedad o de una entidad nueva</li>
+              <li>Reforma de estatutos o cambios registrales</li>
+              <li>Redacción y presentación de una candidatura de subvención</li>
+              <li>Contabilidad específica de una subvención con plan contable propio y metodología impuesta por la convocatoria</li>
+              <li>Auditoría de cuentas o informe de auditor sobre la cuenta justificativa</li>
+              <li>Recursos y procedimientos de inspección o de reintegro</li>
+              <li>Implantación completa de RGPD y protocolos internos</li>
+              <li>Gestión de la web de la entidad</li>
             </ul>
-          </article>
-
-          <article class="card reveal">
-            <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 11H5a2 2 0 0 0-2 2v7h6zM15 7H9v13h6zM21 3h-6v17h6z"/></svg></div>
-            <h3 class="card__title">Fiscal y obligaciones</h3>
-            <p class="card__what">Al día con Hacienda y con el régimen fiscal especial de las entidades sin ánimo de lucro.</p>
-            <ul class="card__list">
-              <li>Impuestos y modelos (IS, IVA, 182…)</li>
-              <li>Régimen Ley 49/2002</li>
-              <li>Registros y obligaciones legales</li>
-            </ul>
-          </article>
-
-          <article class="card reveal">
-            <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg></div>
-            <h3 class="card__title">Subvenciones y justificación</h3>
-            <p class="card__what">Buscamos las ayudas que encajan con tu causa y nos encargamos de justificarlas hasta el cierre.</p>
-            <ul class="card__list">
-              <li>Convocatorias públicas y privadas</li>
-              <li>Memoria y cuenta justificativa</li>
-              <li>Seguimiento y requerimientos</li>
-            </ul>
-          </article>
+          </div>
+          <p class="scope__note">La cuarta de la derecha merece una aclaración, porque es la que más confusión genera: hay subvenciones, sobre todo autonómicas, que obligan a llevar un sistema contable paralelo con su propio plan de cuentas y sus propias reglas de imputación. Eso es un trabajo distinto de llevar tu contabilidad, y por eso va aparte y con presupuesto propio.</p>
         </div>
       </div>
     </section>
 
-    <!-- CTA -->
-    <section class="section section--cream">
+    <!-- ===== FAQ ===== -->
+    <section id="faq" class="section section--cream">
+      <div class="container">
+        <header class="section__head section__head--center reveal">
+          <span class="eyebrow eyebrow--center">Preguntas</span>
+          <h2 class="section__title">Lo que nos preguntan antes de contratar.</h2>
+        </header>
+
+        <div class="faq reveal">
+          <details>
+            <summary>¿Puedo cambiar de asesoría a mitad de año?</summary>
+            <div class="faq__answer">
+              <p>Sí, y no hace falta esperar a enero. Lo único que pedimos es la contabilidad del ejercicio en curso y los últimos modelos presentados, para arrancar cuadrando con lo que ya se ha declarado. Del cambio nos ocupamos nosotros: representación ante Hacienda, apoderamientos y traspaso de información.</p>
+              <p>El único momento incómodo para cambiar es la semana anterior a un vencimiento. Si estás ahí, presentamos ese trimestre y empezamos después.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Mi asociación es pequeña y casi no mueve dinero. ¿Necesito asesoría?</summary>
+            <div class="faq__answer">
+              <p>Depende de lo que hagas, no de cuánto muevas. Una asociación sin actividad económica puede tener obligaciones mínimas, pero sigue teniendo que llevar sus libros, celebrar su asamblea, aprobar cuentas y mantener actualizada su junta directiva en el registro.</p>
+              <p>El problema típico no es fiscal, es de gobierno interno: entidades que llevan años sin convocar formalmente una asamblea, con la junta caducada y con acuerdos que cualquier socio podría tumbar. Y eso sale a la luz justo cuando pides una subvención o abres una cuenta nueva.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Soy miembro de la junta y además le facturo a mi entidad. ¿Es un problema?</summary>
+            <div class="faq__answer">
+              <p>No es automáticamente ilegal, pero es una de las situaciones que más se regulariza, y afecta a las dos partes: a ti en tu IRPF y a la entidad. Hay que mirar tres cosas: qué dicen tus estatutos sobre la gratuidad del cargo, si el precio está a valor de mercado y si el acuerdo está documentado por el órgano competente, con la persona afectada fuera de la votación.</p>
+              <p>En fundaciones el listón es más alto todavía, porque la contratación entre la fundación y sus patronos tiene un régimen específico. Si estás en esta situación, es lo primero que revisamos.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>¿Trabajáis solo en Córdoba?</summary>
+            <div class="faq__answer">
+              <p>Estamos en Córdoba y trabajamos en toda España. La asesoría se lleva por medios telemáticos, que es como se lleva hoy: firma electrónica, presentación telemática y documentación en un repositorio al que tú también entras.</p>
+              <p>Para entidades andaluzas hay una ventaja real, y es que conocemos los registros y los organismos autonómicos de aquí. Para el resto, la parte estatal es idéntica y la autonómica se estudia.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>¿Me vais a llamar cada vez que os mande una factura?</summary>
+            <div class="faq__answer">
+              <p>No. Tú mandas lo que tengas, en el formato que puedas, y nosotros lo clasificamos. Si algo no cuadra, lo agrupamos y te lo preguntamos de una vez, no en seis correos sueltos.</p>
+              <p>Lo que sí hacemos es avisar antes de cada vencimiento, con la cifra a pagar y con tiempo para reaccionar. Nunca el mismo día.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>¿Qué pasa si un día me voy?</summary>
+            <div class="faq__answer">
+              <p>Te llevas todo: contabilidad en formato estándar, modelos presentados con su justificante, cuentas anuales, actas y cualquier documento que hayas subido. Sin coste de salida y sin retener nada.</p>
+              <p>Tu documentación es tuya. Retenerla para forzar una permanencia es una práctica fea y además no se sostiene.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="section">
       <div class="container">
         <div class="cta-band reveal">
-          <h2>Dedica tu tiempo a tu causa, no al papeleo.</h2>
-          <p>Si llevas una asociación, fundación u ONG, nos ocupamos de tu contabilidad, tus nóminas y tus obligaciones. Primera llamada gratuita.</p>
-          <a class="btn btn--light" href="index.html#contacto">Contacto</a>
+          <h2>Media hora y una factura tuya bastan para saber si te compensa.</h2>
+          <p>Cuéntanos qué figura tienes, qué te llevan ahora y qué te preocupa. Salimos de esa llamada con una respuesta clara: podemos, no podemos, o esto que necesitas lo hace otro.</p>
+          <a class="btn btn--light" href="index.html#contacto">Escríbenos</a>
         </div>
       </div>
     </section>
+
   </main>
 
   <footer class="site-footer">
     <div class="container footer">
       <div class="footer__brand">
         <img src="assets/logo-califai-light.svg" alt="CALIFAI" width="780" height="240" />
-        <p>Avanta es la asesoría para ONG y tercer sector del grupo CALIFAI.</p>
+        <p>Avanta es la asesoría fiscal, contable y laboral del grupo CALIFAI, especializada en tercer sector y fondos europeos.</p>
       </div>
       <div class="footer__col">
-        <h3>Marcas</h3>
+        <h3>Avanta</h3>
         <ul>
-          <li><a href="avanta.html">Avanta, asesoría para ONG</a></li>
-          <li><a href="seneca.html">Séneca, movilidad europea</a></li>
-          <li><a href="axioma.html">Axioma, IA y automatización</a></li>
-          <li><a href="olea.html">Olea, sostenibilidad y ESG</a></li>
+          <li><a href="avanta.html#servicios">Servicios</a></li>
+          <li><a href="avanta-tercer-sector.html">Tercer sector</a></li>
+          <li><a href="avanta-erasmus.html">Erasmus+ y CES</a></li>
+          <li><a href="avanta.html#alcance">Qué entra y qué no</a></li>
+          <li><a href="index.html#honorarios">Honorarios</a></li>
         </ul>
       </div>
       <div class="footer__col footer__legal">

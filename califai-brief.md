@@ -50,10 +50,11 @@ Resultado para el cliente, una pyme o una entidad puede **conseguir financiació
 salir a Europa, automatizar procesos y cumplir con sostenibilidad** sin repartir el encargo
 entre cuatro proveedores distintos.
 
-**Frase corta para el hero (elige o ajusta):**
-- "Economía aplicada e inteligencia artificial para tu empresa."
-- "Subvenciones, Europa, automatización y sostenibilidad. En un solo sitio."
-- "Un grupo, cuatro marcas especializadas."
+**Frase del hero en producción:**
+> Economía aplicada para empresas, autónomos y **entidades sin ánimo de lucro**.
+
+El acento va en el tercer sector a propósito. Es donde el grupo tiene conocimiento que la
+competencia local no tiene, y es el segmento que además arrastra los proyectos europeos.
 
 ## 3. Público objetivo
 
@@ -70,21 +71,32 @@ entre cuatro proveedores distintos.
 Una tarjeta por marca en la portada, con su símbolo, nombre, una frase de "qué resuelve" y
 3-4 entregables. Cada tarjeta enlaza a la página completa de esa marca.
 
-1. **Avanta**, asesoría para ONG y tercer sector (`avanta.html`)
-   Contabilidad, nóminas, fiscal y laboral para asociaciones, fundaciones y ONG, incluida la
-   justificación de sus subvenciones.
+1. **Avanta**, la asesoría (`avanta.html`)
+   Fiscal, contable y laboral para **autónomos, sociedades y entidades sin ánimo de lucro**.
+   Es la marca con más profundidad de la web, porque es la que genera cliente recurrente.
+   Tiene dos páginas de especialidad colgando de ella:
+   - `avanta-tercer-sector.html`, constitución de asociaciones, federaciones y fundaciones,
+     estatutos, compliance estatutario (asambleas, actas, libros, renovación de cargos),
+     riesgos legales, fiscalidad de las ESFL y subvenciones.
+   - `avanta-erasmus.html`, la parte económica de los fondos europeos: costes unitarios,
+     *organisational support*, justificantes por participante, contabilización del anticipo,
+     IVA, Impuesto sobre Sociedades e IRPF de los participantes.
 
-2. **Séneca**, movilidad Erasmus+ y proyectos europeos (`seneca.html`)
-   Diseño, solicitud y gestión de proyectos de movilidad y cooperación, acreditaciones,
-   búsqueda de socios y justificación final.
+2. **Séneca**, proyectos europeos (`seneca.html`)
+   Erasmus+ (KA1 y KA2), acreditación y Cuerpo Europeo de Solidaridad. Candidatura, socios,
+   ejecución e informe final. **Séneca lleva el proyecto, Avanta lleva el dinero**: esa
+   división aparece explícita en las dos páginas y es un argumento de venta, no un detalle.
 
-3. **Axioma**, inteligencia artificial y automatización (`axioma.html`)
-   Digitalización de procesos, automatización de tareas repetitivas e integración de IA a
-   medida para pymes. Diagnóstico, implantación y formación.
+3. **Axioma**, automatización e IA aplicada (`axioma.html`)
+   Diagnóstico de procesos, automatización de tareas, IA sobre documentos y formación.
+   La página incluye un bloque de "dónde funciona hoy la IA y dónde no", que es lo que
+   la separa de la agencia de humo.
 
-4. **Olea**, sostenibilidad, ESG y financiación verde (`olea.html`)
-   Informes de sostenibilidad (ESG y CSRD), cálculo de huella de carbono y acceso a
-   financiación verde. Aquí pesa la especialización en **economía ambiental**.
+4. **Olea**, sostenibilidad (`olea.html`)
+   Huella de carbono con datos trazables, informes de sostenibilidad para los cuestionarios
+   que piden clientes y bancos, y financiación de la transición. Aquí pesa la
+   especialización en **economía ambiental**: coste por tonelada evitada y retorno de cada
+   medida, no una memoria genérica.
 
 ## 5. Por qué CALIFAI (diferenciadores)
 
@@ -156,6 +168,21 @@ Secciones de la portada.
 
 **Tono de voz:** cercano pero profesional, claro y directo. La calidez andaluza está en el
 trato, no en lo coloquial.
+
+**Cómo NO escribir (lección aprendida en la revisión de agosto de 2026).** La primera
+versión de la web sonaba a texto generado automáticamente. Los patrones a evitar:
+
+- Titulares con estructura de plantilla y ritmo de triada: *"Cuatro marcas, una sola
+  dirección"*, *"Cuatro capacidades, un solo proveedor"*, *"Un proceso claro, en cuatro
+  pasos"*. Si el mismo molde aparece tres veces en la misma página, es un molde.
+- Promesas sin sustancia verificable: *"todo lo que tu empresa necesita para crecer"*.
+- Verbos vacíos: acompañamos, potenciamos, impulsamos, nos ocupamos de todo.
+- Cero especificidad: ninguna norma citada, ninguna cifra, ningún plazo, ningún modelo.
+- La misma llamada a la acción repetida en las cinco páginas.
+
+Lo que sí funciona y hay que mantener: **densidad de información concreta**. Nombrar la
+norma, el plazo, el umbral y el riesgo. Decir qué NO se hace. Poner los honorarios por
+delante. Reconocer donde la doctrina no está cerrada en vez de fingir seguridad.
 
 ## 10. Requisitos técnicos
 

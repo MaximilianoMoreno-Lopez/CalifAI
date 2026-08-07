@@ -36,6 +36,53 @@
     else if (escritorio.addListener) escritorio.addListener(alCambiar);
   }
 
+  // Sección activa en la subnavegación de las páginas largas.
+  // Es mejora progresiva: sin JS o sin IntersectionObserver la barra sigue funcionando,
+  // solo que ningún enlace se marca.
+  var pagenav = document.querySelector(".pagenav");
+  if (pagenav && "IntersectionObserver" in window) {
+    var enlaces = {};
+    var secciones = [];
+
+    Array.prototype.forEach.call(pagenav.querySelectorAll('a[href^="#"]'), function (a) {
+      var seccion = document.getElementById(a.getAttribute("href").slice(1));
+      if (!seccion) return;
+      enlaces[seccion.id] = a;
+      secciones.push(seccion);
+    });
+
+    if (secciones.length) {
+      var visibles = {};
+
+      var marcar = function () {
+        // De las secciones que se ven a la vez gana la primera en orden de documento,
+        // que es la que el lector tiene arriba.
+        var activa = null;
+        for (var i = 0; i < secciones.length; i++) {
+          if (visibles[secciones[i].id]) { activa = secciones[i].id; break; }
+        }
+        for (var id in enlaces) {
+          if (id === activa) {
+            enlaces[id].classList.add("is-current");
+            enlaces[id].setAttribute("aria-current", "true");
+          } else {
+            enlaces[id].classList.remove("is-current");
+            enlaces[id].removeAttribute("aria-current");
+          }
+        }
+      };
+
+      // El margen inferior recorta la zona de detección a la banda superior de la
+      // ventana, justo debajo de las dos barras pegajosas.
+      var spy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { visibles[e.target.id] = e.isIntersecting; });
+        marcar();
+      }, { rootMargin: "-140px 0px -65% 0px" });
+
+      secciones.forEach(function (s) { spy.observe(s); });
+    }
+  }
+
   // Aparición al hacer scroll
   var reveals = document.querySelectorAll(".reveal");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

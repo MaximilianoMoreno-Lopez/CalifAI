@@ -1,15 +1,16 @@
 # CALIFAI, web corporativa
 
 Sitio web estático de **CALIFAI CONSULTING, S.L.U.**, un grupo de consultoría con sede en
-Córdoba. CALIFAI es la casa común y agrupa cuatro marcas especializadas, cada una con su
-propia página.
+Córdoba. CALIFAI es la casa común y agrupa cuatro marcas especializadas.
 
 | Marca | Qué resuelve | Página |
 |---|---|---|
-| Avanta | Asesoría para ONG y tercer sector (contabilidad, nóminas, fiscal, justificación) | `avanta.html` |
-| Séneca | Movilidad Erasmus+ y proyectos europeos | `seneca.html` |
-| Axioma | Inteligencia artificial y automatización | `axioma.html` |
-| Olea | Sostenibilidad, ESG y financiación verde | `olea.html` |
+| Avanta | Asesoría fiscal, contable y laboral. Empresas, autónomos y tercer sector | `avanta.html` |
+| — | Especialidad: constitución y compliance de entidades sin ánimo de lucro | `avanta-tercer-sector.html` |
+| — | Especialidad: justificación y fiscalidad de fondos Erasmus+ y CES | `avanta-erasmus.html` |
+| Séneca | Proyectos Erasmus+ y Cuerpo Europeo de Solidaridad | `seneca.html` |
+| Axioma | Automatización de procesos e inteligencia artificial aplicada | `axioma.html` |
+| Olea | Huella de carbono, informes de sostenibilidad y financiación verde | `olea.html` |
 
 Hecho con HTML, CSS y un poco de JavaScript. Sin build, sin npm, sin frameworks.
 
@@ -25,129 +26,141 @@ distingue mayúsculas y minúsculas en la ruta.
 Como el sitio cuelga del subdirectorio `/CalifAI/`, **todos los enlaces internos deben ser
 relativos** (`avanta.html`, `assets/logo-califai.svg`, `styles.css`). Cualquier ruta que
 empiece por `/` rompe la navegación y las imágenes. Las únicas URL absolutas del proyecto
-son las de `canonical`, `og:url` y `sitemap.xml`, que sí llevan el dominio completo.
+son las de `canonical`, `og:url`, el JSON-LD y `sitemap.xml`, que sí llevan el dominio
+completo.
 
 ## Estructura
 
 ```
-index.html          Portada. Secciones ancladas: hero, franja de capacidades, marcas,
-                    por qué CALIFAI, cómo trabajamos, nosotros y contacto.
-avanta.html         Página de la marca Avanta (asesoría para ONG y tercer sector).
-seneca.html         Página de la marca Séneca (movilidad europea).
-axioma.html         Página de la marca Axioma (IA y automatización).
-olea.html           Página de la marca Olea (sostenibilidad y ESG).
-aviso-legal.html    Aviso legal (LSSI). Lleva noindex.
-privacidad.html     Política de privacidad (RGPD y LOPDGDD). Lleva noindex.
-404.html            Página de error de GitHub Pages, con enlaces a la portada y a las marcas.
-robots.txt          Permite el rastreo completo y apunta al sitemap.
-sitemap.xml         Las cinco URL indexables. Quedan fuera aviso-legal.html, privacidad.html
-                    y 404.html, las tres con noindex.
-styles.css          Estilos (variables de marca, mobile-first).
-script.js           Menú móvil, animación de entrada y año del pie.
-assets/             Logos SVG, marcas de cada submarca y og-image.png.
-califai-brief.md    Brief de marca y de contenidos.
-.nojekyll           Evita el procesado Jekyll en GitHub Pages.
+index.html                  Portada. Secciones ancladas: hero, franja de capacidades,
+                            marcas, por qué nosotros, honorarios, proceso, nosotros
+                            y contacto.
+avanta.html                 Avanta, la asesoría. Perfiles de cliente, servicios en
+                            detalle, calendario del año, oferta de igualar precio,
+                            alcance (qué entra y qué no) y preguntas frecuentes.
+avanta-tercer-sector.html   Especialidad de tercer sector: comparativa de figuras
+                            jurídicas, los seis errores de estatutos, compliance
+                            estatutario, calendario interno, riesgos legales,
+                            fiscalidad de las ESFL y subvenciones.
+avanta-erasmus.html         Especialidad de fondos europeos: costes unitarios frente
+                            a costes reales, las partidas y quién cobra cada una,
+                            justificantes por participante, contabilización del
+                            anticipo, IVA e Impuesto sobre Sociedades, IRPF de los
+                            participantes y tipos de control.
+seneca.html                 Séneca. Tabla de programas, proceso en seis fases y
+                            reparto de trabajo con Avanta.
+axioma.html                 Axioma. Servicios, dónde funciona hoy la IA y dónde no,
+                            y tratamiento de datos.
+olea.html                   Olea. Servicios, contexto normativo y postura sobre
+                            el greenwashing.
+aviso-legal.html            Aviso legal (LSSI). Lleva noindex.
+privacidad.html             Política de privacidad (RGPD y LOPDGDD). Lleva noindex.
+404.html                    Página de error de GitHub Pages.
+robots.txt                  Permite el rastreo completo y apunta al sitemap.
+sitemap.xml                 Las siete URL indexables. Quedan fuera aviso-legal.html,
+                            privacidad.html y 404.html, las tres con noindex.
+styles.css                  Estilos (variables de marca, mobile-first).
+script.js                   Menú móvil, animación de entrada y año del pie.
+assets/                     Logos SVG, marcas de cada submarca y og-image.png.
+califai-brief.md            Brief de marca y de contenidos.
+.nojekyll                   Evita el procesado Jekyll en GitHub Pages.
 ```
 
-Ojo, **`README.md` y `califai-brief.md` se sirven públicamente** junto al resto del sitio
-en GitHub Pages. Todo lo que se escriba aquí es accesible desde internet, así que nada de
-datos personales ni de información que no quieras publicar.
+## Sistema de diseño
 
-## Publicar en GitHub Pages
+Todo vive en `styles.css`, ordenado por bloques y con las decisiones comentadas donde no
+son obvias. Lo que conviene saber antes de tocarlo:
 
-1. Sube el repo a GitHub.
-2. En **Settings, Pages, Build and deployment**, elige Source = *Deploy from a branch*,
-   Branch = `main`, carpeta = `/ (root)`.
-3. La web queda publicada en la URL de arriba en un par de minutos.
+- **Color de marca.** Cada página de marca pone una clase en el `<body>`
+  (`brand-avanta`, `brand-seneca`, `brand-axioma`, `brand-olea`) que sobrescribe
+  `--accent` y sus variantes. El `<meta name="theme-color">` de cada página repite ese hex
+  a mano: si cambias un color en el CSS, actualiza también el meta.
+- **`--accent` frente a `--accent-ink`.** El primero es para barras, bordes e iconos
+  decorativos. Cualquier **texto** de acento sobre fondo claro usa `--accent-ink`, que es
+  el que cumple contraste AA. No los intercambies.
+- **Componentes de página larga.** Las páginas de Avanta usan un bloque de componentes
+  propio al final del CSS: `.pagenav` (subnavegación pegajosa), `.svc` (servicio en dos
+  columnas), `.spec` (tabla que se convierte en fichas en móvil, con `data-th` en cada
+  celda), `.faq` (acordeón nativo con `<details>`), `.cal`, `.plans`, `.scope`,
+  `.glossary`, `.offer`, `.flow`, `.stats`, `.next-pages` y los avisos `.note`, `.risk`
+  y `.datum`.
+- **Avisos.** Tres tonos y ninguno más: `.note` es informativo (crema), `.risk` es
+  advertencia (rojo propio, porque el naranja de Avanta se confunde con una alerta) y
+  `.datum` es dato o contexto (azul).
+- **`.has-pagenav`.** Va en el `<html>` de las páginas que llevan subnavegación, para que
+  el `scroll-padding-top` deje sitio a las dos barras pegajosas.
+- **Tablas en móvil.** `.spec` colapsa a fichas por debajo de 720 px y saca la etiqueta de
+  cada celda del atributo `data-th`. Si añades una columna, añade su `data-th`.
+- **Tipografías autoalojadas.** Fraunces e Inter se sirven desde `assets/fonts/` a través de
+  `assets/fonts.css`, no desde Google Fonts. El motivo y el procedimiento para regenerarlas
+  están en `assets/fonts/LEEME.md`. **Si algún día vuelven a un CDN, hay que actualizar los
+  apartados 5, 6 y 8 de `privacidad.html`**, que hoy afirman que el sitio no carga ningún
+  recurso de terceros.
 
-No hay paso de build, `index.html` está en la raíz.
+`script.js` hace tres cosas y ninguna es imprescindible: el año del pie, el menú móvil, el
+resaltado de la sección activa en `.pagenav` y la animación de entrada. Todo es mejora
+progresiva salvo el menú móvil.
 
-## Reglas de redacción del proyecto
+## Contenido: reglas de la casa
 
-- **Sin rayas largas.** Prohibidos los caracteres U+2014 (—) y U+2013 (–) en el texto
-  visible. Delatan texto generado por IA. Usa comas, puntos, paréntesis o un guion corto.
-- **Sin emojis como iconos.** Los iconos son SVG de línea inline, con `stroke="currentColor"`,
-  como los que ya usa el sitio.
-- **Sin abusar de los dos puntos.** Si aparecen tres veces en el mismo bloque, reformula.
-- **Nada inventado.** Prohibido crear clientes, testimonios, casos de éxito, cifras de
-  resultados, premios, CIF, teléfonos o correos que no existan. Los marcadores
-  `[pendiente]` y `(pendiente)` se quedan como están hasta que haya dato real.
-- Tono serio, claro y directo, cercano pero profesional.
+Estas páginas citan normativa. Para que sigan siendo defendibles:
 
-## Marca
+1. **No inventar números.** Ni artículos, ni plazos, ni importes. Si no se puede
+   confirmar, se escribe el criterio sin la cifra.
+2. **No publicar tarifas de convocatoria.** Los importes por partida de Erasmus+ y del
+   Cuerpo Europeo de Solidaridad cambian cada año y por país de acogida. Las páginas
+   explican la lógica del modelo, no las tarifas: así no caducan.
+3. **Matizar donde no hay doctrina cerrada.** El tratamiento en IRPF del *pocket money*
+   del CES y de la ayuda de subsistencia de una movilidad juvenil no está resuelto por una
+   consulta vinculante específica. La página lo dice expresamente, y eso suma credibilidad
+   en vez de restarla.
+4. **Cada página con normativa lleva su nota de alcance** al final, dejando claro que no
+   sustituye a un dictamen sobre el caso concreto.
 
-| Uso | Hex |
-|---|---|
-| Azul marino (principal) | `#1B2A8E` |
-| Oro | `#F6C61C` |
-| Naranja (acento) | `#E07B1E` |
-| Azul medianoche (degradado) | `#0A1020` a `#16203A` |
-| Crema | `#F6F2E9` |
-| Gris de texto | `#4A505C` |
+## Pendiente
 
-Colores de cada marca hija, tal como están en `styles.css`: Avanta `#C9912B`,
-Séneca `#2647C4`, Axioma `#7A5AF8`, Olea `#1F9D63`. Para texto de acento sobre fondo claro
-el CSS usa variantes con más contraste (`--accent-ink`), no el color plano.
+Estos puntos salieron de una auditoría hecha desde el punto de vista de una consultora
+competidora, y están ordenados por lo que más frena una contratación. **Los cuatro
+primeros son bloqueantes**: sin ellos, todo el trabajo de contenido no convierte.
 
-Tipografías: **Fraunces** (titulares) e **Inter** (texto), servidas desde Google Fonts.
+1. [ ] **No se puede contactar con la empresa.** Es el problema número uno y no es una
+       exageración: los diez botones de llamada a la acción del sitio llevan al mismo
+       formulario desactivado. Hace falta un correo operativo y un teléfono. Mientras
+       tanto, hasta un `mailto:` provisional sería mejor que lo que hay.
+       - Correo y teléfono aparecen como «alta en curso» en `index.html`. Al ponerlos,
+         convertirlos en enlaces `mailto:` y `tel:`.
+       - Para activar el formulario hay un comentario HTML justo encima con los cuatro
+         pasos: endpoint en `action`, `method="post"`, quitar los `disabled` y borrar el
+         párrafo `.form__notice`.
+2. [ ] **Dominio propio.** Mientras la web viva en `maximilianomoreno-lopez.github.io` y
+       el correo anunciado sea de otro dominio, un comprador corporativo no la pasa a su
+       junta. Además todo el SEO se está construyendo sobre una URL que no es tuya.
+3. [ ] **CIF, domicilio social y datos registrales.** Están como `[pendiente]` en el pie de
+       todas las páginas y en las dos legales. Sin CIF una empresa no te puede dar de alta
+       como proveedor y una ONG no te puede imputar como gasto elegible de una subvención.
+4. [ ] **Nombre, apellidos y foto de quien dirige el despacho**, con la universidad del
+       doctorado y el número de colegiado si lo hay. La web promete «hablas con quien hace
+       el trabajo» y es justo lo único que no dice. Hoy el hueco lo ocupa un marcador en
+       `index.html`, y resulta paradójico que la URL revele el apellido mientras el texto
+       lo esconde.
 
-## Imagen para compartir y favicon
+Después, por orden de impacto:
 
-`assets/og-image.png` (1200x630) es la imagen de Open Graph. Está generada a partir de
-`assets/califai_plata_medianoche.svg` sobre el fondo azul medianoche. Para regenerarla,
-monta un HTML de 1200x630 con el SVG y haz una captura con Chrome en modo headless:
-
-```bash
-chrome --headless --disable-gpu --window-size=1200,630 \
-  --screenshot=assets/og-image.png og.html
-```
-
-El favicon usa `assets/califai_icono_metalico.svg`. Si quieres además `.png` de 512px e
-`.ico` para máxima compatibilidad, exporta ese SVG, por ejemplo con `rsvg-convert`:
-
-```bash
-rsvg-convert -w 512 -h 512 assets/califai_icono_metalico.svg -o assets/favicon-512.png
-```
-
-## Pendientes
-
-Datos y decisiones que solo puede cerrar la empresa. Busca `[pendiente]` y `(pendiente)`
-en el código para localizarlos.
-
-- **Ningún canal de contacto operativo.** Es lo más urgente. `hola@califai.es` aparece en la
-  portada y en las dos páginas legales marcado como pendiente de alta y sin `mailto:`, el
-  teléfono y LinkedIn son texto plano marcado como pendiente, y el formulario está
-  deshabilitado. Mientras siga así, la web no puede recibir ni una consulta y tampoco hay
-  vía real para ejercer los derechos del RGPD (punto 7 de `privacidad.html`) ni para el
-  artículo 10 de la LSSI (punto 1 de `aviso-legal.html`). Da de alta el buzón cuanto antes o
-  publica un canal alternativo real, por ejemplo la dirección postal completa.
-- **Formulario de contacto.** Hoy está visible pero deshabilitado y no envía nada. Para
-  activarlo, crea la cuenta en [Formspree](https://formspree.io) o
-  [Getform](https://getform.io), añade al `<form>` de `index.html` los atributos `action` y
-  `method` con el endpoint real (`<form class="form" action="https://formspree.io/f/XXXX"
-  method="POST">`), quita el `disabled` de los campos y de la casilla, y borra el aviso
-  `.form__notice`. Repasa después los puntos 2 y 3 de `privacidad.html`, redactados en futuro
-  porque hoy el formulario no recoge datos, y el párrafo de contacto de la portada.
-- **Textos de los CTA.** Los botones dicen "Diagnóstico gratuito" y "Hablemos", sin prometer
-  una reserva inmediata, precisamente porque no hay canal abierto. Cuando lo haya, puedes
-  volver a un CTA de acción del tipo "Reserva tu diagnóstico gratuito".
-- **CIF y domicilio.** Faltan en el pie de las seis páginas que lo llevan (portada, las
-  cuatro de marca y `404.html`) y en las dos páginas legales. `aviso-legal.html` y
-  `privacidad.html` usan un pie reducido, solo copyright y enlaces legales cruzados.
-- **Constitución de la sociedad.** Confirma que la S.L.U. está constituida e inscrita antes
-  de seguir usando la denominación "CALIFAI CONSULTING, S.L.U." en el pie. Si aún no lo
-  está, hay que cambiar esa firma.
-- **Páginas legales.** Los textos vienen de una plantilla estándar y **no los ha revisado
-  un profesional**. Cada página lo advierte a la vista del visitante en un `<p class="note">`
-  bajo el `<h1>`; ese aviso se quita cuando el documento esté revisado y completo. Los dos
-  documentos llevan al final la fecha de última actualización, que hay que subir cada vez
-  que cambie el texto, porque es la versión que acepta quien marca la casilla del formulario.
-- **Transferencias internacionales.** En el punto 6 de `privacidad.html` queda por
-  confirmar el mecanismo concreto (decisión de adecuación o cláusulas tipo) que declaran
-  GitHub y Google.
-- **404.html en rutas anidadas.** GitHub Pages sirve esta página para cualquier ruta que no
-  exista, también las anidadas del tipo `/CalifAI/loquesea/otra`. Ahí sus enlaces relativos
-  resuelven mal y se pierden el CSS y las imágenes. Se arregla con un `<base href>` absoluto
-  en el `<head>`, pero entonces hay que reescribir el enlace `#main` de saltar al contenido,
-  porque con `<base>` un ancla suelta deja de apuntar a la propia página.
-- **Casos de éxito y testimonios.** Solo cuando existan y sean reales, nunca inventados.
+5. [ ] **Casos y cifras propias.** Tres a cinco casos con estructura fija (situación, qué
+       hicimos, resultado verificable), aunque vayan anonimizados por confidencialidad
+       («federación andaluza con 40 entidades asociadas»). Y una franja de cifras reales:
+       entidades constituidas, expedientes justificados, importe gestionado, requerimientos
+       resueltos sin reintegro. **No inventar ninguna**: media docena de cifras verdaderas
+       valen más que toda la sección «por qué nosotros».
+6. [ ] **Póliza de responsabilidad civil profesional**, con aseguradora y capital. Para un
+       encargo de justificación de seis cifras no es un adorno, es el requisito.
+7. [ ] **LinkedIn** de la persona, enlazado desde el pie. Hoy no hay ninguna red social.
+8. [ ] **Desarrollar Séneca, Axioma y Olea.** Las páginas de Avanta son piezas de autoridad
+       de 40-60 KB; las otras tres siguen siendo folletos de 15 KB. Séneca es la marca con
+       la que se capta el cliente de fondos europeos y es de las más flojas.
+9. [ ] **Revisar el nombre «Séneca».** SICUE-Séneca es un programa de movilidad español
+       real, y el choque de marca se produce justo con el público que más distingue esas
+       siglas. Decisión de negocio, no técnica.
+10. [ ] **Mantener las fechas.** Las páginas con normativa llevan «Contenido revisado el
+        7 de agosto de 2026». Si se tocan, actualizar la fecha; si pasan doce meses sin
+        tocarlas, revisarlas. Un dato con fecha no caduca, se actualiza.
