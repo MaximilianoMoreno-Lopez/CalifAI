@@ -180,6 +180,15 @@ versión de la web sonaba a texto generado automáticamente. Los patrones a evit
 - Cero especificidad: ninguna norma citada, ninguna cifra, ningún plazo, ningún modelo.
 - La misma llamada a la acción repetida en las cinco páginas.
 
+**Y el exceso contrario (revisión de noviembre de 2026).** Al quitar el tono genérico, la
+web cayó en otro patrón igual de reconocible: la franqueza escenificada. Frases como
+*"dicho de frente"*, *"antes de que lo preguntes"*, *"esa es la propuesta, no una
+disculpa"*, *"y ninguna más"*, *"ahí se acaba la conversación"*, el molde *"no es X: es Y"*
+en cada párrafo y los remates cortos tipo *"Eso es todo."* o *"Aquí es uno."*. La
+transparencia se demuestra con datos (cómo cobramos, qué entra y qué no), no anunciándola.
+Escribir frases completas, con conectores normales, y usar la negación solo cuando
+informa de algo.
+
 Lo que sí funciona y hay que mantener: **densidad de información concreta**. Nombrar la
 norma, el plazo, el umbral y el riesgo. Decir qué NO se hace. Poner los honorarios por
 delante. Reconocer donde la doctrina no está cerrada en vez de fingir seguridad.
