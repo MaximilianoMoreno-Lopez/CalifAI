@@ -17,14 +17,17 @@ Hecho con HTML, CSS y un poco de JavaScript. Sin build, sin npm, sin frameworks.
 ## Producción
 
 ```
-https://maximilianomoreno-lopez.github.io/CalifAI/
+https://califai.eu/
 ```
 
-Esa capitalización es la buena, `CalifAI` con la C y la A mayúsculas. GitHub Pages
-distingue mayúsculas y minúsculas en la ruta.
+Dominio propio configurado en los ajustes de GitHub Pages. La antigua
+`maximilianomoreno-lopez.github.io/CalifAI/` redirige ahí con un 301.
 
-Como el sitio cuelga del subdirectorio `/CalifAI/`, **todos los enlaces internos deben ser
-relativos** (`avanta.html`, `assets/logo-califai.svg`, `styles.css`). Cualquier ruta que
+El despliegue lo hace `.github/workflows/pages.yml` en cada push a `main`. Pages está en modo
+«GitHub Actions»: sin ese archivo los push no se publican (pasó de agosto a noviembre de 2026).
+
+Mantén **todos los enlaces internos relativos**, para que la web funcione igual en el dominio
+propio, en la URL de github.io y abriendo los archivos en local (`avanta.html`, `assets/logo-califai.svg`, `styles.css`). Cualquier ruta que
 empiece por `/` rompe la navegación y las imágenes. Las únicas URL absolutas del proyecto
 son las de `canonical`, `og:url`, el JSON-LD y `sitemap.xml`, que sí llevan el dominio
 completo.
@@ -188,7 +191,7 @@ primeros son bloqueantes**: sin ellos, todo el trabajo de contenido no convierte
          `form--pending` del `<form>` y el `disabled` del `<fieldset class="form__fields">`.
          Mientras `form--pending` siga puesta, los campos se ven fundidos y el botón con
          trazo discontinuo.
-2. [ ] **Dominio propio.** Mientras la web viva en `maximilianomoreno-lopez.github.io` y
+2. [~] **Dominio propio.** `califai.eu` ya sirve la web. Falta el correo en ese dominio (la web anuncia `hola@califai.es`, que es otro). Texto original: mientras la web viva en `maximilianomoreno-lopez.github.io` y
        el correo anunciado sea de otro dominio, un comprador corporativo no la pasa a su
        junta. Además todo el SEO se está construyendo sobre una URL que no es tuya.
 3. [~] **CIF, domicilio social y datos registrales.**

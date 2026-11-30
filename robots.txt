@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://maximilianomoreno-lopez.github.io/CalifAI/sitemap.xml
+Sitemap: https://califai.eu/sitemap.xml
