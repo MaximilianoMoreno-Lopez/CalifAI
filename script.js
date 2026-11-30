@@ -26,6 +26,13 @@
       if (e.target.closest("a")) cerrar(false);
     });
 
+    // Si el foco sale del panel (Tab después del último enlace), se cierra: el
+    // panel abierto tapaba el elemento enfocado (WCAG 2.4.11). Volver a la
+    // hamburguesa no cuenta como salir.
+    menu.addEventListener("focusout", function (e) {
+      if (!menu.contains(e.relatedTarget) && e.relatedTarget !== toggle) cerrar(false);
+    });
+
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" || e.key === "Esc") cerrar(true);
     });
@@ -40,6 +47,21 @@
   // Es mejora progresiva: sin JS o sin IntersectionObserver la barra sigue funcionando,
   // solo que ningún enlace se marca.
   var pagenav = document.querySelector(".pagenav");
+
+  // Al tabular por la barra en scroll horizontal, el enlace enfocado se lleva
+  // entero (con su anillo) fuera del fundido de la derecha. Chrome, al enfocar
+  // un enlace que ya asoma a medias, no siempre lo desplaza, o lo deja a medias
+  // debajo del fundido. 56 px = fundido de 40 + anillo de foco de 6 + aire.
+  var barra = pagenav && pagenav.querySelector(".pagenav__inner");
+  if (barra) {
+    barra.addEventListener("focusin", function (e) {
+      var r = e.target.getBoundingClientRect();
+      var b = barra.getBoundingClientRect();
+      if (r.right > b.right - 56) barra.scrollLeft += r.right - (b.right - 56);
+      else if (r.left < b.left + 20) barra.scrollLeft -= (b.left + 20) - r.left;
+    });
+  }
+
   if (pagenav && "IntersectionObserver" in window) {
     var enlaces = {};
     var secciones = [];
@@ -80,6 +102,20 @@
       }, { rootMargin: "-140px 0px -65% 0px" });
 
       secciones.forEach(function (s) { spy.observe(s); });
+    }
+  }
+
+  // El botón de la subnavegación repite la llamada del hero: solo se enseña cuando
+  // el hero ya ha salido de la ventana (ver .is-past-hero en styles.css). Sin
+  // IntersectionObserver se enseña siempre.
+  var heroMarca = document.querySelector(".brandhero");
+  if (pagenav) {
+    if (heroMarca && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        pagenav.classList.toggle("is-past-hero", !entries[0].isIntersecting);
+      }, { rootMargin: "-120px 0px 0px 0px" }).observe(heroMarca);
+    } else {
+      pagenav.classList.add("is-past-hero");
     }
   }
 

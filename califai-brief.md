@@ -211,7 +211,7 @@ delante. Reconocer donde la doctrina no está cerrada en vez de fingir seguridad
 
 - Email de contacto, teléfono y ciudad/dirección (si quieres mostrarla).
 - LinkedIn de la empresa / personal.
-- CIF de la SLU (cuando esté constituida).
+- ~~CIF de la SLU~~ B93929636 (NIF definitivo desde el 16-09-2026). Domicilio social: Avda. Guerrita, 14, puerta 1, 14004 Córdoba.
 - Textos de **Aviso legal** y **Política de privacidad** (obligatorios; se pueden generar con
   una plantilla estándar).
 - Casos de éxito o testimonios **reales** (cuando los tengas; no inventar).

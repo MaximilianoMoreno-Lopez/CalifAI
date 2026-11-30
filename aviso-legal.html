@@ -21,10 +21,18 @@
   <header class="site-header">
     <div class="container nav">
       <a class="nav__logo" href="index.html" aria-label="CALIFAI, inicio">
-        <img src="assets/logo-califai.svg" alt="CALIFAI" width="780" height="240" />
+        <img src="assets/logo-califai-compact.svg" alt="CALIFAI" width="650" height="128" />
       </a>
-      <nav class="nav__menu nav__menu--simple" aria-label="Navegación principal">
-        <a class="btn btn--small" href="index.html">Volver al inicio</a>
+      <button class="nav__toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav__menu" id="nav-menu" aria-label="Navegación principal">
+        <a href="avanta.html">Avanta</a>
+        <a href="seneca.html">Séneca</a>
+        <a href="axioma.html">Axioma</a>
+        <a href="olea.html">Olea</a>
+        <a href="index.html#honorarios">Honorarios</a>
+        <a class="btn btn--small" href="index.html#contacto">Contacto</a>
       </nav>
     </div>
   </header>
@@ -34,14 +42,14 @@
       <a class="backlink" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Volver al inicio</a>
       <h1>Aviso legal</h1>
 
-      <p class="note">Faltan por publicar los datos registrales de la sociedad, señalados abajo como <em>[pendiente]</em>, que se completarán en cuanto estén disponibles.</p>
+      <p class="note">Faltan por publicar los datos de inscripción en el Registro Mercantil y el correo de contacto, señalados abajo como <em>[pendiente]</em>, que se completarán en cuanto estén disponibles.</p>
 
       <h2>1. Datos identificativos</h2>
       <p>En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se informa de los siguientes datos:</p>
       <ul>
         <li><strong>Titular:</strong> CALIFAI CONSULTING, S.L.U.</li>
-        <li><strong>CIF:</strong> [pendiente]</li>
-        <li><strong>Domicilio:</strong> [pendiente], Córdoba (Andalucía), España</li>
+        <li><strong>CIF:</strong> B93929636</li>
+        <li><strong>Domicilio social:</strong> Avenida Guerrita, 14, puerta 1, 14004 Córdoba (Córdoba), España</li>
         <li><strong>Correo electrónico:</strong> hola@califai.es [pendiente]</li>
         <li><strong>Datos registrales:</strong> [pendiente, inscripción en el Registro Mercantil]</li>
       </ul>
@@ -68,7 +76,7 @@
 
   <footer class="site-footer">
     <div class="container footer__bottom">
-      <p>&copy; <span id="year">2026</span> CALIFAI CONSULTING, S.L.U. Todos los derechos reservados.</p>
+      <p>&copy; <span id="year">2026</span> CALIFAI CONSULTING, S.L.U. · CIF&nbsp;<span class="tnum">B93929636</span>. Todos los derechos reservados.</p>
       <p class="footer__links"><a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Política de privacidad</a></p>
     </div>
   </footer>

@@ -13,10 +13,22 @@
   --cream:       #F6F2E9;
   --gray:        #4A505C;
 
+  /* Papel: el fondo general deja de ser blanco puro. Sobre #FCFAF6 la tinta da
+     17,10:1, el gris 7,77, el navy 11,39 y el --accent-ink 6,23. */
+  --paper:       #FCFAF6;
+  /* Tarjeta sobre crema: un punto más clara que el papel para que se despegue */
+  --card-warm:   #FFFDF8;
+
   --ink:         #131726;
   --white:       #ffffff;
-  --line:        #D4CBB8;
-  --line-strong: #767C8A;
+  /* Filetes decorativos con alfa, así valen igual sobre papel, crema o blanco.
+     Dan 1,28:1 sobre blanco: nunca son la única pista de un control. */
+  --line:        rgba(19, 23, 38, .12);
+  --line-soft:   rgba(19, 23, 38, .07);
+  --line-strong: #767C8A;   /* bordes de campos de formulario, 4,18:1 sobre blanco */
+  /* Borde del botón fantasma: 4,42 sobre blanco, 4,24 sobre papel, 3,96 sobre crema */
+  --ghost-border: #6B74B0;
+  --navy-hover:  #2A3FA8;   /* blanco encima 8,84:1 */
 
   /* Grises sobre fondo oscuro, tres niveles y ninguno más.
      #DCE2ED 12,42:1 sobre #16203A · #AAB3C4 7,65:1 · #9AA3B4 7,47:1 */
@@ -34,9 +46,13 @@
   --accent:            #E07B1E;
   --accent-rgb:        224 123 30;
   --accent-soft:       rgba(224, 123, 30, .12);
-  --accent-ink:        #A34E0B;
-  --accent-ink-strong: #8A400A;
-  --brand-grad:        linear-gradient(135deg, #22338f 0%, var(--navy-deep-grad) 100%);
+  /* Un punto más oscuro que antes para aguantar el grano del papel:
+     6,50 sobre blanco, 6,23 sobre papel, 5,81 sobre crema */
+  --accent-ink:        #9A4510;
+  --accent-ink-strong: #7E380C;
+  --brand-grad:        linear-gradient(160deg, #22338F, var(--navy-deep-grad));
+  /* Filete de 3 px que cierra el hero de marca: el hilo de color de cada casa */
+  --brand-rule:        var(--gold);
 
   /* Colores de las cuatro marcas.
      Aviso: el <meta name="theme-color"> de cada página de marca repite
@@ -50,19 +66,41 @@
   --c-seneca-ink: #2647C4;
   --c-axioma-ink: #5A36E0;
   --c-olea-ink:   #146B43;
+  /* Tintes de marca, hex fijos (sin color-mix). La tinta de su marca encima:
+     Avanta 5,15 · Séneca 6,69 · Axioma 6,16 · Olea 5,92 */
+  --c-avanta-tint: #FBF4E6;
+  --c-seneca-tint: #EEF1FB;
+  --c-axioma-tint: #F3F0FE;
+  --c-olea-tint:   #ECF6F1;
+
+  /* Grano de papel, estático. Las alfas (5 % oscuro, 3,5 % claro) son el tope:
+     en el peor píxel la tinta de Avanta sobre crema baja a 4,56:1 y el
+     --on-dark-1 sobre el campo de Olea a 4,65:1. No subirlas. Solo va en
+     fondos de sección, hero y pie, nunca en tarjetas. */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .07 0 0 0 0 .08 0 0 0 0 .12 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  /* Glifo de los antetítulos: el abanico del sol del logo, en miniatura */
+  --eyebrow-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M8 8.4V2.2M8 8.4 4.5 3.1M8 8.4l3.5-5.3M8 8.4 1.9 5.7M8 8.4l6.1-2.7M1.5 9.2h13' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
 
   --maxw: 1180px;
 
   /* Escala tipográfica */
-  --fs-display: clamp(2.5rem, 1.45rem + 3.35vw, 4rem);
-  --fs-h2:      clamp(2rem, 1.55rem + 1.55vw, 2.75rem);
-  --fs-h3:      1.5rem;
-  --fs-h4:      1.25rem;
-  --fs-lead:    clamp(1.125rem, 1.05rem + .35vw, 1.25rem);
-  --fs-body:    1.0625rem;
-  --fs-sm:      .9375rem;
-  --fs-xs:      .8125rem;
-  --fs-2xs:     .75rem;
+  --fs-display:  clamp(2.25rem, 1.4rem + 3.8vw, 4.5rem);
+  --fs-brand-h1: clamp(2.25rem, 1.5rem + 2.8vw, 4rem);
+  --fs-h2:       clamp(1.875rem, 1.45rem + 1.6vw, 2.875rem);
+  --fs-h3:       1.375rem;
+  --fs-h4:       1.1875rem;
+  --fs-lead:     clamp(1.125rem, 1.06rem + .3vw, 1.25rem);
+  --fs-body:     1.0625rem;
+  --fs-sm:       .9375rem;
+  --fs-xs:       .875rem;    /* 14 px: lo más pequeño que se lee en párrafo */
+  --fs-2xs:      .8125rem;   /* 13 px: solo rótulos en mayúsculas de una línea */
+
+  /* Medidas de línea */
+  --measure:      68ch;
+  --measure-note: 72ch;
+  --measure-lead: 56ch;
 
   /* Escala de espaciado */
   --sp-1: .5rem;
@@ -75,18 +113,24 @@
   --sp-8: 5rem;
   --sp-9: 7rem;
 
-  /* Radios: 8 / 12 / 20 / 28 / 999, más la proporción de los cuadrados */
-  --radius-xs:   8px;
-  --radius-sm:   12px;
-  --radius:      20px;
-  --radius-lg:   28px;
+  /* Radios: 6 / 10 / 14 / 20 / 999, más el arco y la proporción de los cuadrados.
+     Más secos que antes: el papel pide cantos casi rectos. */
+  --radius-xs:   6px;
+  --radius-sm:   10px;
+  --radius:      14px;
+  --radius-lg:   20px;
+  /* Radios elípticos en % y no 999px: con 999px el navegador reescala las cuatro
+     esquinas para que quepan y las de abajo se quedaban en 1,6 px. El 40 % del
+     alto es el 50 % del ancho en un marco 4:5, así que arriba sale medio punto. */
+  --radius-arch: 50% 50% var(--radius-sm) var(--radius-sm) / 40% 40% var(--radius-sm) var(--radius-sm);
   --radius-tile: 28%;
 
   --header-h:  76px;
 
-  /* Elevación: dos capas, una sola tinta */
-  --shadow-sm: 0 1px 2px rgba(19, 24, 64, .06), 0 2px 6px rgba(19, 24, 64, .05);
-  --shadow:    0 2px 6px rgba(19, 24, 64, .06), 0 14px 34px rgba(19, 24, 64, .10);
+  /* Elevación: las tarjetas no llevan sombra en reposo. --shadow es solo para
+     hover y para piezas destacadas; --shadow-lg, para el menú y el formulario. */
+  --shadow-sm: 0 1px 2px rgba(19, 24, 64, .05);
+  --shadow:    0 1px 2px rgba(19, 24, 64, .05), 0 12px 32px -8px rgba(19, 24, 64, .12);
   --shadow-lg: 0 4px 10px rgba(19, 24, 64, .08), 0 30px 64px rgba(19, 24, 64, .16);
 
   --font-head: "Fraunces", Georgia, "Times New Roman", serif;
@@ -95,16 +139,24 @@
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
 
-/* La sombra de acento se declara en el <body> a propósito: las var() de dentro
-   de una custom property se resuelven en el elemento donde se declara, y la
-   clase de marca vive justo ahí, así que hereda el --accent-rgb correcto. */
-body { --shadow-accent: 0 2px 6px rgb(var(--accent-rgb) / .18), 0 12px 28px -10px rgb(var(--accent-rgb) / .45); }
+/* Acentos por marca (se aplican con class en <body>).
+   Campos de marca a 160°, oscurecidos para que el --on-dark-1 aguante el grano:
+   Avanta 8,33:1 · Séneca 6,29 (antes 4,89) · Axioma 8,03 · Olea 5,02 (antes 4,22).
+   Sobre estos campos el texto solo puede ser #fff, --on-dark-1 o blanco al 88 %;
+   nunca --on-dark-2 ni --on-dark-3 (el --on-dark-2 sobre Olea da 3,09). */
+.brand-avanta { --accent:#C9912B; --accent-rgb:201 145 43; --accent-soft:rgba(201,145,43,.12); --accent-ink:#8A5F14; --accent-ink-strong:#6E4B10; --brand-grad:linear-gradient(160deg,#22338F,var(--navy-deep-grad)); --brand-rule:#F6C61C; }
+.brand-seneca { --accent:#2647C4; --accent-rgb:38 71 196;  --accent-soft:rgba(38,71,196,.12);  --accent-ink:#2647C4; --accent-ink-strong:#1a328f; --brand-grad:linear-gradient(160deg,#2343B8,#16308F); --brand-rule:#6F8BFF; }
+.brand-axioma { --accent:#7A5AF8; --accent-rgb:122 90 248; --accent-soft:rgba(122,90,248,.14); --accent-ink:#5A36E0; --accent-ink-strong:#4526B8; --brand-grad:linear-gradient(160deg,#3B2A9E,#241A6B); --brand-rule:#7A5AF8; }
+.brand-olea   { --accent:#1F9D63; --accent-rgb:31 157 99;  --accent-soft:rgba(31,157,99,.13);  --accent-ink:#146B43; --accent-ink-strong:#0F5334; --brand-grad:linear-gradient(160deg,#136B45,#0F5334); --brand-rule:#1F9D63; }
 
-/* Acentos por marca (se aplican con class en <body>) */
-.brand-avanta { --accent:#C9912B; --accent-rgb:201 145 43; --accent-soft:rgba(201,145,43,.12); --accent-ink:#8A5F14; --accent-ink-strong:#6E4B10; --brand-grad:linear-gradient(135deg,#22338f,var(--navy-deep-grad)); }
-.brand-seneca { --accent:#2647C4; --accent-rgb:38 71 196;  --accent-soft:rgba(38,71,196,.12);  --accent-ink:#2647C4; --accent-ink-strong:#1a328f; --brand-grad:linear-gradient(135deg,#274ad0,#16308f); }
-.brand-axioma { --accent:#7A5AF8; --accent-rgb:122 90 248; --accent-soft:rgba(122,90,248,.14); --accent-ink:#5A36E0; --accent-ink-strong:#4526B8; --brand-grad:linear-gradient(135deg,#5A36E0,#4526B8); }
-.brand-olea   { --accent:#1F9D63; --accent-rgb:31 157 99;  --accent-soft:rgba(31,157,99,.13);  --accent-ink:#146B43; --accent-ink-strong:#0F5334; --brand-grad:linear-gradient(135deg,#15784c,#0F5334); }
+/* Color de marca por elemento: cualquier pieza con data-c="…" (tarjeta de marca,
+   franja de capacidades, lista de la 404…) recibe su color, su tinta y su tinte.
+   El valor por defecto va en :where() para que no compita en especificidad. */
+:where(.brand-card, .marca-links li, .trust__item) { --c: var(--navy); --c-ink: var(--navy); --c-tint: var(--cream); }
+[data-c="avanta"] { --c: var(--c-avanta); --c-ink: var(--c-avanta-ink); --c-tint: var(--c-avanta-tint); }
+[data-c="seneca"] { --c: var(--c-seneca); --c-ink: var(--c-seneca-ink); --c-tint: var(--c-seneca-tint); }
+[data-c="axioma"] { --c: var(--c-axioma); --c-ink: var(--c-axioma-ink); --c-tint: var(--c-axioma-tint); }
+[data-c="olea"]   { --c: var(--c-olea);   --c-ink: var(--c-olea-ink);   --c-tint: var(--c-olea-tint); }
 
 /* ---------- Reset / base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -113,8 +165,8 @@ body {
   margin: 0;
   font-family: var(--font-body);
   color: var(--ink);
-  background: var(--white);
-  line-height: 1.6;
+  background: var(--paper);
+  line-height: 1.65;
   font-size: var(--fs-body);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -125,16 +177,22 @@ body {
 }
 img, svg { max-width: 100%; display: block; height: auto; }
 a { color: var(--navy); }
-h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.15; letter-spacing: normal; margin: 0 0 .4em; font-weight: 600; }
-h1, h2 { text-wrap: balance; }
-p { margin: 0 0 1rem; }
+/* No hay archivo cursiva ni negrita sintética: si algo pide una, mejor que no aparezca */
+h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.15; letter-spacing: normal; margin: 0 0 .4em; font-weight: 600; font-synthesis: none; }
+/* Títulos de tarjeta, plan, flujo, plegable y FAQ: Fraunces 600, apenas cerrado.
+   El 700 queda solo para .stats b y .cal__when. */
+h3, h4 { letter-spacing: -.005em; }
+h1, h2, h3 { text-wrap: balance; }
+p { margin: 0 0 1rem; text-wrap: pretty; }
 .container { width: min(100% - 2.5rem, var(--maxw)); margin-inline: auto; }
 /* Cualquier texto de acento, también los titulares grandes: el --accent puro
    se queda en 2,79:1 sobre la crema del hero y no llega ni al 3:1 de texto
-   grande. Con --accent-ink son 5,37:1 sobre #F9F7F1. */
+   grande. Con --accent-ink son 6,23:1 sobre el papel. */
 .accent { color: var(--accent-ink); }
 .accent-ink { color: var(--accent-ink); }  /* para texto normal sobre fondo claro */
 .text-balance { text-wrap: balance; }
+/* Cifras alineadas: CIF, fechas, contadores y precios */
+.tnum { font-variant-numeric: lining-nums tabular-nums; }
 /* Único hueco extra que hace falta: separar un bloque suelto de lo que tiene encima */
 .mt-gap { margin-top: var(--sp-5); }
 
@@ -147,6 +205,7 @@ p { margin: 0 0 1rem; }
 .section--dark :focus-visible,
 .brandhero :focus-visible,
 .cta-band :focus-visible,
+.offer :focus-visible,
 .site-footer :focus-visible { outline-color: #FFFFFF; box-shadow: 0 0 0 6px rgba(10,16,32,.85); }
 /* La tarjeta del formulario es blanca aunque cuelgue de .section--dark, así que
    recupera el anillo oscuro. Va después para ganar a igual especificidad. */
@@ -156,44 +215,97 @@ p { margin: 0 0 1rem; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
   font-family: var(--font-body); font-weight: 600; font-size: 1rem;
-  padding: .85rem 1.55rem; border-radius: 999px; border: 1.5px solid transparent;
+  min-height: 48px; padding: .75rem 1.5rem; border-radius: 999px; border: 1.5px solid transparent;
   text-decoration: none; cursor: pointer; white-space: nowrap;
-  transition: transform .2s var(--ease), box-shadow .2s var(--ease), background-color .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);
+  transition: transform .2s var(--ease), background-color .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);
 }
-.btn svg { width: 1.05em; height: 1.05em; stroke-width: 2.55; }
-.btn--primary { background: var(--accent-ink); color: #fff; box-shadow: var(--shadow-accent); }
-.btn--primary:hover { background: var(--accent-ink-strong); transform: translateY(-2px); box-shadow: 0 4px 10px rgb(var(--accent-rgb) / .22), 0 18px 34px -12px rgb(var(--accent-rgb) / .4); }
-.btn--ghost { background: transparent; color: var(--navy); border-color: rgba(27,42,142,.25); }
-.btn--ghost:hover { background: var(--navy); color: #fff; border-color: var(--navy); transform: translateY(-2px); }
-.btn--light { background: rgba(255,255,255,.1); color: #fff; border-color: rgba(255,255,255,.28); }
-.btn--light:hover { background: #fff; color: var(--midnight-1); transform: translateY(-2px); }
-.btn--small { padding: .6rem 1.15rem; font-size: var(--fs-sm); background: var(--navy); color: #fff; }
-.btn--small:hover { background: var(--navy-bright); transform: translateY(-2px); }
+.btn:hover { transform: translateY(-1px); }
+.btn:disabled:hover { transform: none; }
+.btn svg { width: 1.05em; height: 1.05em; stroke-width: 2; }
+
+/* Una sola acción principal por bloque. Sobre fondo claro el principal es
+   navy (blanco encima 11,88:1; en hover 8,84:1) y el acento no hace de botón. */
+.btn--primary { background: var(--navy); color: #fff; box-shadow: none; }
+.btn--primary:hover { background: var(--navy-hover); }
+.btn--ghost { background: rgba(255,255,255,.6); color: var(--navy); border-color: var(--ghost-border); }
+.btn--ghost:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+/* Secundario sobre fondo oscuro o de marca: borde blanco al 70 %
+   (6,15:1 sobre Avanta, 4,10:1 sobre Olea, por encima del 3:1 de 1.4.11) */
+.btn--light { background: transparent; color: #fff; border-color: rgba(255,255,255,.7); }
+.btn--light:hover { background: rgba(255,255,255,.12); color: #fff; }
+.btn--small { min-height: 44px; padding: .5rem 1.15rem; font-size: var(--fs-sm); background: var(--navy); color: #fff; }
+.btn--small:hover { background: var(--navy-hover); }
 .btn--block { width: 100%; }
+
+/* Principal sobre fondo oscuro o de marca: oro con texto medianoche
+   (11,75:1; en hover #FFD84D, 13,70:1). El canto del botón contra el campo
+   queda a 4,05:1 como mínimo. El anillo de foco invertido de esas zonas
+   sigue funcionando: el halo medianoche separa el anillo blanco del oro. */
+.section--dark .btn--primary,
+.brandhero__actions .btn--light:first-child,
+.cta-band .btn--light,
+.offer .btn--light { background: var(--gold); border-color: var(--gold); color: var(--midnight-1); }
+.section--dark .btn--primary:not(:disabled):hover,
+.brandhero__actions .btn--light:first-child:hover,
+.cta-band .btn--light:hover,
+.offer .btn--light:hover { background: #FFD84D; border-color: #FFD84D; color: var(--midnight-1); }
+/* La tarjeta del formulario es blanca aunque cuelgue de .section--dark: ahí
+   el principal vuelve a ser navy. El :not(:disabled) deja que el estado
+   inactivo del formulario (más abajo) siga mandando. */
+.section--dark .form .btn--primary:not(:disabled) { background: var(--navy); border-color: var(--navy); color: #fff; }
+.section--dark .form .btn--primary:not(:disabled):hover { background: var(--navy-hover); border-color: var(--navy-hover); }
+
+/* Enlaces dentro de texto corrido: subrayado fino que engorda al pasar */
+.prose a, .note a, .faq__answer a, .disclose__body a {
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em;
+}
+.prose a:hover, .note a:hover, .faq__answer a:hover, .disclose__body a:hover {
+  text-decoration-thickness: 2px; text-decoration-color: var(--accent);
+}
 
 /* ---------- Header / Navbar ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 100; /* sticky ya sirve de referencia al menu movil */
-  background: rgba(255,255,255,.94);
+  background: var(--paper);
   border-bottom: 1px solid var(--line);
 }
 @media (min-width: 861px) {
   @supports (backdrop-filter: blur(1px)) {
-    .site-header { background: rgba(255,255,255,.72); backdrop-filter: saturate(150%) blur(14px); }
+    .site-header { background: rgba(252,250,246,.88); backdrop-filter: saturate(150%) blur(14px); }
   }
 }
-.nav { display: flex; align-items: center; justify-content: space-between; min-height: var(--header-h); gap: 1rem; }
-.nav__logo { display: inline-flex; }
+/* El menú y la hamburguesa se empujan a la derecha con margin-left:auto, así
+   el sello de marca de las páginas de marca se queda pegado al logotipo. */
+.nav { display: flex; align-items: center; min-height: var(--header-h); gap: 1rem; }
+.nav__logo { display: inline-flex; flex: none; }
+/* Logotipo compacto, sin el lema: a 40 px de alto el lema no se leía */
 .nav__logo img { height: 40px; width: auto; }
+.nav__toggle, .nav__menu { margin-left: auto; }
+/* Sello de la marca en curso, al lado del logotipo del grupo. Es decorativo
+   (aria-hidden): el nombre ya lo da el h1 y el enlace con aria-current. */
+.nav__brand {
+  display: flex; align-items: center; gap: .5rem; flex: none;
+  padding-left: .9rem; margin-left: -.1rem; /* + el gap de 1rem = .9rem del logo */
+  border-left: 1px solid var(--line);
+  font: 600 1.0625rem/1.2 var(--font-head); color: var(--accent-ink); white-space: nowrap;
+}
+.nav__brand img { width: 24px; height: 24px; border-radius: var(--radius-xs); }
 .nav__menu { display: flex; align-items: center; gap: 1.7rem; }
-.nav__menu a { text-decoration: none; color: var(--ink); font-weight: 500; font-size: var(--fs-sm); position: relative; }
+/* padding vertical: diana de 40 px aunque el texto mida 15 */
+.nav__menu a { text-decoration: none; color: var(--ink); font-weight: 500; font-size: var(--fs-sm); position: relative; padding-block: .6rem; }
 .nav__menu a:not(.btn)::after {
-  content: ""; position: absolute; left: 0; bottom: -6px; height: 2px; width: 100%;
+  content: ""; position: absolute; left: 0; bottom: .3rem; height: 2px; width: 100%;
   background: var(--accent-ink); border-radius: 2px;
   transform: scaleX(0); transform-origin: left; transition: transform .25s var(--ease);
 }
-.nav__menu a:not(.btn):hover::after { transform: scaleX(1); }
-.nav__menu a.btn { color: #fff; }
+.nav__menu a:not(.btn):hover::after,
+.nav__menu a[aria-current]::after { transform: scaleX(1); }
+.nav__menu a[aria-current]::after { background: var(--accent-ink); }
+.nav__menu a.btn { color: #fff; padding-block: .5rem; }
+/* Entre 861 y 1023 px caben justo el logotipo, el sello y los seis enlaces */
+@media (min-width: 861px) and (max-width: 1023px) {
+  .nav__menu { gap: 1.15rem; }
+}
 .nav__toggle { display: none; flex-direction: column; gap: 5px; background: none; border: 0; padding: 8px; cursor: pointer; }
 .nav__toggle span { width: 26px; height: 2.5px; background: var(--navy); border-radius: 3px; transition: .25s var(--ease); }
 .nav__toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
@@ -201,92 +313,190 @@ p { margin: 0 0 1rem; }
 .nav__toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
 
 /* ---------- Utilidades de sección ---------- */
-.section { padding: clamp(var(--sp-7), 8vw, var(--sp-9)) 0; }
-/* Abre y cierra en blanco: la costura con la sección vecina queda a delta 0 */
-.section--cream { background: linear-gradient(180deg, #fff 0%, var(--cream) 18%, var(--cream) 82%, #fff 100%); }
-.section--dark { background: radial-gradient(900px 500px at 80% -10%, rgba(246,198,28,.10), transparent 60%), linear-gradient(165deg, var(--midnight-2) 0%, var(--midnight-1) 100%); color: var(--on-dark-1); }
-.section__head { max-width: none; margin-bottom: var(--sp-6); }
+.section { padding: clamp(3.5rem, 6vw, 6rem) 0; }
+/* Bandas de canto duro en vez de fundidos: crema con grano y filete arriba y abajo */
+.section--cream { background: var(--grain), var(--cream); border-block: 1px solid var(--line); }
+.section--dark { background: var(--grain-light), linear-gradient(170deg, var(--midnight-2), var(--midnight-1)); color: var(--on-dark-1); }
+/* Dos secciones seguidas del mismo tono se leen como una: sin el hueco doble
+   entre ellas ni el filete repetido. */
+.section:not(.section--cream, .section--dark) + .section:not(.section--cream, .section--dark) { padding-top: 0; }
+.section--cream + .section--cream { padding-top: 0; border-top: 0; }
+.section__head { max-width: none; margin-bottom: clamp(2rem, 4vw, 3rem); }
 .section__head--center { text-align: center; }
 .section__head--center .section__title,
 .section__head--center .section__lead { margin-inline: auto; }
+/* Cabecera partida: título a la izquierda, entradilla a la derecha, a ras de
+   la última línea. Solo en cabeceras no centradas que llevan .section__lead. */
+@media (min-width: 1000px) {
+  .section__head--split { display: grid; grid-template-columns: 5fr 7fr; column-gap: var(--sp-6); align-items: end; }
+  .section__head--split > .eyebrow,
+  .section__head--split > .section__title { grid-column: 1; }
+  .section__head--split > .section__lead { grid-column: 2; grid-row: 1 / span 2; margin-bottom: .4rem; }
+}
+/* Índice de sección (01, 02…) junto al antetítulo, solo en las páginas con
+   subnavegación: ayuda a situarse en un documento largo. El segundo «content»
+   lleva texto alternativo vacío para que el lector de pantalla no lea el
+   número; el primero es el respaldo de los navegadores que no lo entienden. */
+main { counter-reset: sec; }
+.section__head { counter-increment: sec; }
+.has-pagenav .section__head .eyebrow::after {
+  content: counter(sec, decimal-leading-zero);
+  content: counter(sec, decimal-leading-zero) / "";
+  font: 500 .9375rem/1 var(--font-head); color: var(--accent-ink); letter-spacing: 0;
+  font-variant-numeric: lining-nums tabular-nums;
+  /* el gap de .5rem del antetítulo ya pone el aire; el filete separa */
+  padding-left: .6rem; border-left: 1px solid var(--line);
+}
 
-/* Antetítulos: un solo lenguaje, la píldora del hero solo cambia el fondo */
+/* Antetítulos: un solo lenguaje para los tres */
 .eyebrow, .brandhero__kicker, .hero__eyebrow {
-  font-weight: 700; letter-spacing: .14em; text-transform: uppercase; line-height: 1.2;
+  font-weight: 600; letter-spacing: .14em; text-transform: uppercase; line-height: 1.2;
 }
 .eyebrow { display: inline-flex; align-items: center; gap: .5rem; font-size: var(--fs-2xs); color: var(--accent-ink); margin-bottom: var(--sp-3); }
-.eyebrow::before { content: ""; width: 22px; height: 2px; background: currentColor; border-radius: 2px; }
+/* El guion de antes pasa a ser el abanico del sol, pintado con máscara para
+   que tome el color del acento (o el oro sobre oscuro) */
+.eyebrow::before {
+  content: ""; flex: none; width: 16px; height: 10px; background: var(--accent);
+  -webkit-mask: var(--eyebrow-glyph) center / contain no-repeat;
+  mask: var(--eyebrow-glyph) center / contain no-repeat;
+}
 .eyebrow--center::before { display: none; }
 .eyebrow--light { color: var(--gold); }
-.section__title { font-size: var(--fs-h2); line-height: 1.1; letter-spacing: -.015em; color: var(--navy); max-width: 20ch; }
+.eyebrow--light::before { background: var(--gold); }
+/* Titulares de sección: Fraunces ligera (500) y medida más ancha */
+.section__title { font-size: var(--fs-h2); font-weight: 500; line-height: 1.08; letter-spacing: -.012em; color: var(--navy); max-width: 24ch; }
 .section__title--light { color: #fff; }
 .section__lead { font-size: var(--fs-lead); line-height: 1.45; color: var(--gray); max-width: 58ch; }
 .section--dark .section__lead { color: var(--on-dark-2); }
 
 /* ---------- Hero ---------- */
-.hero { position: relative; overflow: hidden; padding: clamp(var(--sp-7), 8vw, var(--sp-9)) 0; background: linear-gradient(180deg, #fff 0%, var(--cream) 45%, var(--cream) 72%, #fff 100%); }
-/* La capa blanca final apaga el halo azul justo en el borde inferior, para que
-   el hero cierre en blanco puro y la costura con la franja quede a delta 0. */
-.hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,0) 88%, #fff 100%), radial-gradient(720px 360px at 88% 0%, rgba(246,198,28,.22), transparent 62%), radial-gradient(640px 420px at 5% 110%, rgba(27,42,142,.08), transparent 60%); pointer-events: none; }
-.hero__inner { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: 3.5rem; align-items: center; }
-.hero__eyebrow { display: inline-flex; align-items: center; gap: .55rem; background: rgba(27,42,142,.06); border: 1px solid rgba(27,42,142,.12); color: var(--navy); padding: .4rem 1rem; border-radius: 999px; font-size: var(--fs-xs); margin-bottom: var(--sp-4); }
+/* Papel con grano y un único lavado de oro arriba a la derecha, detrás del arco.
+   Sin fundidos ni halo azul: el hero cierra con un filete, como las bandas.
+   El navy sobre el lavado sigue en 10,69:1. */
+.hero {
+  position: relative; overflow: hidden; padding: clamp(var(--sp-7), 8vw, var(--sp-9)) 0;
+  background: radial-gradient(640px 380px at 82% 8%, rgba(246,198,28,.14), transparent 65%), var(--grain), var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.hero__inner { position: relative; display: grid; grid-template-columns: 1.4fr .6fr; gap: 4rem; align-items: center; }
+/* Rótulo llano, sin la píldora de antes: el punto de oro basta como señal */
+.hero__eyebrow { display: inline-flex; align-items: center; gap: .55rem; color: var(--accent-ink); font-size: var(--fs-2xs); margin-bottom: var(--sp-4); }
 .hero__eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(246,198,28,.25); }
-.hero__title { font-size: var(--fs-display); line-height: 1.05; letter-spacing: -.02em; font-weight: 600; color: var(--navy); }
-.hero__subtitle { font-size: var(--fs-lead); line-height: 1.45; color: var(--gray); max-width: 34ch; margin-top: .4rem; text-wrap: pretty; }
+/* Fraunces a 440 con el corte óptico de cartel (opsz 144): a este tamaño el
+   600 de antes se veía pastoso */
+.hero__title { font-size: var(--fs-display); line-height: 1.03; letter-spacing: -.014em; font-weight: 440; font-variation-settings: "opsz" 144; color: var(--navy); max-width: 17ch; }
+/* La doble raya del contable bajo el único acento del sitio. El texto sigue en
+   navy (11,39:1 sobre papel): el oro solo subraya, nunca es texto. */
+.hero__title .accent {
+  color: var(--navy);
+  text-decoration: underline double var(--gold);
+  text-decoration-thickness: .045em; text-underline-offset: .13em; text-decoration-skip-ink: auto;
+}
+.hero__subtitle { font-size: var(--fs-lead); line-height: 1.45; color: var(--gray); max-width: var(--measure-lead); margin-top: .4rem; text-wrap: pretty; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 1rem; margin: var(--sp-5) 0 var(--sp-4); }
-.hero__note { font-size: var(--fs-sm); color: var(--gray); max-width: 50ch; border-left: 3px solid var(--accent-ink); padding-left: 1rem; }
-.hero__art { position: relative; }
-.hero__art img { width: 100%; max-width: 440px; margin-inline: auto; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); }
-.hero__badge { position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%); background: #fff; box-shadow: var(--shadow); border: 1px solid var(--line); border-radius: 999px; padding: .55rem 1.2rem; font-size: var(--fs-xs); font-weight: 600; color: var(--navy); white-space: nowrap; }
+/* El caso típico va en una ficha aparte, no como cita con barra: es un ejemplo,
+   no una advertencia, y así no se confunde con los avisos .note */
+.hero__note {
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 1.1rem 1.35rem; max-width: 56ch; margin: 0;
+  font-size: var(--fs-sm); line-height: 1.6; color: var(--gray);
+}
+.hero__note-lead { display: block; font: 600 1rem/1.35 var(--font-head); color: var(--navy); margin-bottom: .2rem; }
+.hero__art { position: relative; margin: 0; }
+/* Pie del arco: el lema y el colofón con los datos de la sociedad, a la vista */
+.hero__art figcaption { text-align: center; margin-top: .9rem; }
+.hero__badge { display: block; font-size: var(--fs-sm); font-weight: 500; line-height: 1.4; color: var(--navy); }
+/* El colofón va siempre en dos líneas fijas (razón social / CIF y ciudad): en la
+   columna del arco no cabe en una, y partido por el navegador dejaba el
+   separador «·» colgando al final de la primera línea. */
+.hero__colophon { display: block; margin-top: .2rem; font-size: var(--fs-xs); line-height: 1.5; color: var(--gray); font-variant-numeric: lining-nums tabular-nums; }
+.hero__colophon-line { display: block; }
+/* El «·» entre las dos líneas solo se ve sin CSS (lectores de texto, copia) */
+.hero__colophon-sep { display: none; }
+
+/* ---------- Arco ----------
+   Arco de herradura de la Mezquita con dovelas alternas en oro y terracota
+   apagada, y el abanico del sol del logo al pie. Es la firma cultural del sitio:
+   una sola vez por pantalla. Las dovelas son decorativas (aria-hidden); los
+   colores no llevan texto encima, así que no entran en la cuenta de contraste. */
+.arch { width: 100%; max-width: 360px; margin-inline: auto; }
+.arch__alfiz { fill: none; stroke: var(--navy); stroke-width: 1.5; opacity: .55; }
+.arch__win { fill: #fff; }
+.arch__v1 { fill: rgba(246,198,28,.7); }
+.arch__v2 { fill: rgba(180,85,58,.55); }
+.arch__line, .arch__ground { fill: none; stroke: var(--navy); stroke-width: 1.5; }
+.arch__sun { fill: var(--gold); stroke: #D9711A; stroke-width: 2; }
 
 /* ---------- Trust strip ---------- */
-/* La línea de abajo cierra la franja: sin ella los cuatro items flotan sueltos
-   en el blanco. Arriba no lleva nada, para que la costura con el hero sea plana. */
-.trust { background: var(--white); border-bottom: 1px solid var(--line); }
-.trust__inner { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-5); align-items: center; justify-content: center; padding: var(--sp-3) 0; }
-.trust__item { display: inline-flex; align-items: center; gap: .55rem; font-size: var(--fs-sm); font-weight: 500; color: var(--gray); }
-.trust__item svg { width: 20px; height: 20px; stroke-width: 2.15; color: var(--accent-ink); }
+/* La franja es la leyenda de las cuatro marcas: cada capacidad lleva el tinte y
+   la tinta de su marca (mapa [data-c] del principio), en cuatro celdas con
+   filete vertical. Banda blanca con filete arriba y abajo. */
+.trust { background: var(--white); border-block: 1px solid var(--line); }
+/* El hero ya cierra con su filete: sin esto la costura sería de 2 px */
+.hero + .trust { border-top: 0; }
+.trust__inner { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; padding: 0; }
+.trust__item { display: flex; align-items: center; gap: .75rem; padding: 1.1rem 1.25rem; font-size: var(--fs-sm); font-weight: 500; line-height: 1.35; color: var(--ink); }
+.trust__item + .trust__item { border-left: 1px solid var(--line); }
+.trust__ico { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: var(--radius-xs); background: var(--c-tint); }
+.trust__ico svg { width: 18px; height: 18px; stroke-width: 1.75; color: var(--c-ink); }
+/* Leyenda de marcas en 2 × 2: sin filetes verticales y uno suave sobre la
+   segunda fila. Desde 1099 px y no desde 860: por debajo de 1100, en cuatro
+   columnas, los rótulos partían en dos o tres líneas desiguales. Es el mismo
+   corte en el que las tarjetas de marca pasan a cuatro. Por debajo de 400 px
+   pasa a una columna (bloque Responsive). */
+@media (max-width: 1099px) {
+  .trust__inner { grid-template-columns: 1fr 1fr; column-gap: 1.25rem; }
+  .trust__item { padding: 1rem 0; }
+  .trust__item + .trust__item { border-left: 0; }
+  .trust__item:nth-child(n+3) { border-top: 1px solid var(--line-soft); }
+}
 
 /* ---------- Iconos ---------- */
 .icon-badge { width: 56px; height: 56px; border-radius: var(--radius-tile); display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-ink); margin-bottom: var(--sp-3); }
-.icon-badge svg { width: 28px; height: 28px; stroke-width: 1.55; }
+.icon-badge svg { width: 28px; height: 28px; stroke-width: 1.75; }
 
 /* ---------- Marcas del grupo (tarjetas-enlace) ---------- */
 .brands { display: grid; grid-template-columns: 1fr; gap: var(--sp-4); }
 @media (min-width: 600px)  { .brands { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1100px) { .brands { grid-template-columns: repeat(4, 1fr); gap: 1.25rem; } }
+/* El color de cada tarjeta sale del mapa genérico [data-c] de arriba.
+   El filete de 3 px de la marca está siempre (antes solo aparecía al pasar el
+   ratón, y en táctil no se veía nunca) y el tinte ocupa la franja del sello:
+   6,75rem = 1,6 de relleno + 3,5 del sello + 1,65 de aire, el sello centrado. */
 .brand-card {
-  --c: var(--navy);
-  --c-ink: var(--navy);
   position: relative; display: flex; flex-direction: column;
-  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 2rem; text-decoration: none; color: inherit; overflow: hidden;
-  box-shadow: var(--shadow-sm);
-  transition: transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s var(--ease);
+  background: linear-gradient(var(--c-tint) 0 6.75rem, #fff 6.75rem);
+  border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 1.6rem; text-decoration: none; color: inherit; overflow: hidden;
+  transition: box-shadow .25s var(--ease), border-color .25s var(--ease);
 }
-@media (min-width: 1100px) { .brand-card { padding: 1.75rem 1.6rem; } }
-.brand-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--c); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
-.brand-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--c); }
-.brand-card:hover::before { transform: scaleX(1); }
-.brand-card[data-c="avanta"] { --c: var(--c-avanta); --c-ink: var(--c-avanta-ink); }
-.brand-card[data-c="seneca"] { --c: var(--c-seneca); --c-ink: var(--c-seneca-ink); }
-.brand-card[data-c="axioma"] { --c: var(--c-axioma); --c-ink: var(--c-axioma-ink); }
-.brand-card[data-c="olea"]   { --c: var(--c-olea);   --c-ink: var(--c-olea-ink); }
-.brand-card__mark { width: 64px; height: 64px; border-radius: var(--radius-tile); box-shadow: var(--shadow-sm); margin-bottom: var(--sp-4); }
-.brand-card__name { font-size: var(--fs-h3); font-weight: 700; line-height: 1.25; color: var(--navy); margin-bottom: .15rem; }
-.brand-card__name b { color: var(--c-ink); font-weight: 700; }
-.brand-card__tag { font-size: var(--fs-xs); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--c-ink); margin-bottom: .9rem; }
+/* El filete es una barra recta recortada por el overflow de la tarjeta, no una
+   sombra interior: la sombra seguía el radio de 14 px y se doblaba hacia abajo
+   en las dos esquinas, como un corchete. */
+.brand-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--c); }
+.brand-card:hover { border-color: var(--c); box-shadow: var(--shadow); }
+.brand-card__mark { width: 56px; height: 56px; border-radius: var(--radius-tile); margin-bottom: 2.75rem; }
+/* El nombre arranca ya en blanco, 1,1rem por debajo del tinte */
+.brand-card__name { font-size: 1.5rem; font-weight: 600; line-height: 1.2; color: var(--c-ink); margin-bottom: .2rem; }
+.brand-card__name b { color: var(--c-ink); font-weight: 600; }
+/* Rótulo en tipo de frase, no en versalitas: dos líneas en mayúsculas no se leen */
+.brand-card__tag { font-size: var(--fs-sm); font-weight: 500; line-height: 1.4; color: var(--c-ink); margin-bottom: .9rem; }
 .brand-card__desc { color: var(--gray); font-size: var(--fs-sm); flex: 1; text-wrap: pretty; }
 .brand-card__cta { display: inline-flex; align-items: center; gap: .45rem; margin-top: var(--sp-4); font-weight: 600; color: var(--c-ink); }
 .brand-card__cta svg { width: 1.05em; height: 1.05em; stroke-width: 2.55; transition: transform .25s var(--ease); }
-.brand-card:hover .brand-card__cta svg { transform: translateX(4px); }
+.brand-card:hover .brand-card__cta svg { transform: translateX(3px); }
 
 /* ---------- Tarjetas de servicios ---------- */
 .cards { display: grid; grid-template-columns: 1fr; gap: var(--sp-4); }
 @media (min-width: 640px) { .cards { grid-template-columns: repeat(2, 1fr); } }
-.card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 2rem; box-shadow: var(--shadow-sm); transition: transform .22s var(--ease), box-shadow .22s var(--ease), border-color .22s var(--ease); }
-.card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--accent); }
-.card__title { font-size: var(--fs-h3); font-weight: 700; line-height: 1.25; color: var(--navy); }
+/* Receta única de tarjeta (también .audience__item, .deliver__item, .scope__col,
+   .step y .next-pages a): blanco (--card-warm sobre crema), filete de 1 px,
+   radio y ninguna sombra en reposo. Sin elevación ni salto al pasar el ratón:
+   la sombra y el borde de acento se reservan a las tarjetas que son un enlace
+   entero, para no prometer un clic que no existe. */
+.card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 2rem; box-shadow: none; }
+.section--cream :is(.card, .audience__item, .deliver__item, .scope__col, .step, .next-pages a) { background: var(--card-warm); }
+.card__title { font-size: var(--fs-h3); font-weight: 600; line-height: 1.25; color: var(--navy); }
 .card__what { color: var(--gray); font-size: var(--fs-sm); text-wrap: pretty; }
 .card__list { margin: auto 0 0; padding: var(--sp-3) 0 0; border-top: 1px solid var(--line); list-style: none; }
 .card__list li { position: relative; padding-left: 1.6rem; margin-bottom: .5rem; font-size: var(--fs-sm); }
@@ -298,41 +508,98 @@ p { margin: 0 0 1rem; }
 }
 
 /* ---------- Por qué (dark) ---------- */
-.porque { display: grid; grid-template-columns: .85fr 1.15fr; gap: 3.5rem; align-items: center; }
-.porque__media img { width: 100%; max-width: 380px; margin-inline: auto; filter: drop-shadow(0 24px 48px rgba(0,0,0,.32)); }
-.features { list-style: none; margin: 1.8rem 0 0; padding: 0; display: grid; gap: var(--sp-4); }
-.features li { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start; max-width: 62ch; }
-.features .f-ico { width: 42px; height: 42px; border-radius: var(--radius-tile); display: grid; place-items: center; background: rgba(246,198,28,.14); color: var(--gold); }
-.features .f-ico svg { width: 22px; height: 22px; stroke-width: 2; }
-.features h3 { color: #fff; font-size: var(--fs-h4); font-weight: 700; line-height: 1.3; margin-bottom: .35em; }
+/* Sin la ilustración de antes: el titular a la izquierda, fijo mientras se
+   leen las cuatro razones en una rejilla de 2 × 2 a la derecha. */
+.porque { display: grid; grid-template-columns: 1fr; gap: var(--sp-5); }
+@media (min-width: 1000px) {
+  .porque { grid-template-columns: 5fr 7fr; gap: 4rem; align-items: start; }
+  .porque__content { position: sticky; top: calc(var(--header-h) + 2rem); }
+  /* El primer filete de la rejilla baja hasta la altura de la versalita de la
+     izquierda: sin esto quedaba unos 10 px por encima y las dos columnas no
+     arrancaban en la misma línea */
+  .porque .features { margin-top: .6rem; }
+}
+.porque__content .section__title { margin-bottom: 0; }
+.features { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-5); }
+@media (min-width: 760px) { .features { grid-template-columns: 1fr 1fr; gap: 2rem 3rem; } }
+/* Cada razón arranca con un filete, como una entrada de índice; icono encima */
+.features li { display: grid; grid-template-columns: 1fr; gap: .9rem; align-content: start; border-top: 1px solid rgba(255,255,255,.12); padding-top: 1.25rem; }
+.features .f-ico { width: 36px; height: 36px; border-radius: var(--radius-sm); display: grid; place-items: center; background: rgba(246,198,28,.12); color: var(--gold); }
+.features .f-ico svg { width: 20px; height: 20px; stroke-width: 1.75; }
+.features h3 { color: #fff; font-size: var(--fs-h4); font-weight: 600; line-height: 1.3; margin-bottom: .35em; }
+/* --on-dark-2 da 7,65:1 sobre --midnight-2 */
 .features p { color: var(--on-dark-2); margin: 0; font-size: var(--fs-sm); max-width: 62ch; }
 
 /* ---------- Proceso ---------- */
 .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: var(--sp-4); }
 @media (min-width: 600px)  { .steps { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1100px) { .steps { grid-template-columns: repeat(4, 1fr); } }
-.step { position: relative; background: #fff; border-radius: var(--radius); padding: 2rem 1.7rem; border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
-.step__num { display: grid; place-items: center; width: 46px; height: 46px; border-radius: var(--radius-tile); background: var(--brand-grad); color: #fff; font-family: var(--font-head); font-weight: 700; font-size: var(--fs-h4); margin-bottom: var(--sp-3); }
-.step__title { font-size: var(--fs-h4); font-weight: 700; line-height: 1.3; color: var(--navy); margin-bottom: .35em; }
+.step { position: relative; background: #fff; border-radius: var(--radius); padding: 2rem 1.7rem; border: 1px solid var(--line); box-shadow: none; }
+.step__num { display: grid; place-items: center; width: 46px; height: 46px; border-radius: var(--radius-tile); background: var(--brand-grad); color: #fff; font-family: var(--font-head); font-weight: 600; font-size: var(--fs-h4); margin-bottom: var(--sp-3); }
+.step__title { font-size: var(--fs-h4); font-weight: 600; line-height: 1.3; color: var(--navy); margin-bottom: .35em; }
 .step p { color: var(--gray); margin: 0; font-size: var(--fs-sm); }
 
 /* ---------- Nosotros ---------- */
-.nosotros { display: grid; grid-template-columns: .8fr 1.2fr; gap: 3.5rem; align-items: center; }
-.photo-placeholder { aspect-ratio: 4/5; max-width: 340px; margin-inline: auto; border-radius: var(--radius-lg); overflow: hidden; background: var(--brand-grad); display: grid; place-items: center; padding: var(--sp-5); box-shadow: var(--shadow-lg); }
-.photo-placeholder img { width: 72%; }
+.nosotros { display: grid; grid-template-columns: .8fr 1.2fr; gap: 3.5rem; align-items: start; }
+/* Marco en arco de medio punto (--radius-arch) con un filete de oro por dentro,
+   a 12 px del canto. Mientras no hay retrato, lleva el sol del logo al pie.
+   Pegado a la izquierda de su columna, como todo lo demás de la página:
+   centrado quedaba sangrado unos 65 px respecto a la retícula. */
+.photo-placeholder {
+  aspect-ratio: 4/5; max-width: 320px; margin-inline: 0; overflow: hidden;
+  border-radius: var(--radius-arch); background: var(--grain), var(--cream);
+  outline: 1px solid rgba(201,145,43,.7); outline-offset: -12px; box-shadow: none;
+  display: flex; align-items: flex-end; justify-content: center; padding-bottom: 12%;
+}
+/* El viewBox del sol va recortado a su contorno (70 70 300 125): con el lienzo
+   de 440 del arco, al 60 % el sol quedaba en un tercio de eso y se perdía. */
+.photo-placeholder .sun { width: 60%; }
+/* Con el retrato real: la foto llena el arco y el relleno sobra */
+.photo-placeholder:has(img) { padding-bottom: 0; }
+.photo-placeholder img { width: 100%; height: 100%; object-fit: cover; }
 .nosotros p { max-width: 62ch; }
-.nosotros__name { font-size: var(--fs-sm); color: var(--gray); border-left: 3px solid var(--accent-ink); padding-left: 1rem; max-width: 62ch; }
+/* Ficha al margen, con el hilo de oro del grupo en vez de la barra de acento */
+.nosotros__name {
+  font-size: var(--fs-sm); color: var(--gray); max-width: 62ch;
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: inset 3px 0 0 var(--gold); padding: 1.1rem 1.35rem 1.1rem 1.5rem;
+}
 
 /* ---------- Contacto ---------- */
 .contacto { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: start; }
+/* La columna de datos acompaña al formulario mientras se baja por él */
+@media (min-width: 861px) {
+  .contacto__intro { position: sticky; top: calc(var(--header-h) + 2rem); }
+}
 .contacto__lead { color: var(--on-dark-2); line-height: 1.45; max-width: 62ch; }
 .contacto__list { list-style: none; margin: 1.8rem 0 0; padding: 0; display: grid; gap: 1rem; }
 .contacto__list li { display: flex; align-items: center; gap: .8rem; color: var(--on-dark-1); }
-.contacto__list svg { width: 20px; height: 20px; stroke-width: 2.15; color: var(--gold); flex-shrink: 0; }
+.contacto__list svg { width: 20px; height: 20px; stroke-width: 1.75; color: var(--gold); flex-shrink: 0; }
 .contacto__list a { color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.28); }
 .contacto__list a:hover { border-color: var(--gold); color: var(--gold); }
-.form { background: #fff; color: var(--ink); border-radius: var(--radius); padding: 2rem; box-shadow: var(--shadow-lg); }
-.form__notice { background: var(--cream); border-left: 3px solid var(--accent-ink); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: .9rem 1.1rem; font-size: var(--fs-sm); color: var(--gray); margin-bottom: var(--sp-4); }
+/* «(alta en curso)» como etiqueta de estado: --on-dark-2 da 6,04:1 aquí */
+.chip { display: inline-block; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: .05rem .55rem; font-size: var(--fs-xs); line-height: 1.5; color: var(--on-dark-2); white-space: nowrap; }
+.form { background: #fff; color: var(--ink); border-radius: var(--radius-lg); padding: 2rem; box-shadow: var(--shadow-lg); }
+/* Aviso del formulario en el tono «dato» (azul): informa, no advierte.
+   #1A2340 sobre #F1F4FB da 14,04:1. */
+.form__notice {
+  display: flex; align-items: flex-start; gap: .6rem;
+  background: #F1F4FB; box-shadow: inset 3px 0 0 var(--navy); border-radius: var(--radius-sm);
+  padding: 1.1rem 1.35rem 1.1rem 1.5rem; font-size: var(--fs-sm); line-height: 1.55; color: #1A2340;
+  margin-bottom: var(--sp-4); max-width: var(--measure-note);
+}
+.form__notice svg { flex: none; width: 18px; height: 18px; margin-top: .1em; stroke-width: 1.75; color: var(--navy); }
+/* Los campos van en un <fieldset disabled>: uno solo desactiva todos */
+.form__fields { border: 0; margin: 0; padding: 0; min-width: 0; }
+/* Formulario pendiente: se insinúan los dos primeros campos y el resto se
+   funde. Dentro solo hay controles inactivos (no enfocables), así que el
+   recorte no esconde nada a quien navega con teclado; la casilla con el
+   enlace legal y el botón quedan fuera del fieldset y a la vista. */
+.form--pending .form__fields {
+  max-height: 15rem; overflow: hidden;
+  -webkit-mask-image: linear-gradient(#000 50%, transparent);
+  mask-image: linear-gradient(#000 50%, transparent);
+}
 .form__row { margin-bottom: var(--sp-3); }
 .form label { display: block; font-weight: 600; font-size: var(--fs-sm); margin-bottom: .45rem; }
 .form input, .form select, .form textarea { width: 100%; font-family: inherit; font-size: 1rem; padding: .8rem .95rem; border: 1.5px solid var(--line-strong); border-radius: var(--radius-sm); background: #fbfaf6; color: var(--ink); transition: border-color .2s, background .2s, box-shadow .2s; }
@@ -348,9 +615,14 @@ p { margin: 0 0 1rem; }
 }
 .form input:focus-visible, .form select:focus-visible, .form textarea:focus-visible { outline: 3px solid #0A1020; outline-offset: 2px; border-color: #0A1020; background-color: #fff; }
 .form textarea { resize: vertical; }
-/* Inactivo sin opacity: el día que se active, los bordes no dan un salto de peso */
-.form :disabled { background-color: #F2F0EA; border-color: #B9BEC7; color: #5B6270; cursor: not-allowed; }
+/* Inactivo sin opacity: el día que se active, los bordes no dan un salto de peso.
+   Solo controles: el <fieldset disabled> también casa con :disabled y no debe
+   pintarse de gris. */
+.form :is(input, select, textarea, button):disabled { background-color: #F2F0EA; border-color: #B9BEC7; color: #5B6270; cursor: not-allowed; }
 .form .btn:disabled { box-shadow: none; }
+/* Botón del formulario pendiente: deja de parecer botón (trazo discontinuo,
+   esquinas de ficha) para no prometer un envío que no existe. #5B6270, 6,13:1. */
+.form--pending .btn:disabled { background: transparent; color: #5B6270; border: 1px dashed var(--line-strong); border-radius: var(--radius-sm); box-shadow: none; }
 .form__check { display: flex; align-items: flex-start; gap: .6rem; font-weight: 400; font-size: var(--fs-sm); margin-bottom: var(--sp-4); padding: .4rem 0; }
 .form__check input { width: 20px; height: 20px; margin-top: .3rem; }
 .form__check a { color: var(--navy); }
@@ -360,50 +632,145 @@ p { margin: 0 0 1rem; }
 .form__check:has(:disabled) a { color: var(--navy); }
 
 /* ---------- CTA band ---------- */
-.cta-band { background: var(--brand-grad); border-radius: var(--radius-lg); padding: clamp(var(--sp-5), 5vw, 3.5rem); text-align: center; color: #fff; box-shadow: var(--shadow-lg); }
-.cta-band h2 { color: #fff; font-size: var(--fs-h2); line-height: 1.1; letter-spacing: -.015em; max-width: 24ch; margin-inline: auto; }
+/* Campo de marca con grano, sin sombra. Centrada en móvil; en escritorio el
+   texto a la izquierda y el botón de oro a la derecha, a media altura. */
+.cta-band { background: var(--grain-light), var(--brand-grad); border-radius: var(--radius-lg); padding: clamp(var(--sp-5), 5vw, 3.5rem); text-align: center; color: #fff; box-shadow: none; }
+.cta-band h2 { color: #fff; font-size: var(--fs-h2); font-weight: 500; line-height: 1.08; letter-spacing: -.012em; max-width: 24ch; margin-inline: auto; }
 .cta-band p { color: var(--on-dark-1); max-width: 50ch; margin-inline: auto; line-height: 1.45; text-wrap: pretty; }
 .cta-band .btn { margin-top: var(--sp-4); }
-/* Es la llamada a la acción de cierre de la página: sólida, como el botón
-   principal del hero de marca. El botón fantasma daba 2,93:1 de borde. */
-.cta-band .btn--light { background: #fff; border-color: #fff; color: var(--accent-ink-strong); }
-.cta-band .btn--light:hover { background: var(--cream); color: var(--accent-ink-strong); }
+@media (min-width: 860px) {
+  .cta-band { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 2rem; text-align: left; }
+  .cta-band h2 { max-width: 22ch; margin-inline: 0; }
+  .cta-band p { margin-inline: 0; margin-bottom: 0; }
+  .cta-band .btn { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
+}
+/* Es la llamada a la acción de cierre de la página: sólida, en oro, como el
+   principal del hero de marca. Los colores están en el bloque de botones. */
 
 /* ---------- Footer ---------- */
-.site-footer { background: var(--midnight-1); color: var(--on-dark-2); padding-top: 3.5rem; border-top: 1px solid rgba(255,255,255,.10); }
+.site-footer { background: var(--grain-light), var(--midnight-1); color: var(--on-dark-2); padding-top: 3.5rem; border-top: 1px solid rgba(255,255,255,.10); }
 .section--dark + .site-footer { padding-top: 2.5rem; }
 .footer { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: var(--sp-5); padding-bottom: var(--sp-5); }
-.footer__brand img { height: 38px; width: auto; margin-bottom: 1rem; }
+/* Filete de oro de 48 px arriba a la izquierda: el hilo del grupo cierra la página.
+   Va fuera del flujo, por encima de la rejilla, para que el logotipo arranque a
+   la misma altura que los títulos de las otras dos columnas. */
+.footer__brand { position: relative; }
+.footer__brand::before { content: ""; position: absolute; top: -1.25rem; left: 0; width: 48px; height: 1px; background: var(--gold); }
+.footer__brand img { height: 40px; width: auto; margin-bottom: 1rem; }
 .footer__brand p { max-width: 40ch; font-size: var(--fs-sm); }
 .footer h2, .footer h3, .footer h4 { color: #fff; font-family: var(--font-body); font-size: var(--fs-xs); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 1rem; }
 .footer__col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .9rem; }
 .footer__col a { color: var(--on-dark-1); text-decoration: none; font-size: var(--fs-sm); }
 .footer__col a:hover { color: var(--gold); }
+/* Especialidades de Avanta como sublista: la jerarquía la da el filete, no un
+   guion escrito a mano en el texto del enlace */
+.footer__col .footer__sub { padding-left: .9rem; border-left: 1px solid rgba(255,255,255,.18); margin-top: .6rem; }
 .footer__legal { font-size: var(--fs-sm); }
+/* Los datos legales se leen, no se adivinan: --on-dark-1, 14,57:1 */
+.footer__legal p { color: var(--on-dark-1); }
 .footer__legal strong { color: #fff; }
 .footer__legal ul { margin-top: .8rem; }
-.placeholder { color: var(--on-dark-3); }
 .footer__bottom { border-top: 1px solid rgba(255,255,255,.08); padding: var(--sp-3) 0; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; justify-content: space-between; }
 .footer__bottom p { margin: 0; font-size: var(--fs-xs); color: var(--on-dark-3); }
-/* Pie corto de las páginas legales */
+/* Pie corto de las páginas legales: no hay nada encima, así que sobra el filete
+   gris de separación y en su lugar va el mismo hilo de oro que el pie completo */
+.site-footer > .footer__bottom:first-child { position: relative; border-top: 0; padding: 0 0 var(--sp-5); }
+.site-footer > .footer__bottom:first-child::before { content: ""; position: absolute; top: -1.25rem; left: 0; width: 48px; height: 1px; background: var(--gold); }
 .footer__links a { color: var(--on-dark-1); text-decoration: none; }
 .footer__links a:hover { color: var(--gold); }
 
 /* ---------- Páginas de marca: hero ---------- */
-.brandhero { position: relative; overflow: hidden; color: #fff; padding: clamp(var(--sp-7), 8vw, var(--sp-9)) 0; background: var(--brand-grad); }
-.brandhero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(600px 320px at 85% -10%, rgba(255,255,255,.14), transparent 60%); pointer-events: none; }
-.brandhero__inner { position: relative; display: grid; grid-template-columns: auto 1fr; gap: var(--sp-4); align-items: start; }
-.brandhero__mark { width: 96px; height: 96px; border-radius: var(--radius-tile); margin-top: .35em; box-shadow: 0 10px 30px rgba(10,16,32,.28), 0 0 0 2px rgba(255,255,255,.85); }
-.brandhero__kicker { display: inline-flex; align-items: center; gap: .5rem; font-size: var(--fs-xs); color: #fff; max-width: 18ch; margin-bottom: var(--sp-3); }
+/* Una sola plantilla para las seis páginas de marca: texto a la izquierda y, en
+   escritorio, el arco de la Mezquita solo en trazo con el sello de la marca al
+   pie. Sin el halo blanco de antes: campo de marca con grano claro y el
+   contraste del texto es el que dicen las cuentas del principio. Cierra con un
+   filete de 3 px en el color de la casa. */
+.brandhero {
+  position: relative; overflow: hidden; color: #fff; padding: clamp(var(--sp-7), 8vw, var(--sp-9)) 0;
+  background: var(--grain-light), var(--brand-grad);
+  border-bottom: 3px solid var(--brand-rule);
+}
+/* Móvil primero: una columna y el sello pequeño encima del antetítulo */
+.brandhero__inner { position: relative; display: grid; grid-template-columns: 1fr; gap: var(--sp-4); }
+.brandhero__text { min-width: 0; }
+.brandhero__art { order: -1; margin: 0; }
+.brandhero__art .arch { display: none; }
+.brandhero__mark { display: block; width: 56px; height: 56px; border-radius: var(--radius-tile); border: 1px solid rgba(255,255,255,.35); box-shadow: none; }
+@media (min-width: 1000px) {
+  .brandhero__inner { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 3rem; align-items: end; }
+  /* El margen negativo es el mismo clamp() del relleno inferior del hero: así el
+     arco baja hasta el filete de color y se queda de pie sobre él. El viewBox
+     del arco de marca acaba en su línea de suelo (541 y no 560) por eso mismo. */
+  .brandhero__art {
+    order: 0; position: relative; align-self: end; justify-self: end; width: min(100%, 400px);
+    margin-bottom: calc(-1 * clamp(var(--sp-7), 8vw, var(--sp-9)));
+  }
+  .brandhero__art .arch { display: block; max-width: none; }
+  /* El sello se aloja en el vano del arco, a la altura donde la portada tiene el sol */
+  .brandhero__mark { position: absolute; left: 50%; bottom: 9%; transform: translateX(-50%); width: 96px; height: 96px; }
+}
+/* Arco en trazo: sin rellenos, sin sol ni puntos, a un 20 % de blanco para que
+   acompañe al texto sin competir con él */
+.arch--outline .arch__v1, .arch--outline .arch__v2, .arch--outline .arch__win { fill: none; }
+.arch--outline .arch__alfiz, .arch--outline .arch__line, .arch--outline .arch__ground,
+.arch--outline .arch__v1, .arch--outline .arch__v2 { stroke: rgba(255,255,255,.2); stroke-width: 1.25; opacity: 1; }
+.arch--outline .arch__sun, .arch--outline .arch__dots { display: none; }
+/* El antetítulo es un <p>, así que necesita ganar a «.brandhero p» de abajo:
+   antes heredaba el cuerpo de entradilla y salía a 20 px en vez de rótulo. */
+.brandhero .brandhero__kicker {
+  display: block; font-size: var(--fs-2xs); line-height: 1.5; max-width: none;
+  letter-spacing: .14em; text-transform: uppercase; font-weight: 600;
+  color: rgb(255 255 255 / .88); margin-bottom: var(--sp-4);
+}
+.brandhero__kicker::before {
+  content: ""; display: inline-block; width: 16px; height: 10px; margin-right: .5rem; background: var(--gold);
+  -webkit-mask: var(--eyebrow-glyph) center / contain no-repeat;
+  mask: var(--eyebrow-glyph) center / contain no-repeat;
+}
 .brandhero__kicker a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.45); }
 .brandhero__kicker a:hover { border-color: #fff; }
-.brandhero h1 { font-size: clamp(2.75rem, 1.9rem + 2.7vw, 4rem); line-height: 1.05; letter-spacing: -.02em; color: #fff; max-width: 18ch; }
-.brandhero p { color: #fff; font-size: var(--fs-lead); line-height: 1.45; max-width: 46ch; text-wrap: pretty; }
+.brandhero h1 { font-size: var(--fs-brand-h1); font-weight: 440; font-variation-settings: "opsz" 144; line-height: 1.03; letter-spacing: -.014em; color: #fff; max-width: 18ch; }
+/* El «+» de «Erasmus+»: en el corte de cartel (opsz 144) Fraunces lo dibuja como
+   una crucecita de pelo que parecía un fallo. En el corte de texto y algo más
+   de peso llega al grosor de las letras de al lado. */
+.h-plus { font-variation-settings: "opsz" 36; font-weight: 500; }
+.brandhero p:not(.brandhero__kicker) { color: #fff; font-size: var(--fs-lead); line-height: 1.45; max-width: 46ch; text-wrap: pretty; }
 .brandhero__actions { margin-top: 1.8rem; display: flex; flex-wrap: wrap; gap: 1rem; }
-/* Jerarquía de los dos botones: el primero es el principal */
-.brandhero__actions .btn--light { border-color: rgba(255,255,255,.9); }
-.brandhero__actions .btn--light:first-child { background: #fff; border-color: #fff; color: var(--accent-ink-strong); }
-.brandhero__actions .btn--light:first-child:hover { background: var(--cream); }
+/* Jerarquía de los dos botones: el primero es el principal (oro) y el segundo
+   el secundario con borde blanco. Los colores están en el bloque de botones. */
+
+/* Datos del hero: texto llano separado por filetes, sin píldoras, porque una
+   píldora parece un botón y no lo es. Cuando la fila parte en dos, el filete
+   del primer dato de cada línea queda fuera del recorte (margen negativo +
+   clip-path), así ninguna línea empieza con una raya suelta. */
+.brandhero__facts {
+  list-style: none; margin: var(--sp-5) 0 0 calc(-1rem - 1px); padding: 0;
+  display: flex; flex-wrap: wrap; row-gap: .5rem;
+  clip-path: inset(0 0 0 calc(1rem + 1px));
+}
+.brandhero__facts li {
+  display: inline-flex; align-items: center; gap: .45rem;
+  padding: .15rem 1rem; border-left: 1px solid rgba(255,255,255,.25);
+  font: 500 var(--fs-xs)/1.4 var(--font-body); color: #fff;
+}
+.brandhero__facts svg { width: 16px; height: 16px; stroke-width: 1.75; flex: 0 0 auto; }
+/* Oro solo sobre el campo de Avanta (6,71:1); en las demás marcas, blanco */
+.brand-avanta .brandhero__facts svg { color: var(--gold); }
+@media (max-width: 599px) {
+  .brandhero__facts { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem 1rem; margin-left: 0; clip-path: none; }
+  .brandhero__facts li { padding: 0; border-left: 0; align-items: flex-start; }
+  .brandhero__facts li svg { margin-top: .1em; }
+}
+/* A 360 px las dos columnas partían los datos largos en tres líneas */
+@media (max-width: 399px) {
+  .brandhero__facts { grid-template-columns: 1fr; gap: .5rem; }
+}
+/* Por debajo de 520 px el antetítulo largo («Grupo CALIFAI · Proyectos
+   europeos») no cabe en una línea en versalitas y dejaba el «·» colgando: pasa
+   a caja normal, que sí cabe. Versalitas solo en rótulos de una línea. */
+@media (max-width: 520px) {
+  .brandhero .brandhero__kicker { text-transform: none; letter-spacing: .01em; font-size: var(--fs-xs); }
+}
 
 .backlink { display: inline-flex; align-items: center; gap: .4rem; font-weight: 600; text-decoration: none; color: var(--accent-ink); margin-bottom: var(--sp-4); }
 .backlink svg { width: 1.05em; height: 1.05em; stroke-width: 2.55; }
@@ -412,25 +779,30 @@ p { margin: 0 0 1rem; }
 /* ---------- Páginas legales ---------- */
 .legal { padding: clamp(2.5rem, 5vw, 4rem) 0; }
 .legal .container { max-width: 780px; }
-.legal h1 { color: var(--navy); font-size: var(--fs-h2); line-height: 1.1; letter-spacing: -.015em; }
-.legal h2 { color: var(--navy); font-size: var(--fs-h3); margin-top: var(--sp-5); }
+.legal h1 { color: var(--navy); font-size: var(--fs-h2); font-weight: 500; line-height: 1.08; letter-spacing: -.012em; }
+/* Cada apartado arranca con un filete suave, como las entradas del índice de
+   .disclose: la página se lee como un documento y no como un muro de texto */
+.legal h2 { color: var(--navy); font-size: var(--fs-h3); margin-top: var(--sp-5); padding-top: var(--sp-4); border-top: 1px solid var(--line-soft); }
+/* Enlaces dentro del texto legal, como en .prose. Fuera quedan el botón y la
+   lista de marcas de la 404, que ya parecen lo que son. */
+.legal p > a:not(.btn), .legal ul:not(.marca-links) > li > a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.legal p > a:not(.btn):hover, .legal ul:not(.marca-links) > li > a:hover { text-decoration-thickness: 2px; text-decoration-color: var(--accent); }
+.legal ul:not(.marca-links) { padding-left: 1.25rem; }
+.legal ul:not(.marca-links) > li { margin-bottom: .35rem; }
 /* El recuadro .note de estas páginas es el mismo componente que el del resto del
    sitio, declarado más arriba. No hace falta repetirlo aquí. */
 
 /* ---------- Lista de marcas de la página 404 ---------- */
 .marca-links { list-style: none; margin: var(--sp-5) 0 0; padding: 0; display: grid; gap: .75rem; }
-.marca-links li { --c: var(--navy); --c-ink: var(--navy); }
-.marca-links li[data-c="avanta"] { --c: var(--c-avanta); --c-ink: var(--c-avanta-ink); }
-.marca-links li[data-c="seneca"] { --c: var(--c-seneca); --c-ink: var(--c-seneca-ink); }
-.marca-links li[data-c="axioma"] { --c: var(--c-axioma); --c-ink: var(--c-axioma-ink); }
-.marca-links li[data-c="olea"]   { --c: var(--c-olea);   --c-ink: var(--c-olea-ink); }
+/* El color de cada fila sale del mapa genérico [data-c] del principio */
 .marca-links a {
   display: flex; align-items: baseline; flex-wrap: wrap; gap: .2rem .6rem;
   padding: .95rem 1.15rem; border: 1px solid var(--line); border-left: 3px solid var(--c);
   border-radius: var(--radius-sm); background: #fff; text-decoration: none; color: var(--ink);
-  transition: border-color .2s var(--ease), background-color .2s var(--ease), transform .2s var(--ease);
+  transition: border-color .2s var(--ease), background-color .2s var(--ease);
 }
-.marca-links a:hover { border-color: var(--c); background: var(--cream); transform: translateX(3px); }
+/* Al pasar, el tinte de su marca; sin desplazamiento, como el resto de tarjetas */
+.marca-links a:hover { border-color: var(--c); background: var(--c-tint); }
 .marca-links b { color: var(--c-ink); font-family: var(--font-head); font-size: var(--fs-h4); }
 .marca-links span { color: var(--gray); font-size: var(--fs-sm); }
 
@@ -442,59 +814,103 @@ p { margin: 0 0 1rem; }
 /* ---------- Migas ---------- */
 .crumbs { font-size: var(--fs-xs); color: var(--gray); margin-bottom: var(--sp-3); }
 .crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: .3rem .5rem; margin: 0; padding: 0; }
-.crumbs li:not(:last-child)::after { content: "/"; margin-left: .5rem; color: var(--line-strong); }
-.crumbs a { color: var(--gray); text-decoration: none; border-bottom: 1px solid transparent; }
+/* Barra en --gray (7,7:1 sobre papel; --line-strong se quedaba en 4,0:1). El
+   «/ ""» la deja fuera del lector de pantalla, como los números de sección. */
+.crumbs li:not(:last-child)::after { content: "/"; content: "/" / ""; margin-left: .5rem; color: var(--gray); }
+.crumbs a { color: var(--gray); text-decoration: none; border-bottom: 1px solid transparent; padding-block: .25rem; }
 .crumbs a:hover { color: var(--accent-ink); border-bottom-color: currentColor; }
 .crumbs [aria-current] { color: var(--ink); font-weight: 600; }
+/* Sello de fecha bajo las migas: la misma frase de la nota de alcance del
+   final, a la vista desde arriba. El punto de oro es solo decorativo. */
+.meta { margin: -.25rem 0 var(--sp-4); font-size: var(--fs-xs); line-height: 1.5; color: var(--gray); font-variant-numeric: lining-nums tabular-nums; }
+/* inline-block y no flex: con flex el <time> se separaba del resto de la frase */
+.meta::before { content: ""; display: inline-block; vertical-align: .12em; width: 6px; height: 6px; margin-right: .55rem; border-radius: 50%; background: var(--gold); }
 
 /* ---------- Subnavegación de página larga ----------
    Se pega justo debajo de la cabecera. Scroll horizontal en móvil,
    porque partirla en dos líneas descoloca el resto de la página. */
 .pagenav {
   position: sticky; top: var(--header-h); z-index: 90;
-  background: rgba(255,255,255,.95); border-bottom: 1px solid var(--line);
+  background: rgba(252,250,246,.97); border-bottom: 1px solid var(--line);
 }
+/* Papel translúcido, el mismo de la cabecera */
 @supports (backdrop-filter: blur(1px)) {
-  .pagenav { background: rgba(255,255,255,.82); backdrop-filter: saturate(150%) blur(12px); }
+  .pagenav { background: rgba(252,250,246,.9); backdrop-filter: saturate(150%) blur(12px); }
 }
-.pagenav__inner { display: flex; gap: 1.6rem; align-items: center; overflow-x: auto; scrollbar-width: none; padding: .7rem 0; }
+/* 8 px de colchón a cada lado para que el overflow no recorte el anillo de foco
+   del primer y el último enlace. Como también es .container, en vez de un margen
+   negativo (que lo descentraría) se ensancha 16 px y sigue centrado: el texto
+   queda alineado con el resto de la página. */
+.pagenav__inner {
+  display: flex; gap: 1.6rem; align-items: center; overflow-x: auto; scrollbar-width: none;
+  width: min(100% - 2.5rem + 16px, var(--maxw) + 16px); padding: .7rem 8px; scroll-padding-inline: 1.25rem;
+}
 .pagenav__inner::-webkit-scrollbar { display: none; }
 .pagenav a { white-space: nowrap; text-decoration: none; color: var(--gray); font-size: var(--fs-sm); font-weight: 500; padding: .25rem 0; border-bottom: 2px solid transparent; }
-.pagenav a:hover { color: var(--accent-ink); border-bottom-color: var(--accent); }
+.pagenav a:hover { color: var(--accent-ink-strong); border-bottom-color: var(--accent); }
 /* La sección en pantalla la marca script.js. Sin JavaScript no se marca ninguna y
-   la barra sigue siendo un índice perfectamente utilizable. */
-.pagenav a.is-current { color: var(--accent-ink); border-bottom-color: var(--accent-ink); font-weight: 600; }
-.pagenav__label { flex: 0 0 auto; font-size: var(--fs-2xs); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-ink); padding-right: .4rem; border-right: 1px solid var(--line); margin-right: .2rem; }
-@media (max-width: 860px) { .pagenav__label { display: none; } }
+   la barra sigue siendo un índice perfectamente utilizable.
+   Texto en --accent-ink-strong y no en --accent-ink: la barra es papel al 90 % y,
+   cuando pasa por encima de la oferta o de la banda de cierre (campo de marca
+   oscuro), el oro de Avanta bajaba justo a 4,5:1. El strong da 5,9:1 o más. */
+.pagenav a.is-current { color: var(--accent-ink-strong); border-bottom-color: var(--accent-ink); font-weight: 600; }
+.pagenav__label { flex: 0 0 auto; display: inline-flex; align-items: center; gap: .5rem; font-size: var(--fs-2xs); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-ink-strong); padding-right: .9rem; border-right: 1px solid var(--line); margin-right: .2rem; }
+.pagenav__label img { width: 16px; height: 16px; border-radius: 4px; }
+/* La llamada de la barra repite la del hero y se queda a la derecha. A 36 px de
+   alto (y no 44) para que la barra no crezca y siga cabiendo en el hueco que le
+   reserva .has-pagenav. Solo aparece desde 1200 px, donde la barra entera cabe
+   en las tres páginas: por debajo, con margin-left:auto era justo el botón lo
+   que se salía por la derecha y quedaba cortado por la mitad. */
+.pagenav a.pagenav__cta {
+  margin-left: auto; flex: none; min-height: 36px; padding: .35rem 1rem;
+  color: #fff; border: 1.5px solid transparent; font-weight: 600;
+}
+.pagenav a.pagenav__cta:hover { color: #fff; background: var(--navy-hover); border-color: transparent; }
+/* Mientras el hero está a la vista, su llamada ya está en pantalla: la de la
+   barra espera escondida para no repetir la misma acción dos veces en el primer
+   pantallazo. script.js pone .is-past-hero (o la pone de entrada si no hay
+   IntersectionObserver); sin JavaScript el botón se ve siempre. */
+.js .pagenav:not(.is-past-hero) .pagenav__cta { visibility: hidden; opacity: 0; }
+.pagenav a.pagenav__cta { transition: opacity .2s var(--ease), visibility .2s, background-color .2s var(--ease), color .2s var(--ease); }
+@media (max-width: 860px) {
+  .pagenav__label { display: none; }
+}
+/* Fundido a la derecha: avisa de que la barra sigue en scroll horizontal. Hasta
+   1199 px, porque entre 861 y 1199 (con el rótulo de marca a la vista) la barra
+   de Avanta tampoco cabe. El fundido tiene ancho fijo (2,5rem) y no un 12 %, y
+   detrás del último enlace va un separador vacío: el último enlace tiene que
+   poder salir siempre del fundido, tanto al llegar al final del scroll como
+   cuando la barra cabe entera y no hay scroll (antes «Preguntas» se quedaba
+   desvaído y su anillo de foco también). 1,6rem de hueco + 1rem del separador +
+   8 px de colchón = 49,6 px, más que los 40 del fundido. El scroll-padding del
+   final (3rem) también lo supera, para el enlace enfocado a mitad de barra. */
+@media (max-width: 1199px) {
+  .pagenav a.pagenav__cta { display: none; }
+  .pagenav__inner {
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent);
+    scroll-padding-inline: 1.25rem 3rem;
+  }
+  .pagenav__inner::after { content: ""; flex: 0 0 1rem; align-self: stretch; }
+}
 
 /* Cuando hay subnav, el ancla debe dejar sitio a las dos barras */
 .has-pagenav { scroll-padding-top: calc(var(--header-h) + 60px); }
-
-/* ---------- Hero de marca con datos ---------- */
-.brandhero__facts { list-style: none; margin: var(--sp-5) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
-.brandhero__facts li {
-  display: inline-flex; align-items: center; gap: .45rem;
-  font-size: var(--fs-xs); font-weight: 600; color: #fff;
-  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.26);
-  border-radius: 999px; padding: .4rem .9rem;
-}
-.brandhero__facts svg { width: 15px; height: 15px; stroke-width: 2.3; flex: 0 0 auto; }
-/* El hero de las páginas de servicio va a ancho completo, sin la marca al lado */
-.brandhero--wide .brandhero__inner { grid-template-columns: 1fr; }
-.brandhero--wide h1 { max-width: 22ch; }
-.brandhero--wide p { max-width: 62ch; }
 
 /* ---------- Perfiles de cliente ---------- */
 .audience { display: grid; grid-template-columns: 1fr; gap: var(--sp-4); }
 @media (min-width: 800px) { .audience { grid-template-columns: repeat(3, 1fr); } }
 .audience__item {
-  position: relative; background: #fff; border: 1px solid var(--line);
-  border-top: 3px solid var(--accent); border-radius: var(--radius);
-  padding: 1.9rem 1.7rem; box-shadow: var(--shadow-sm);
+  position: relative; background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 1.9rem 1.7rem; overflow: hidden;
 }
-.audience__item h3 { font-size: var(--fs-h4); font-weight: 700; color: var(--navy); margin-bottom: .5rem; }
+/* Barra de acento recta, recortada por la tarjeta, igual que .brand-card: ni un
+   border-top de 3 px ni una sombra interior sirven, los dos siguen el radio y se
+   curvan hacia abajo en las dos esquinas */
+.audience__item::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--accent); }
+.audience__item h3 { font-size: var(--fs-h4); font-weight: 600; color: var(--navy); margin-bottom: .5rem; }
 .audience__item p { color: var(--gray); font-size: var(--fs-sm); margin-bottom: .9rem; text-wrap: pretty; }
-.audience__tag { display: inline-block; font-size: var(--fs-2xs); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: .6rem; }
+.audience__tag { display: inline-block; font-size: var(--fs-sm); font-weight: 500; line-height: 1.4; color: var(--accent-ink); margin-bottom: .6rem; }
 .audience__item ul { list-style: none; margin: 0; padding: var(--sp-3) 0 0; border-top: 1px solid var(--line); display: grid; gap: .45rem; }
 .audience__item li { font-size: var(--fs-sm); padding-left: 1.15rem; position: relative; color: var(--ink); }
 .audience__item li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-ink); }
@@ -507,7 +923,7 @@ p { margin: 0 0 1rem; }
 @media (max-width: 860px) { .svc__row { grid-template-columns: 1fr; gap: var(--sp-3); padding: var(--sp-4) 0; } }
 .svc__head { position: sticky; top: calc(var(--header-h) + 72px); }
 @media (max-width: 860px) { .svc__head { position: static; } }
-.svc__num { display: block; font-family: var(--font-head); font-size: var(--fs-xs); font-weight: 700; letter-spacing: .1em; color: var(--accent-ink); margin-bottom: .4rem; }
+.svc__num { display: block; font-family: var(--font-head); font-size: var(--fs-xs); font-weight: 600; font-variant-numeric: lining-nums tabular-nums; letter-spacing: .1em; color: var(--accent-ink); margin-bottom: .4rem; }
 .svc__title { font-size: var(--fs-h3); color: var(--navy); margin-bottom: .5rem; }
 .svc__intro { color: var(--gray); font-size: var(--fs-sm); margin: 0; max-width: 40ch; text-wrap: pretty; }
 .svc__body > p:first-child { margin-top: 0; }
@@ -528,47 +944,66 @@ p { margin: 0 0 1rem; }
 /* ---------- Avisos: nota, riesgo y dato ----------
    Tres tonos y ninguno más. El de riesgo usa un rojo propio porque el naranja
    de Avanta se confunde con una advertencia y pierde fuerza. */
+/* La barra de tono es una sombra interior, no un border-left: así las cuatro
+   esquinas pueden ir redondeadas y el borde fino rodea la caja entera. */
 .note, .risk, .datum {
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  padding: 1.1rem 1.3rem; margin: var(--sp-4) 0; font-size: var(--fs-sm); line-height: 1.55;
+  border-radius: var(--radius-sm);
+  padding: 1.1rem 1.35rem 1.1rem 1.5rem; margin: var(--sp-4) 0; font-size: var(--fs-sm); line-height: 1.55;
+  max-width: var(--measure-note);
 }
-.note  { background: var(--cream); border-left: 3px solid var(--accent-ink); color: var(--ink); }
-.risk  { background: #FDF2F0; border-left: 3px solid #B3261E; color: #4A1512; }
-.datum { background: #F1F4FB; border-left: 3px solid var(--navy); color: #1A2340; }
+/* La nota es blanca en cualquier fondo: en crema sobre una sección crema
+   desaparecía. La barra va en --accent (decorativa); el texto, en tinta. */
+.note  { background: #fff; border: 1px solid var(--line); box-shadow: inset 3px 0 0 var(--accent); color: var(--ink); }
+.risk  { background: #FDF2F0; box-shadow: inset 3px 0 0 #B3261E; color: #4A1512; }
+.datum { background: #F1F4FB; box-shadow: inset 3px 0 0 var(--navy); color: #1A2340; }
 .note > :last-child, .risk > :last-child, .datum > :last-child { margin-bottom: 0; }
+/* Si el aviso abre la sección (la nota de alcance de las especialidades), el
+   aire de arriba ya lo pone la sección */
+.container > .note:first-child { margin-top: 0; }
+/* El rótulo es una frase («Por qué no hay una tarifa publicada»), no una
+   etiqueta: va en caja normal porque en móvil parte en dos líneas, y las
+   versalitas solo se usan en rótulos de una línea. El icono se alinea con la
+   primera línea, no con el centro del bloque. */
 .note__label, .risk__label, .datum__label {
-  display: inline-flex; align-items: center; gap: .4rem;
-  font-size: var(--fs-2xs); font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  display: inline-flex; align-items: flex-start; gap: .45rem;
+  font: 600 var(--fs-sm)/1.4 var(--font-body); letter-spacing: 0; text-transform: none;
   margin-bottom: .4rem;
 }
 .note__label  { color: var(--accent-ink-strong); }
 .risk__label  { color: #8C1D18; }
 .datum__label { color: var(--navy); }
-.note__label svg, .risk__label svg, .datum__label svg { width: 15px; height: 15px; stroke-width: 2.3; }
+.note__label svg, .risk__label svg, .datum__label svg { flex: 0 0 auto; width: 15px; height: 15px; stroke-width: 2.3; margin-top: .15em; }
 /* El aviso admite dos formas: <div> con el rótulo y párrafos dentro, o un <p> suelto
    con el rótulo delante. En el segundo caso inline-flex dejaría el rótulo pegado al
    texto, así que ahí pasa a flex, que sí ocupa su propia línea. */
 p.note > .note__label, p.risk > .risk__label, p.datum > .datum__label { display: flex; }
-.section--dark .note { background: rgba(246,198,28,.10); border-left-color: var(--gold); color: var(--on-dark-1); }
+.section--dark .note { background: rgba(246,198,28,.10); border: 0; box-shadow: inset 3px 0 0 var(--gold); color: var(--on-dark-1); }
 .section--dark .note__label { color: var(--gold); }
 
 /* ---------- Tabla de especificaciones ----------
    En móvil se convierte en fichas: cada celda lleva su etiqueta en ::before. */
 .table-wrap { overflow-x: auto; margin: var(--sp-4) 0; -webkit-overflow-scrolling: touch; }
 .spec { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
-.spec caption { text-align: left; font-size: var(--fs-xs); color: var(--gray); padding-bottom: .7rem; }
-.spec th, .spec td { text-align: left; padding: .85rem 1rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.spec caption { text-align: left; font-size: var(--fs-xs); color: var(--gray); padding-bottom: .7rem; max-width: 72ch; }
+.spec th, .spec td { text-align: left; padding: .85rem 1rem; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
 .spec thead th { font-family: var(--font-body); font-size: var(--fs-2xs); font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--navy); background: var(--cream); border-bottom: 2px solid var(--accent); white-space: nowrap; }
-.spec tbody th { font-weight: 600; color: var(--ink); }
+/* Sobre una sección crema la franja crema de la cabecera desaparecía */
+.section--cream .spec thead th { background: var(--card-warm); }
+/* El nombre de cada fila es un título de ficha: Fraunces, en navy */
+.spec tbody th { font-family: var(--font-head); font-weight: 600; color: var(--navy); }
 .spec tbody tr:hover { background: rgba(0,0,0,.015); }
 .spec code { font-size: .92em; background: var(--cream); padding: .1rem .35rem; border-radius: 4px; }
 @media (max-width: 720px) {
   .spec, .spec tbody, .spec tr, .spec td, .spec th { display: block; }
   .spec thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
-  .spec tbody tr { border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius-sm); margin-bottom: .85rem; padding: .35rem .2rem; background: #fff; }
+  /* Con display:block la <caption> conservaba el ancho de la tabla de escritorio
+     y se salía por la derecha: se devuelve al flujo normal, arriba. */
+  .spec caption { display: block; width: auto; caption-side: top; padding: 0 0 .8rem; }
+  .spec tbody tr { border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; margin-bottom: .85rem; padding: 0 0 .35rem; background: #fff; }
   .spec tbody th, .spec tbody td { border-bottom: 0; padding: .45rem 1rem; }
   .spec tbody td::before { content: attr(data-th) ""; display: block; font-size: var(--fs-2xs); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gray); margin-bottom: .15rem; }
-  .spec tbody th { font-size: var(--fs-body); color: var(--navy); font-family: var(--font-head); padding-top: .8rem; }
+  /* La cabecera de cada ficha es una franja crema con el nombre de la fila */
+  .spec tbody th { background: var(--cream); padding: .75rem 1rem; margin-bottom: .35rem; border-bottom: 1px solid var(--line); font: 600 1.0625rem/1.3 var(--font-head); color: var(--navy); }
 }
 
 /* ---------- Calendario de obligaciones ---------- */
@@ -576,7 +1011,7 @@ p.note > .note__label, p.risk > .risk__label, p.datum > .datum__label { display:
 .cal li { display: grid; grid-template-columns: 108px 1fr; gap: var(--sp-4); padding: 1.1rem 0; border-top: 1px solid var(--line); align-items: baseline; }
 .cal li:last-child { border-bottom: 1px solid var(--line); }
 @media (max-width: 620px) { .cal li { grid-template-columns: 1fr; gap: .3rem; } }
-.cal__when { font-family: var(--font-head); font-weight: 700; font-size: var(--fs-body); color: var(--accent-ink); line-height: 1.25; }
+.cal__when { font-family: var(--font-head); font-weight: 700; font-size: var(--fs-body); color: var(--accent-ink); line-height: 1.25; font-variant-numeric: lining-nums tabular-nums; }
 .cal__what { margin: 0; }
 .cal__what b { display: block; font-weight: 600; color: var(--ink); }
 .cal__what span { display: block; color: var(--gray); font-size: var(--fs-sm); margin-top: .15rem; }
@@ -591,14 +1026,16 @@ p.note > .note__label, p.risk > .risk__label, p.datum > .datum__label { display:
 .deliver { display: grid; grid-template-columns: 1fr; gap: var(--sp-3); }
 @media (min-width: 700px)  { .deliver { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1050px) { .deliver { grid-template-columns: repeat(4, 1fr); } }
-.deliver__item { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 1.4rem 1.35rem; }
-.deliver__item h3 { font-size: 1.0625rem; font-weight: 700; color: var(--navy); margin-bottom: .35rem; line-height: 1.3; }
+.deliver__item { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.4rem 1.35rem; }
+.deliver__item h3 { font-size: 1.0625rem; font-weight: 600; color: var(--navy); margin-bottom: .35rem; line-height: 1.3; }
 .deliver__item p { margin: 0; font-size: var(--fs-sm); color: var(--gray); line-height: 1.5; text-wrap: pretty; }
 .deliver__ico { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-ink); margin-bottom: .8rem; }
-.deliver__ico svg { width: 19px; height: 19px; stroke-width: 2; }
+.deliver__ico svg { width: 19px; height: 19px; stroke-width: 1.75; }
 
-/* Resumen rápido: la respuesta en veinte segundos, antes de cualquier norma */
-.gist { background: var(--cream); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius-sm); padding: 1.6rem 1.7rem; max-width: 74ch; }
+/* Resumen rápido: la respuesta en veinte segundos, antes de cualquier norma.
+   La barra de acento es una sombra interior, como en los avisos, para que las
+   cuatro esquinas puedan ir redondeadas. */
+.gist { background: var(--card-warm); border: 1px solid var(--line); box-shadow: inset 4px 0 0 var(--accent); border-radius: var(--radius-sm); padding: 1.6rem 1.7rem 1.6rem 1.95rem; max-width: 74ch; }
 .gist p { margin: 0 0 .7rem; font-size: var(--fs-lead); line-height: 1.5; color: var(--ink); text-wrap: pretty; }
 .gist p:last-child { margin-bottom: 0; }
 .gist strong { color: var(--accent-ink-strong); }
@@ -607,32 +1044,69 @@ p.note > .note__label, p.risk > .risk__label, p.datum > .datum__label { display:
    El detalle normativo vive aquí. Quien quiere el servicio no lo ve;
    quien quiere comprobar que sabemos del tema, lo abre. Al ir en <details>
    el contenido sigue en el HTML, así que los buscadores lo leen igual. */
-.disclose { display: grid; gap: var(--sp-3); }
+/* Índice de una sola columna, sin cajas: cada apartado es una entrada numerada
+   entre filetes, como el sumario de un informe. Solo el abierto se convierte en
+   hoja blanca con la barra de acento. */
+.disclose { display: grid; gap: 0; max-width: 860px; border-top: 1px solid var(--line); counter-reset: disc; }
 .disclose > details {
-  background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm);
-  transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
+  background: transparent; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none;
+  counter-increment: disc;
 }
-.disclose > details[open] { border-color: var(--accent); box-shadow: var(--shadow-sm); }
-.disclose > details:hover { border-color: var(--line-strong); }
-.disclose > details[open]:hover { border-color: var(--accent); }
+.disclose > details[open] { background: #fff; box-shadow: inset 3px 0 0 var(--accent); padding-inline: 1rem; }
 .disclose summary {
-  display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; align-items: center;
-  padding: 1.15rem 1.4rem; cursor: pointer; list-style: none;
+  display: grid; grid-template-columns: 3.25rem 1fr 2.25rem; gap: 0; align-items: start;
+  padding: 1.35rem 0; cursor: pointer; list-style: none;
 }
+/* start y no center: cuando el título parte en dos o tres líneas (móvil), el
+   número y el galón se quedan en la primera línea del título en vez de flotar a
+   media altura junto a la entradilla. Los rellenos centran cada uno en esa línea. */
 .disclose summary::-webkit-details-marker { display: none; }
+/* Número del apartado. El «/ ""» deja fuera del lector de pantalla la cifra,
+   que es decorativa; la primera línea es el respaldo sin texto alternativo. */
+.disclose summary::before {
+  content: counter(disc, decimal-leading-zero);
+  content: counter(disc, decimal-leading-zero) / "";
+  font: 500 1.25rem/1 var(--font-head); color: var(--accent-ink); font-variant-numeric: lining-nums tabular-nums;
+  padding-top: .2rem;
+}
+/* Galón dentro de un círculo de 32 px. Un solo pseudoelemento hace las dos
+   cosas: el fondo (--accent-ink) se recorta con dos máscaras, el galón en el
+   centro y un anillo que deja ver el borde.
+   El fondo es solo un disco central (el galón no pasa de 7 px de radio) y el
+   anillo de la máscara es ancho (desde 12 px): así el canto lo dibuja el propio
+   border-radius, suavizado. Con un anillo de máscara de 1 px justo sobre un
+   borde de 1 px, el círculo salía a trozos y con motas de oro.
+   El borde va al 22 % de tinta y no en --line (12 %): a 32 px y 1 px, el 12 %
+   se perdía sobre el papel. Los filetes de la lista siguen en --line. */
 .disclose summary::after {
-  content: ""; width: 22px; height: 22px; background-color: var(--accent-ink);
+  content: ""; justify-self: end; width: 32px; height: 32px; box-sizing: border-box;
+  margin-top: -.15rem;
+  border: 1px solid rgba(19, 23, 38, .22); border-radius: 50%;
+  background: radial-gradient(closest-side, var(--accent-ink) 62%, transparent 62%) padding-box;
   transition: transform .25s var(--ease);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/22px no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/22px no-repeat;
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / 18px no-repeat,
+    radial-gradient(closest-side, transparent 75%, #000 75%);
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / 18px no-repeat,
+    radial-gradient(closest-side, transparent 75%, #000 75%);
 }
 .disclose details[open] > summary::after { transform: rotate(180deg); }
-.disclose__title { font-family: var(--font-head); font-size: var(--fs-h4); font-weight: 700; color: var(--navy); line-height: 1.3; display: block; }
+.disclose summary:hover .disclose__title { color: var(--accent-ink); }
+.disclose__title { font-family: var(--font-head); font-size: var(--fs-h4); font-weight: 600; color: var(--navy); line-height: 1.3; display: block; transition: color .2s var(--ease); }
 .disclose__hint { display: block; font-size: var(--fs-sm); color: var(--gray); margin-top: .2rem; font-weight: 400; font-family: var(--font-body); text-wrap: pretty; }
-.disclose__body { padding: 0 1.4rem 1.5rem; border-top: 1px solid var(--line); margin-top: -1px; padding-top: 1.4rem; }
+/* El cuerpo arranca alineado con el título, no con el número */
+.disclose__body { padding: 0 0 1.5rem 3.25rem; }
+@media (max-width: 599px) { .disclose__body { padding-left: 0; } }
 .disclose__body > :first-child { margin-top: 0; }
 .disclose__body > :last-child { margin-bottom: 0; }
-.disclose__body h4 { font-size: var(--fs-body); font-weight: 700; color: var(--navy); margin: var(--sp-4) 0 .4rem; font-family: var(--font-head); }
+/* h3 y no h4: dentro del plegable cuelgan directamente del h2 de la sección
+   (el título del <summary> no es un encabezado), y saltarse un nivel rompía
+   la jerarquía para los lectores de pantalla. */
+.disclose__body h3 { font-size: var(--fs-body); font-weight: 600; color: var(--navy); margin: var(--sp-4) 0 .4rem; font-family: var(--font-head); }
+/* Dentro de una tarjeta de alcance el título manda su propio margen, no el
+   de los h3 sueltos del plegable */
+.disclose__body .scope__col h3 { margin: 0 0 var(--sp-3); }
 .disclose__body ul, .disclose__body ol { padding-left: 1.25rem; margin: 0 0 1rem; }
 .disclose__body li { margin-bottom: .4rem; font-size: var(--fs-sm); line-height: 1.55; }
 .disclose__body p { font-size: var(--fs-sm); line-height: 1.6; }
@@ -641,36 +1115,69 @@ p.note > .note__label, p.risk > .risk__label, p.datum > .datum__label { display:
 .disclose__body .note, .disclose__body .risk, .disclose__body .datum { margin: var(--sp-3) 0; }
 
 /* ---------- Preguntas frecuentes ---------- */
-.faq { max-width: 76ch; margin-inline: auto; border-top: 1px solid var(--line); }
+/* Alineada a la izquierda, en el mismo eje que la cabecera y el índice .disclose
+   de la sección anterior: centrada, la página parecía hecha con dos maquetas.
+   Mismo tope de 860 px que .disclose: las dos listas de filetes van seguidas y
+   así acaban en el mismo canto, con los círculos en la misma columna. */
+.faq { max-width: 860px; border-top: 1px solid var(--line); }
 .faq details { border-bottom: 1px solid var(--line); }
 .faq summary {
-  display: flex; align-items: baseline; justify-content: space-between; gap: 1.5rem;
-  padding: 1.15rem .25rem; cursor: pointer; list-style: none;
-  font-family: var(--font-head); font-size: var(--fs-h4); font-weight: 600; line-height: 1.35; color: var(--navy);
+  display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+  min-height: 56px; padding: 1rem 0 1rem .25rem; cursor: pointer; list-style: none;
+  font-family: var(--font-head); font-size: 1.125rem; font-weight: 600; line-height: 1.35; color: var(--navy);
+  transition: color .2s var(--ease);
 }
 .faq summary::-webkit-details-marker { display: none; }
+/* La cruz va en un círculo de 32 px y gira 45° al abrir; mismo truco de doble
+   máscara (disco central y anillo ancho) y mismo borde que el galón de .disclose */
 .faq summary::after {
-  content: ""; flex: 0 0 20px; width: 20px; height: 20px; margin-top: .3em;
-  background-color: var(--accent-ink); transition: transform .25s var(--ease);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center/20px no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center/20px no-repeat;
+  content: ""; flex: 0 0 32px; width: 32px; height: 32px; box-sizing: border-box;
+  border: 1px solid rgba(19, 23, 38, .22); border-radius: 50%;
+  background: radial-gradient(closest-side, var(--accent-ink) 62%, transparent 62%) padding-box;
+  transition: transform .25s var(--ease);
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center / 18px no-repeat,
+    radial-gradient(closest-side, transparent 75%, #000 75%);
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center / 18px no-repeat,
+    radial-gradient(closest-side, transparent 75%, #000 75%);
 }
 .faq details[open] summary::after { transform: rotate(45deg); }
 .faq summary:hover { color: var(--accent-ink); }
-.faq__answer { padding: 0 .25rem 1.35rem; color: var(--gray); max-width: 70ch; }
+.faq__answer { padding: 0 .25rem 1.35rem; color: var(--gray); line-height: 1.65; max-width: 68ch; }
 .faq__answer > :last-child { margin-bottom: 0; }
 .faq__answer strong { color: var(--ink); }
 
 /* ---------- Planes / modelo de precio ---------- */
 .plans { display: grid; grid-template-columns: 1fr; gap: var(--sp-4); align-items: start; }
 @media (min-width: 900px) { .plans { grid-template-columns: repeat(3, 1fr); } }
-.plan { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 2rem 1.8rem; box-shadow: var(--shadow-sm); height: 100%; }
-.plan--feature { border-color: var(--accent); box-shadow: var(--shadow); position: relative; }
-.plan__flag { position: absolute; top: -13px; left: 1.8rem; background: var(--accent-ink); color: #fff; font-size: var(--fs-2xs); font-weight: 700; letter-spacing: .09em; text-transform: uppercase; padding: .3rem .8rem; border-radius: 999px; }
-.plan__name { font-size: var(--fs-h4); font-weight: 700; color: var(--navy); margin-bottom: .3rem; }
-.plan__for { font-size: var(--fs-xs); font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: var(--sp-3); }
-.plan__price { font-family: var(--font-head); font-size: 1.6rem; font-weight: 700; color: var(--ink); line-height: 1.2; margin-bottom: .2rem; }
-.plan__price small { display: block; font-family: var(--font-body); font-size: var(--fs-sm); font-weight: 400; color: var(--gray); margin-top: .3rem; }
+.plan { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 2rem 1.75rem; box-shadow: none; height: 100%; }
+/* El destacado se marca en navy, no en naranja: el acento no hace de botón ni
+   de sello de venta. */
+.plan--feature { border-color: var(--navy); box-shadow: inset 0 2px 0 var(--navy), var(--shadow); }
+/* Orden visual con CSS, sin tocar el DOM (que sigue nombre → para quién →
+   precio): sello, «para quién», nombre, precio. El lector de pantalla oye
+   primero el nombre del plan, que es el encabezado. */
+.plan__flag {
+  order: -2; align-self: flex-start; display: inline-block; margin-bottom: .75rem;
+  background: rgba(246,198,28,.28); border: 1px solid var(--gold); color: var(--navy); /* 10,31:1 */
+  font-size: var(--fs-2xs); font-weight: 700; line-height: 1.4; letter-spacing: .09em; text-transform: uppercase;
+  padding: .2rem .75rem; border-radius: 999px;
+}
+.plan__for {
+  order: -1; display: flex; align-items: center; gap: .5rem; margin-bottom: .5rem;
+  font: 500 var(--fs-sm)/1.4 var(--font-body); text-transform: none; letter-spacing: 0; color: var(--accent-ink);
+}
+.plan__for::before { content: ""; flex: none; width: 16px; height: 2px; background: var(--gold); }
+.plan__name { font-size: 1.625rem; font-weight: 600; line-height: 1.2; color: var(--navy); margin-bottom: .35rem; }
+/* El precio no es una cifra sino un modo de cobro: Fraunces 500, en tinta de acento */
+.plan__price { font-family: var(--font-head); font-size: 1.1875rem; font-weight: 500; color: var(--accent-ink); line-height: 1.3; margin-bottom: .2rem; font-variant-numeric: lining-nums tabular-nums; }
+/* El párrafo largo del precio heredaba el 1,2 del título y se apelmazaba */
+.plan__price small { display: block; font: 400 var(--fs-sm)/1.55 var(--font-body); color: var(--gray); margin-top: .55rem; max-width: 38ch; }
+/* Los dos avisos bajo los planes, lado a lado en escritorio */
+.notes { display: grid; grid-template-columns: 1fr; gap: var(--sp-4); margin-top: var(--sp-5); }
+.notes > .note { margin: 0; }
+@media (min-width: 1000px) { .notes { grid-template-columns: 1fr 1fr; } }
 .plan ul { list-style: none; margin: var(--sp-3) 0 var(--sp-4); padding: var(--sp-3) 0 0; border-top: 1px solid var(--line); display: grid; gap: .55rem; flex: 1; }
 .plan li { position: relative; padding-left: 1.55rem; font-size: var(--fs-sm); line-height: 1.5; }
 .plan li::before {
@@ -698,10 +1205,11 @@ p.note > .note__label, p.risk > .risk__label, p.datum > .datum__label { display:
 /* ---------- Qué no hacemos ---------- */
 .scope { display: grid; grid-template-columns: 1fr; gap: var(--sp-4); }
 @media (min-width: 860px) { .scope { grid-template-columns: 1fr 1fr; } }
+/* Las dos columnas siguen la receta de tarjeta; lo que las distingue es el
+   título y la marca de cada línea (visto en la de dentro, número en la de fuera) */
 .scope__col { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.9rem 1.7rem; }
-.scope__col--out { background: var(--cream); }
-.scope__col h3 { font-size: var(--fs-h4); font-weight: 700; color: var(--navy); margin-bottom: var(--sp-3); }
-.scope__col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.scope__col h3 { font-size: var(--fs-h4); font-weight: 600; color: var(--navy); margin-bottom: var(--sp-3); }
+.scope__col ul, .scope__col ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
 .scope__col li { position: relative; padding-left: 1.7rem; font-size: var(--fs-sm); line-height: 1.5; }
 .scope__col li::before { content: ""; position: absolute; left: 0; top: .28em; width: 16px; height: 16px; -webkit-mask-size: 16px; mask-size: 16px; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; }
 .scope__col--in li::before {
@@ -709,40 +1217,71 @@ p.note > .note__label, p.risk > .risk__label, p.datum > .datum__label { display:
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
 }
-.scope__col--out li::before {
-  background-color: #8C1D18;
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E");
+/* Lo que queda fuera va en <ol> con el número a la vista: cuando las columnas
+   se apilan, «el cuarto punto de la derecha» de la nota se sigue encontrando
+   (WCAG 1.3.3). Los números los pone CSS, así que no son texto que se lea dos
+   veces: el lector de pantalla ya anuncia la lista ordenada. */
+.scope__list { counter-reset: scope; }
+.scope__list li { counter-increment: scope; padding-left: 2.1rem; }
+.scope__list li::before {
+  content: counter(scope, decimal-leading-zero);
+  content: counter(scope, decimal-leading-zero) / "";
+  top: 0; width: auto; height: auto;
+  font: 600 var(--fs-sm)/1.5 var(--font-head); color: var(--accent-ink); font-variant-numeric: lining-nums tabular-nums;
 }
-.scope__note { grid-column: 1 / -1; font-size: var(--fs-sm); color: var(--gray); margin: 0; }
+/* La nota de alcance es un aviso como .note (§11): hoja blanca con la barra de
+   acento y el ancho de lectura de los avisos, no una línea gris a 1180 px */
+.scope__note {
+  grid-column: 1 / -1; margin: 0; max-width: var(--measure-note);
+  padding: 1.1rem 1.35rem 1.1rem 1.5rem; font-size: var(--fs-sm); line-height: 1.55; color: var(--ink);
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
 
 /* ---------- Glosario ---------- */
 .glossary { display: grid; grid-template-columns: 1fr; gap: 0; border-top: 1px solid var(--line); margin: 0; }
 @media (min-width: 800px) { .glossary { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--sp-5); } }
 .glossary > div { padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
-.glossary dt { font-family: var(--font-head); font-weight: 700; font-size: var(--fs-body); color: var(--navy); margin-bottom: .25rem; }
+.glossary dt { font-family: var(--font-head); font-weight: 600; font-size: var(--fs-body); color: var(--navy); margin-bottom: .25rem; }
 .glossary dt span { display: block; font-family: var(--font-body); font-size: var(--fs-2xs); font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: .15rem; }
 .glossary dd { margin: 0; font-size: var(--fs-sm); color: var(--gray); line-height: 1.55; }
 
 /* ---------- Enlaces entre páginas hermanas ---------- */
 .next-pages { display: grid; grid-template-columns: 1fr; gap: var(--sp-3); margin-top: var(--sp-5); }
 @media (min-width: 760px) { .next-pages { grid-template-columns: 1fr 1fr; } }
+/* Tarjeta-enlace entera: la única familia de tarjetas que reacciona al ratón,
+   con borde de acento y sombra, sin despegarse del papel */
 .next-pages a {
   display: block; padding: 1.4rem 1.5rem; background: #fff;
-  border: 1px solid var(--line); border-left: 3px solid var(--accent);
-  border-radius: var(--radius-sm); text-decoration: none; color: inherit;
-  transition: transform .2s var(--ease), box-shadow .2s var(--ease), border-color .2s var(--ease);
+  border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: inherit;
+  transition: box-shadow .2s var(--ease), border-color .2s var(--ease);
 }
-.next-pages a:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--accent); }
-.next-pages b { display: block; font-family: var(--font-head); font-size: var(--fs-h4); color: var(--navy); margin-bottom: .2rem; }
+.next-pages a:hover { box-shadow: var(--shadow); border-color: var(--accent); }
+/* Interlineado de título (1,25, como .card__title): con el 1,65 del cuerpo, un
+   título partido en dos líneas en móvil parecía dos títulos */
+.next-pages b { display: block; font-family: var(--font-head); font-size: var(--fs-h4); line-height: 1.25; color: var(--navy); margin-bottom: .2rem; }
+/* Flecha tras el título, siempre a la vista: sin ella la tarjeta-enlace era
+   idéntica en reposo a las tarjetas estáticas, y en táctil no hay hover que lo
+   delate. Misma flecha que la llamada de .brand-card; va pegada a la última
+   palabra (inline-block) y se desplaza 3 px al pasar el ratón. */
+.next-pages b::after {
+  content: ""; display: inline-block; width: 1em; height: 1em; margin-left: .3em; vertical-align: -.14em;
+  background-color: var(--accent-ink);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.55' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.55' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform .2s var(--ease);
+}
+.next-pages a:hover b::after { transform: translateX(3px); }
 .next-pages span { display: block; font-size: var(--fs-sm); color: var(--gray); }
 .next-pages em { display: block; font-style: normal; font-size: var(--fs-2xs); font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: .45rem; }
 
 /* ---------- Oferta destacada ---------- */
-.offer { background: var(--brand-grad); color: #fff; border-radius: var(--radius-lg); padding: clamp(var(--sp-5), 5vw, 3.25rem); box-shadow: var(--shadow-lg); }
+/* Campo de marca con el mismo grano claro que el hero y la banda de cierre;
+   sin sombra (--shadow-lg queda para el menú y el formulario) */
+.offer { background: var(--grain-light), var(--brand-grad); color: #fff; border-radius: var(--radius-lg); padding: clamp(var(--sp-5), 5vw, 3.25rem); box-shadow: none; }
 .offer__grid { display: grid; grid-template-columns: 1fr; gap: var(--sp-5); align-items: start; }
-@media (min-width: 900px) { .offer__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3.5rem; } }
-.offer h2 { color: #fff; font-size: var(--fs-h2); line-height: 1.1; letter-spacing: -.015em; max-width: 18ch; }
+@media (min-width: 700px) { .offer__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 3.5rem); } }
+.offer h2 { color: #fff; font-size: var(--fs-h2); font-weight: 500; line-height: 1.08; letter-spacing: -.012em; max-width: 18ch; }
 .offer p { color: var(--on-dark-1); max-width: 52ch; line-height: 1.5; }
 .offer__list { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
 .offer__list li { position: relative; padding-left: 1.75rem; font-size: var(--fs-sm); line-height: 1.5; color: var(--on-dark-1); }
@@ -752,25 +1291,30 @@ p.note > .note__label, p.risk > .risk__label, p.datum > .datum__label { display:
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/17px no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/17px no-repeat;
 }
-.offer__fine { font-size: var(--fs-xs); color: var(--on-dark-2); margin: var(--sp-4) 0 0; max-width: 60ch; }
+/* La letra pequeña de la oferta se lee: --on-dark-1 (nunca --on-dark-2 sobre
+   un campo de marca) y separada de la lista por un filete */
+.offer__fine { font-size: var(--fs-sm); line-height: 1.55; color: var(--on-dark-1); margin: var(--sp-4) 0 0; max-width: 60ch; border-top: 1px solid rgba(255,255,255,.16); padding-top: var(--sp-3); }
+.offer__fine strong { color: #fff; }
 .offer .btn { margin-top: var(--sp-4); }
-.offer .btn--light { background: #fff; border-color: #fff; color: var(--accent-ink-strong); }
-.offer .btn--light:hover { background: var(--cream); color: var(--accent-ink-strong); }
+/* El .btn--light de la oferta es el principal en oro: ver el bloque de botones */
 
 /* ---------- Proceso en línea (vertical) ---------- */
 .flow { list-style: none; margin: var(--sp-5) 0 0; padding: 0; display: grid; gap: 0; counter-reset: flow; }
 .flow li { position: relative; padding: 0 0 var(--sp-5) 3.25rem; counter-increment: flow; }
+/* Sobre claro, el número va en un aro fino de tinta de acento y no en un disco
+   macizo: el disco pesaba más que el título que acompaña */
 .flow li::before {
   content: counter(flow); position: absolute; left: 0; top: 0;
   width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
-  background: var(--accent-ink); color: #fff; font-family: var(--font-head); font-weight: 700; font-size: var(--fs-sm);
+  background: transparent; border: 1px solid var(--accent-ink); color: var(--accent-ink);
+  font-family: var(--font-head); font-weight: 600; font-size: var(--fs-sm); font-variant-numeric: lining-nums tabular-nums;
 }
 .flow li::after { content: ""; position: absolute; left: 16.5px; top: 40px; bottom: 6px; width: 1px; background: var(--line); }
 .flow li:last-child { padding-bottom: 0; }
 .flow li:last-child::after { display: none; }
-.flow h3 { font-size: var(--fs-h4); font-weight: 700; color: var(--navy); margin-bottom: .3rem; }
+.flow h3 { font-size: var(--fs-h4); font-weight: 600; color: var(--navy); margin-bottom: .3rem; }
 .flow p { color: var(--gray); font-size: var(--fs-sm); margin: 0; max-width: 62ch; }
-.section--dark .flow li::before { background: var(--gold); color: var(--midnight-1); }
+.section--dark .flow li::before { background: var(--gold); border-color: var(--gold); color: var(--midnight-1); }
 .section--dark .flow li::after { background: rgba(255,255,255,.14); }
 .section--dark .flow h3 { color: #fff; }
 .section--dark .flow p { color: var(--on-dark-2); }
@@ -779,7 +1323,7 @@ p.note > .note__label, p.risk > .risk__label, p.datum > .datum__label { display:
 .prose { max-width: 70ch; }
 .prose--wide { max-width: 78ch; }
 .prose h3 { font-size: var(--fs-h3); color: var(--navy); margin-top: var(--sp-5); }
-.prose h4 { font-size: var(--fs-h4); color: var(--navy); margin-top: var(--sp-4); font-weight: 700; }
+.prose h4 { font-size: var(--fs-h4); color: var(--navy); margin-top: var(--sp-4); font-weight: 600; }
 .prose ul, .prose ol { padding-left: 1.3rem; margin: 0 0 1rem; }
 .prose li { margin-bottom: .45rem; }
 .prose > :first-child { margin-top: 0; }
@@ -799,58 +1343,71 @@ p.note > .note__label, p.risk > .risk__label, p.datum > .datum__label { display:
 
 /* ---------- Animación de entrada ----------
    Sin JavaScript el contenido se ve. La clase .js la pone el <head>. */
-.reveal { transition: opacity .6s var(--ease), transform .6s var(--ease); }
-.js .reveal { opacity: 0; transform: translateY(22px); }
+/* Desplazamiento corto (12 px) y rápido: acompaña, no se exhibe */
+.reveal { transition: opacity .45s var(--ease), transform .45s var(--ease); }
+.js .reveal { opacity: 0; transform: translateY(12px); }
 .js .reveal.is-visible { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; } }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 860px) {
   body { font-size: 1rem; }
-  .section { padding: clamp(3rem, 9vw, 4.5rem) 0; }
-  .section__head { margin-bottom: var(--sp-5); }
-  .hero__inner, .porque, .nosotros, .contacto { grid-template-columns: 1fr; }
-  .hero__inner { gap: var(--sp-5); }
-  .hero__title { font-size: clamp(1.95rem, 5.6vw + .7rem, 2.85rem); }
-  .hero__art { order: 0; margin-top: 2.25rem; }
-  .hero__art img { max-width: 260px; }
-  .porque__media, .nosotros__photo { display: none; }
+  /* El relleno de .section y el margen de .section__head ya bajan solos con su
+     clamp() (3,5rem y 2rem a 360 px), sin regla propia aquí. */
+  .hero__inner, .nosotros, .contacto { grid-template-columns: 1fr; }
+  /* En una columna el arco se va y queda solo su pie, como colofón del hero,
+     alineado a la izquierda con el texto. El aire lo pone el propio pie. */
+  .hero__inner { gap: 0; }
+  .hero__art .arch { display: none; }
+  /* A 36 px la doble raya quedaba casi pegada a la entradilla, y el corte de
+     cartel (opsz 144) dejaba los perfiles finos demasiado finos */
+  .hero__title { margin-bottom: 1.25rem; font-variation-settings: "opsz" 72; }
+  .hero__art figcaption { text-align: left; border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 1.5rem; }
+  /* El retrato va después del texto y más pequeño. Mientras sea solo el marco
+     con el sol, a 160 px: más grande, un arco vacío de 300 px de alto parecía
+     una imagen que no había cargado. Con la foto real vuelve a 240 px. */
+  .nosotros { gap: var(--sp-5); }
+  .nosotros__photo { order: 1; }
+  .photo-placeholder { max-width: 160px; }
+  .photo-placeholder:has(img) { max-width: 240px; }
   .footer { grid-template-columns: 1fr 1fr; }
   .footer__brand { grid-column: 1 / -1; }
-  /* Al colapsar a una columna el hueco pasa a ser vertical, si no el icono
-     se pega al antetítulo */
-  .brandhero__inner { grid-template-columns: 1fr; row-gap: var(--sp-5); }
-  .brandhero__mark { width: 76px; height: 76px; margin-top: 0; }
-
-  /* Franja de capacidades en dos columnas */
-  .trust__inner { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem 1.25rem; padding: var(--sp-3) 0; }
-  .trust__item { align-items: flex-start; line-height: 1.35; }
-  .trust__item svg { flex: 0 0 18px; width: 18px; height: 18px; margin-top: .15rem; }
 
   /* Dianas táctiles de 44 px */
   .nav__toggle { display: flex; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; padding: 0; }
   .nav__logo { min-height: 44px; align-items: center; }
+  .nav__logo img { height: 36px; }
   .footer__col ul { gap: .25rem; }
   .footer__col a { display: inline-flex; align-items: center; min-height: 44px; }
   .backlink { min-height: 44px; align-items: center; margin-bottom: 1rem; }
 
-  .nav__menu { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: #fff; border-bottom: 1px solid var(--line); padding: .5rem 1.25rem 1.25rem; box-shadow: var(--shadow); display: none; }
+  .nav__menu { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: var(--paper); border-bottom: 1px solid var(--line); padding: .5rem 1.25rem 1.25rem; box-shadow: var(--shadow); display: none; }
   .nav__menu.is-open { display: flex; max-height: calc(100dvh - var(--header-h)); overflow-y: auto; }
   /* Cortina sin JavaScript: se pinta por detrás del panel y por delante de la página */
   .nav__menu.is-open::before { content: ""; position: fixed; left: 0; right: 0; bottom: 0; top: var(--header-h); background: rgba(10,16,32,.5); z-index: -1; pointer-events: none; }
   .nav__menu a { padding: .9rem 0; border-bottom: 1px solid var(--line); }
   .nav__menu a:not(.btn)::after { display: none; }
+  /* Sin el subrayado animado, la página en curso se marca con color y peso */
+  .nav__menu a[aria-current] { color: var(--accent-ink); font-weight: 600; }
   .nav__menu a.btn { margin-top: .8rem; text-align: center; border-bottom: 0; }
-
-  /* Cabecera de las páginas legales, sin botón hamburguesa */
-  .nav__menu--simple { position: static; display: flex; flex-direction: row; padding: 0; border: 0; box-shadow: none; background: none; }
-  .nav__menu--simple a.btn { margin-top: 0; border-bottom: 0; padding: .6rem 1.15rem; }
+}
+/* Por debajo de 420 px el sello de marca no cabe junto al logotipo y la hamburguesa */
+@media (max-width: 419px) {
+  .nav__brand { display: none; }
 }
 @media (max-width: 520px) {
   .footer { grid-template-columns: 1fr; }
   .btn { white-space: normal; text-align: center; padding-inline: 1.1rem; }
-  /* En dos líneas y anclada por abajo, la píldora crecía hacia arriba y tapaba
-     el logotipo. Aquí sale del flujo absoluto y cuelga debajo de la tarjeta. */
-  .hero__badge { position: static; transform: none; display: block; width: fit-content; margin: 1.25rem auto 0; white-space: normal; max-width: calc(100% - 2rem); text-align: center; }
+  /* El resumen a 360 px se quedaba en cuatro palabras por línea */
+  .gist { padding: 1.25rem 1.15rem 1.25rem 1.4rem; }
+  /* Las dos llamadas del hero, a todo el ancho y una debajo de otra */
+  .hero__actions .btn, .brandhero__actions .btn { flex: 1 1 100%; justify-content: center; }
+  /* A 360 px los 2rem de relleno dejaban el aviso del formulario en cuatro
+     palabras por línea */
+  .form { padding: 1.5rem 1.25rem; }
+}
+/* Por debajo de 400 px la leyenda va en una sola columna */
+@media (max-width: 399px) {
   .trust__inner { grid-template-columns: 1fr; }
+  .trust__item:nth-child(n+2) { border-top: 1px solid var(--line-soft); }
 }

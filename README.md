@@ -78,12 +78,37 @@ son obvias. Lo que conviene saber antes de tocarlo:
 - **`--accent` frente a `--accent-ink`.** El primero es para barras, bordes e iconos
   decorativos. Cualquier **texto** de acento sobre fondo claro usa `--accent-ink`, que es
   el que cumple contraste AA. No los intercambies.
+- **Papel y grano.** El fondo general es papel (`--paper`, #FCFAF6), no blanco. Las bandas
+  crema, las oscuras, el hero, el hero de marca, la banda de cierre, la oferta y el pie
+  llevan un grano estático (`--grain` sobre claro, `--grain-light` sobre oscuro). **Sus
+  alfas (5 % y 3,5 %) son el tope**: con más grano la tinta de Avanta sobre crema y el
+  texto claro sobre el verde de Olea bajan de 4,5:1. El grano nunca va en tarjetas.
+- **Una acción principal por bloque.** Sobre fondo claro el botón principal es navy
+  (`.btn--primary`). Sobre fondo oscuro o de marca (`.section--dark`, `.brandhero`,
+  `.cta-band`, `.offer`) el principal es **oro con texto medianoche** y el secundario,
+  transparente con borde blanco. El naranja de acento no hace nunca de botón.
+- **Tarjetas.** Una sola receta: blanco (`--card-warm` sobre crema), filete de 1 px, radio
+  y ninguna sombra en reposo. La sombra y el borde de acento al pasar el ratón son solo
+  para tarjetas que son un enlace entero (`.brand-card`, `.next-pages a`). Nada se eleva
+  al pasar por encima; solo los botones suben 1 px.
+- **Hero de marca.** Las seis páginas de marca usan la misma plantilla: `.brandhero__text`
+  con antetítulo, h1, entradilla, botones y datos, y `.brandhero__art` con el arco de la
+  Mezquita en trazo (`.arch--outline`) y el sello de la marca. El arco solo aparece desde
+  1000 px; por debajo queda el sello pequeño encima del antetítulo. El filete inferior va
+  en el color de cada marca (`--brand-rule`).
 - **Componentes de página larga.** Las páginas de Avanta usan un bloque de componentes
-  propio al final del CSS: `.pagenav` (subnavegación pegajosa), `.gist` (el resumen de
-  arriba), `.deliver` (las tarjetas de «qué te entregamos»), `.disclose` (las secciones
-  plegables), `.spec` (tabla que se convierte en fichas en móvil, con `data-th` en cada
-  celda), `.faq`, `.cal`, `.plans`, `.scope`, `.glossary`, `.offer`, `.flow`, `.stats`,
-  `.next-pages` y los avisos `.note`, `.risk` y `.datum`.
+  propio al final del CSS: `.pagenav` (subnavegación pegajosa, con el sello de la marca y
+  la llamada del hero a la derecha), `.gist` (el resumen de arriba), `.deliver` (las
+  tarjetas de «qué te entregamos»), `.disclose` (las secciones plegables, numeradas como
+  un índice), `.spec` (tabla que se convierte en fichas en móvil, con `data-th` en cada
+  celda), `.faq`, `.cal`, `.plans`, `.scope` (lo que queda fuera va en
+  `<ol class="scope__list">`, con el número a la vista para que la nota pueda decir «el
+  cuarto punto»), `.glossary`, `.offer`, `.flow`, `.stats`, `.next-pages`, `.meta` (el
+  sello de fecha bajo las migas) y los avisos `.note`, `.risk` y `.datum`. En las páginas
+  con `.pagenav` cada cabecera de sección lleva su número (01, 02…) generado por CSS.
+- **Cabecera partida.** Una `.section__head` no centrada que lleve `.section__lead` debe
+  llevar también `.section__head--split`: desde 1000 px el título va a la izquierda y la
+  entradilla a la derecha.
 
 ### La regla de oro de estas páginas
 
@@ -96,8 +121,13 @@ Hero            → qué resolvemos, en una frase
 [una sección visible de apoyo: una tabla, un glosario…]
 .disclose       → TODO el detalle normativo, plegado
 .faq            → las preguntas de la primera llamada
-CTA
+.note           → la nota de alcance, con la fecha de revisión
+.next-pages     → las páginas hermanas
+CTA             → siempre lo último
 ```
+
+La fecha de revisión aparece dos veces, en la nota de alcance y en `<p class="meta">` bajo
+las migas: si la cambias, cambia las dos.
 
 **El detalle técnico va siempre plegado.** La primera versión de estas páginas tenía
 hasta 36 pantallas de scroll en móvil y 24 minutos de lectura: explicaba estupendamente
@@ -107,7 +137,7 @@ que los buscadores lo indexan igual.
 
 Si añades material técnico nuevo, va **dentro de un `<details>`**, no suelto en la página.
 La norma es la prueba, no el mensaje.
-- **Avisos.** Tres tonos y ninguno más: `.note` es informativo (crema), `.risk` es
+- **Avisos.** Tres tonos y ninguno más: `.note` es informativo (blanco con barra de acento), `.risk` es
   advertencia (rojo propio, porque el naranja de Avanta se confunde con una alerta) y
   `.datum` es dato o contexto (azul).
 - **`.has-pagenav`.** Va en el `<html>` de las páginas que llevan subnavegación, para que
@@ -152,15 +182,26 @@ primeros son bloqueantes**: sin ellos, todo el trabajo de contenido no convierte
        tanto, hasta un `mailto:` provisional sería mejor que lo que hay.
        - Correo y teléfono aparecen como «alta en curso» en `index.html`. Al ponerlos,
          convertirlos en enlaces `mailto:` y `tel:`.
-       - Para activar el formulario hay un comentario HTML justo encima con los cuatro
-         pasos: endpoint en `action`, `method="post"`, quitar los `disabled` y borrar el
-         párrafo `.form__notice`.
+       - Para activar el formulario hay un comentario HTML justo encima con los cinco
+         pasos: endpoint en `action`, `method="post"`, quitar los `disabled` de campos y
+         botón, borrar el párrafo `.form__notice` y, por último, quitar la clase
+         `form--pending` del `<form>` y el `disabled` del `<fieldset class="form__fields">`.
+         Mientras `form--pending` siga puesta, los campos se ven fundidos y el botón con
+         trazo discontinuo.
 2. [ ] **Dominio propio.** Mientras la web viva en `maximilianomoreno-lopez.github.io` y
        el correo anunciado sea de otro dominio, un comprador corporativo no la pasa a su
        junta. Además todo el SEO se está construyendo sobre una URL que no es tuya.
-3. [ ] **CIF, domicilio social y datos registrales.** Están como `[pendiente]` en el pie de
-       todas las páginas y en las dos legales. Sin CIF una empresa no te puede dar de alta
-       como proveedor y una ONG no te puede imputar como gasto elegible de una subvención.
+3. [~] **CIF, domicilio social y datos registrales.**
+       - [x] CIF B93929636 y domicilio (Avda. Guerrita, 14, puerta 1 · 14004 Córdoba,
+             según la tarjeta de NIF de la AEAT) publicados en el pie completo de las
+             páginas, en el texto de las dos legales y en el JSON-LD.
+       - [ ] Datos de inscripción en el Registro Mercantil: siguen como `[pendiente]` en
+             las dos páginas legales.
+       - [ ] Confirmar con la escritura si la sociedad es unipersonal: la web dice
+             «S.L.U.» y la tarjeta de NIF dice «SL».
+
+       Sin CIF una empresa no te puede dar de alta como proveedor y una ONG no te puede
+       imputar como gasto elegible de una subvención.
 4. [ ] **Nombre, apellidos y foto de quien dirige el despacho**, con la universidad del
        doctorado y el número de colegiado si lo hay. La web promete «hablas con quien hace
        el trabajo» y es justo lo único que no dice. Hoy el hueco lo ocupa un marcador en

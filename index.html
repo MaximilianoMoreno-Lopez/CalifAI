@@ -39,12 +39,15 @@
     "@id": "https://maximilianomoreno-lopez.github.io/CalifAI/#organizacion",
     "name": "CALIFAI",
     "legalName": "CALIFAI CONSULTING, S.L.U.",
+    "taxID": "B93929636",
     "url": "https://maximilianomoreno-lopez.github.io/CalifAI/",
     "logo": "https://maximilianomoreno-lopez.github.io/CalifAI/assets/logo-califai.svg",
     "image": "https://maximilianomoreno-lopez.github.io/CalifAI/assets/og-image.png",
     "description": "Grupo de consultoría con sede en Córdoba. Asesoría fiscal, contable y laboral para empresas, autónomos y entidades sin ánimo de lucro; proyectos europeos Erasmus+ y Cuerpo Europeo de Solidaridad; automatización e inteligencia artificial; reporting de sostenibilidad.",
     "address": {
       "@type": "PostalAddress",
+      "streetAddress": "Avenida Guerrita, 14, puerta 1",
+      "postalCode": "14004",
       "addressLocality": "Córdoba",
       "addressRegion": "Andalucía",
       "addressCountry": "ES"
@@ -99,15 +102,16 @@
   <header class="site-header" id="top">
     <div class="container nav">
       <a class="nav__logo" href="#top" aria-label="CALIFAI, inicio">
-        <img src="assets/logo-califai.svg" alt="CALIFAI" width="780" height="240" />
+        <img src="assets/logo-califai-compact.svg" alt="CALIFAI" width="650" height="128" />
       </a>
       <button class="nav__toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Menú">
         <span></span><span></span><span></span>
       </button>
       <nav class="nav__menu" id="nav-menu" aria-label="Navegación principal">
-        <a href="#marcas">Marcas</a>
-        <a href="avanta.html">Asesoría</a>
-        <a href="#porque">Por qué nosotros</a>
+        <a href="avanta.html">Avanta</a>
+        <a href="seneca.html">Séneca</a>
+        <a href="axioma.html">Axioma</a>
+        <a href="olea.html">Olea</a>
         <a href="#honorarios">Honorarios</a>
         <a class="btn btn--small" href="#contacto">Contacto</a>
       </nav>
@@ -129,22 +133,36 @@
             </a>
             <a class="btn btn--ghost" href="avanta.html">Ver la asesoría</a>
           </div>
-          <p class="hero__note">Un caso que vemos a menudo: una asociación que se va a constituir, que necesita llevar la contabilidad con el plan de las entidades sin fines lucrativos y que quiere presentar un Erasmus+ y justificarlo después sin sustos. Eso suele acabar repartido entre cuatro proveedores; con nosotros lo lleva el mismo equipo de principio a fin.</p>
+          <p class="hero__note"><strong class="hero__note-lead">Un caso que vemos a menudo:</strong> una asociación que se va a constituir, que necesita llevar la contabilidad con el plan de las entidades sin fines lucrativos y que quiere presentar un Erasmus+ y justificarlo después sin sustos. Eso suele acabar repartido entre cuatro proveedores; con nosotros lo lleva el mismo equipo de principio a fin.</p>
         </div>
-        <div class="hero__art">
-          <img src="assets/califai_ai_destacada.svg" alt="" aria-hidden="true" width="600" height="520" fetchpriority="high" />
-          <span class="hero__badge">CALIF·AI, raíz cordobesa más IA</span>
-        </div>
+        <figure class="hero__art">
+          <!-- Arco de herradura de la Mezquita con el abanico del sol del logo.
+               Lo genera director/gen.js del rediseño; si se retoca, regenerarlo allí. -->
+          <svg class="arch" viewBox="0 0 440 560" aria-hidden="true" focusable="false">
+            <rect class="arch__alfiz" x="18" y="18" width="404" height="524" rx="3"/>
+            <path class="arch__win" d="M95.3 540V293.6A140 140 0 1 1 344.7 293.6V540Z"/>
+            <path class="arch__v1" d="M56.1 313.5A184 184 0 0 1 42 276.6L84.6 265.5A140 140 0 0 0 95.3 293.6ZM36.2 237.6A184 184 0 0 1 38.8 198.2L82.1 205.8A140 140 0 0 0 80.1 235.8ZM49.7 160.3A184 184 0 0 1 68.5 125.6L104.7 150.5A140 140 0 0 0 90.4 177ZM94.3 95.7A184 184 0 0 1 125.8 71.9L148.3 109.7A140 140 0 0 0 124.3 127.8ZM161.7 55.5A184 184 0 0 1 200.3 47.1L205 90.8A140 140 0 0 0 175.6 97.2ZM239.7 47.1A184 184 0 0 1 278.3 55.5L264.4 97.2A140 140 0 0 0 235 90.8ZM314.2 71.9A184 184 0 0 1 345.7 95.7L315.7 127.8A140 140 0 0 0 291.7 109.7ZM371.5 125.6A184 184 0 0 1 390.3 160.3L349.6 177A140 140 0 0 0 335.3 150.5ZM401.2 198.2A184 184 0 0 1 403.8 237.6L359.9 235.8A140 140 0 0 0 357.9 205.8ZM398 276.6A184 184 0 0 1 383.9 313.5L344.7 293.6A140 140 0 0 0 355.4 265.5Z"/>
+            <path class="arch__v2" d="M42 276.6A184 184 0 0 1 36.2 237.6L80.1 235.8A140 140 0 0 0 84.6 265.5ZM38.8 198.2A184 184 0 0 1 49.7 160.3L90.4 177A140 140 0 0 0 82.1 205.8ZM68.5 125.6A184 184 0 0 1 94.3 95.7L124.3 127.8A140 140 0 0 0 104.7 150.5ZM125.8 71.9A184 184 0 0 1 161.7 55.5L175.6 97.2A140 140 0 0 0 148.3 109.7ZM200.3 47.1A184 184 0 0 1 239.7 47.1L235 90.8A140 140 0 0 0 205 90.8ZM278.3 55.5A184 184 0 0 1 314.2 71.9L291.7 109.7A140 140 0 0 0 264.4 97.2ZM345.7 95.7A184 184 0 0 1 371.5 125.6L335.3 150.5A140 140 0 0 0 315.7 127.8ZM390.3 160.3A184 184 0 0 1 401.2 198.2L357.9 205.8A140 140 0 0 0 349.6 177ZM403.8 237.6A184 184 0 0 1 398 276.6L355.4 265.5A140 140 0 0 0 359.9 235.8Z"/>
+            <path class="arch__line" d="M95.3 540V293.6A140 140 0 1 1 344.7 293.6V540M56.1 540V313.5A184 184 0 1 1 383.9 313.5V540"/>
+            <g class="arch__sun"><rect x="213.5" y="388" width="13" height="80" rx="6.5" transform="rotate(-80 220 478)"/><rect x="213.5" y="388" width="13" height="80" rx="6.5" transform="rotate(-60 220 478)"/><rect x="213.5" y="388" width="13" height="80" rx="6.5" transform="rotate(-40 220 478)"/><rect x="213.5" y="388" width="13" height="80" rx="6.5" transform="rotate(-20 220 478)"/><rect x="213.5" y="388" width="13" height="80" rx="6.5" transform="rotate(0 220 478)"/><rect x="213.5" y="388" width="13" height="80" rx="6.5" transform="rotate(20 220 478)"/><rect x="213.5" y="388" width="13" height="80" rx="6.5" transform="rotate(40 220 478)"/><rect x="213.5" y="388" width="13" height="80" rx="6.5" transform="rotate(60 220 478)"/><rect x="213.5" y="388" width="13" height="80" rx="6.5" transform="rotate(80 220 478)"/><rect x="140" y="472" width="160" height="14" rx="7"/></g>
+            <g class="arch__dots"><circle cx="196" cy="512" r="5" fill="#C9912B"/><circle cx="212" cy="512" r="5" fill="#2647C4"/><circle cx="228" cy="512" r="5" fill="#7A5AF8"/><circle cx="244" cy="512" r="5" fill="#1F9D63"/></g>
+            <path class="arch__ground" d="M18 540H422"/>
+          </svg>
+          <figcaption>
+            <span class="hero__badge">CALIF·AI, raíz cordobesa más IA</span>
+            <span class="hero__colophon"><span class="hero__colophon-line">CALIFAI CONSULTING, S.L.U.</span><span class="hero__colophon-sep"> · </span><span class="hero__colophon-line">CIF&nbsp;<span class="tnum">B93929636</span>&nbsp;· Córdoba</span></span>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
     <!-- ===== Trust strip ===== -->
     <section class="trust" aria-label="Áreas de trabajo del grupo">
       <div class="container trust__inner">
-        <span class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15h6"/></svg> Fiscal, contable y laboral</span>
-        <span class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></svg> Erasmus+ y Cuerpo Europeo de Solidaridad</span>
-        <span class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg> Automatización e IA a medida</span>
-        <span class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg> Huella de carbono y ESG</span>
+        <span class="trust__item" data-c="avanta"><span class="trust__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15h6"/></svg></span> Fiscal, contable y laboral</span>
+        <span class="trust__item" data-c="seneca"><span class="trust__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></svg></span> Erasmus+ y Cuerpo Europeo de Solidaridad</span>
+        <span class="trust__item" data-c="axioma"><span class="trust__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></span> Automatización e IA a medida</span>
+        <span class="trust__item" data-c="olea"><span class="trust__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg></span> Huella de carbono y ESG</span>
       </div>
     </section>
 
@@ -204,38 +222,35 @@
     <!-- ===== Por qué CALIFAI (dark) ===== -->
     <section id="porque" class="section section--dark">
       <div class="container porque">
-        <div class="porque__media" aria-hidden="true">
-          <img src="assets/califai_plata_medianoche.svg" alt="" loading="lazy" width="600" height="520" />
-        </div>
         <div class="porque__content">
           <span class="eyebrow eyebrow--light">Por qué nosotros</span>
           <h2 class="section__title section__title--light">Conocemos bien el terreno de nuestros clientes.</h2>
-          <ul class="features">
-            <li>
-              <span class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
-              <div><h3>Conocemos el tercer sector por dentro</h3><p>Estatutos, asambleas, libros de actas, rendición de cuentas, régimen de la Ley 49/2002 y justificación de subvenciones. Lo tratamos como una especialidad propia, porque las reglas son distintas a las de una empresa.</p></div>
-            </li>
-            <li>
-              <span class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></svg></span>
-              <div><h3>Sabemos cómo se contabiliza un Erasmus+</h3><p>Costes unitarios frente a costes reales, <em>organisational support</em>, apoyo a la organización de envío en el Cuerpo Europeo de Solidaridad, qué justificante hay que tener de cada participante y qué mira una auditoría de la Agencia Nacional.</p></div>
-            </li>
-            <li>
-              <span class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></span>
-              <div><h3>Formación de economista</h3><p>Doctor en economía, con base de ingeniería industrial y especialización en economía ambiental. Se nota al leer una convocatoria, al montar un modelo de costes o al defender un expediente ante la Administración.</p></div>
-            </li>
-            <li>
-              <span class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
-              <div><h3>Hablas con quien hace el trabajo</h3><p>Somos pocos y no tenemos departamento comercial. Quien te atiende en la primera llamada es quien lleva tu expediente, y es también quien te contesta cuando tienes una duda.</p></div>
-            </li>
-          </ul>
         </div>
+        <ul class="features">
+          <li>
+            <span class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <div><h3>Conocemos el tercer sector por dentro</h3><p>Estatutos, asambleas, libros de actas, rendición de cuentas, régimen de la Ley 49/2002 y justificación de subvenciones. Lo tratamos como una especialidad propia, porque las reglas son distintas a las de una empresa.</p></div>
+          </li>
+          <li>
+            <span class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></svg></span>
+            <div><h3>Sabemos cómo se contabiliza un Erasmus+</h3><p>Costes unitarios frente a costes reales, <em>organisational support</em>, apoyo a la organización de envío en el Cuerpo Europeo de Solidaridad, qué justificante hay que tener de cada participante y qué mira una auditoría de la Agencia Nacional.</p></div>
+          </li>
+          <li>
+            <span class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></span>
+            <div><h3>Formación de economista</h3><p>Doctor en economía, con base de ingeniería industrial y especialización en economía ambiental. Se nota al leer una convocatoria, al montar un modelo de costes o al defender un expediente ante la Administración.</p></div>
+          </li>
+          <li>
+            <span class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+            <div><h3>Hablas con quien hace el trabajo</h3><p>Somos pocos y no tenemos departamento comercial. Quien te atiende en la primera llamada es quien lleva tu expediente, y es también quien te contesta cuando tienes una duda.</p></div>
+          </li>
+        </ul>
       </div>
     </section>
 
     <!-- ===== Honorarios ===== -->
     <section id="honorarios" class="section section--cream">
       <div class="container">
-        <header class="section__head reveal">
+        <header class="section__head section__head--split reveal">
           <span class="eyebrow">Honorarios</span>
           <h2 class="section__title">Cómo cobramos.</h2>
           <p class="section__lead">Trabajamos de tres maneras, según el tipo de encargo. Aquí tienes cómo funciona cada una.</p>
@@ -280,23 +295,32 @@
           </div>
         </div>
 
-        <div class="note reveal">
-          <span class="note__label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> Un aviso sobre el cobro a éxito</span>
-          <p>En muchas convocatorias públicas los honorarios a éxito <strong>no son gasto subvencionable</strong>, y bastantes entidades del tercer sector lo tienen además vetado en su normativa interna. Lo comprobamos antes de hacerte una propuesta y, si es tu caso, trabajamos a precio cerrado para que puedas imputar nuestros honorarios sin problemas.</p>
-        </div>
+        <div class="notes">
+          <div class="note reveal">
+            <span class="note__label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> Un aviso sobre el cobro a éxito</span>
+            <p>En muchas convocatorias públicas los honorarios a éxito <strong>no son gasto subvencionable</strong>, y bastantes entidades del tercer sector lo tienen además vetado en su normativa interna. Lo comprobamos antes de hacerte una propuesta y, si es tu caso, trabajamos a precio cerrado para que puedas imputar nuestros honorarios sin problemas.</p>
+          </div>
 
-        <div class="note reveal">
-          <span class="note__label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg> Por qué no hay una tarifa publicada</span>
-          <p>La cuota cambia mucho de un cliente a otro según su volumen, y un «desde X euros» diría poco de lo que vas a pagar tú. Lo más práctico es que nos envíes tus últimos impuestos y, si ya tienes asesoría, una factura suya donde se vea qué incluye. Con eso <strong>te damos una cifra en la primera llamada</strong>. Si podemos igualar lo que pagas ahora, lo igualamos y te explicamos qué añadiríamos; si no podemos, te lo diremos igualmente.</p>
+          <div class="note reveal">
+            <span class="note__label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg> Por qué no hay una tarifa publicada</span>
+            <p>La cuota cambia mucho de un cliente a otro según su volumen, y un «desde X euros» diría poco de lo que vas a pagar tú. Lo más práctico es que nos envíes tus últimos impuestos y, si ya tienes asesoría, una factura suya donde se vea qué incluye. Con eso <strong>te damos una cifra en la primera llamada</strong>. Si podemos igualar lo que pagas ahora, lo igualamos y te explicamos qué añadiríamos; si no podemos, te lo diremos igualmente.</p>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ===== Nosotros ===== -->
-    <section id="nosotros" class="section section--cream">
+    <section id="nosotros" class="section">
       <div class="container nosotros">
         <div class="nosotros__photo" aria-hidden="true">
-          <div class="photo-placeholder"><img src="assets/califai_icono_metalico.svg" alt="" width="400" height="400" loading="lazy" decoding="async" /></div>
+          <!-- Marco en arco a la espera del retrato. Cuando exista, la <svg> se
+               sustituye por <img src="…" alt="[nombre de la persona]"> y el arco
+               recorta la foto (ver .photo-placeholder img en styles.css). -->
+          <div class="photo-placeholder">
+            <svg class="sun" viewBox="70 70 300 125" aria-hidden="true" focusable="false">
+              <g class="arch__sun"><rect x="213.5" y="88" width="13" height="80" rx="6.5" transform="rotate(-80 220 178)"/><rect x="213.5" y="88" width="13" height="80" rx="6.5" transform="rotate(-60 220 178)"/><rect x="213.5" y="88" width="13" height="80" rx="6.5" transform="rotate(-40 220 178)"/><rect x="213.5" y="88" width="13" height="80" rx="6.5" transform="rotate(-20 220 178)"/><rect x="213.5" y="88" width="13" height="80" rx="6.5" transform="rotate(0 220 178)"/><rect x="213.5" y="88" width="13" height="80" rx="6.5" transform="rotate(20 220 178)"/><rect x="213.5" y="88" width="13" height="80" rx="6.5" transform="rotate(40 220 178)"/><rect x="213.5" y="88" width="13" height="80" rx="6.5" transform="rotate(60 220 178)"/><rect x="213.5" y="88" width="13" height="80" rx="6.5" transform="rotate(80 220 178)"/><rect x="140" y="172" width="160" height="14" rx="7"/></g>
+            </svg>
+          </div>
         </div>
         <div class="nosotros__content reveal">
           <span class="eyebrow">Sobre nosotros</span>
@@ -316,8 +340,8 @@
           <h2 class="section__title section__title--light">Cuéntanos qué tienes encima de la mesa.</h2>
           <p class="contacto__lead">La primera revisión es gratuita. Nos sirve para ver si podemos ayudarte y desde qué parte del grupo. Si lo que necesitas no es lo nuestro, te lo diremos en esa misma llamada.</p>
           <ul class="contacto__list">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg> hola@califai.es <span class="placeholder">(alta en curso)</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Teléfono <span class="placeholder">(alta en curso)</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg> hola@califai.es <span class="chip">(alta en curso)</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Teléfono <span class="chip">(alta en curso)</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg> Córdoba, Andalucía. Trabajamos en toda España.</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Respondemos en 24 h laborables.</li>
           </ul>
@@ -328,35 +352,39 @@
             1. poner el endpoint en action (Formspree, Getform o similar),
             2. cambiar method a "post",
             3. quitar el atributo disabled de los campos y del botón,
-            4. borrar el párrafo .form__notice.
+            4. borrar el párrafo .form__notice,
+            5. quitar la clase form--pending del <form> y el atributo disabled
+               del <fieldset class="form__fields">.
         -->
-        <form class="form" action="" method="post">
-          <p class="form__notice">El buzón está en alta. Mientras tanto el formulario no envía nada y ningún dato sale de tu navegador.</p>
-          <div class="form__row">
-            <label for="nombre">Nombre y entidad</label>
-            <input type="text" id="nombre" name="nombre" autocomplete="organization" required disabled />
-          </div>
-          <div class="form__row">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" autocomplete="email" required disabled />
-          </div>
-          <div class="form__row">
-            <label for="interes">¿Qué necesitas?</label>
-            <select id="interes" name="interes" disabled>
-              <option>Asesoría fiscal, contable o laboral (Avanta)</option>
-              <option>Constituir una asociación, federación o fundación</option>
-              <option>Revisión de compliance de mi entidad</option>
-              <option>Justificación de un Erasmus+ o del CES</option>
-              <option>Presentar un proyecto europeo (Séneca)</option>
-              <option>Automatizar procesos o aplicar IA (Axioma)</option>
-              <option>Huella de carbono o informe ESG (Olea)</option>
-              <option>No lo tengo claro, prefiero que me lo digáis</option>
-            </select>
-          </div>
-          <div class="form__row">
-            <label for="mensaje">Cuéntanos el caso</label>
-            <textarea id="mensaje" name="mensaje" rows="4" required disabled></textarea>
-          </div>
+        <form class="form form--pending" action="" method="post">
+          <p class="form__notice" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg> El buzón está en alta. Mientras tanto el formulario no envía nada y ningún dato sale de tu navegador.</p>
+          <fieldset class="form__fields" disabled>
+            <div class="form__row">
+              <label for="nombre">Nombre y entidad</label>
+              <input type="text" id="nombre" name="nombre" autocomplete="organization" required disabled />
+            </div>
+            <div class="form__row">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" autocomplete="email" required disabled />
+            </div>
+            <div class="form__row">
+              <label for="interes">¿Qué necesitas?</label>
+              <select id="interes" name="interes" disabled>
+                <option>Asesoría fiscal, contable o laboral (Avanta)</option>
+                <option>Constituir una asociación, federación o fundación</option>
+                <option>Revisión de compliance de mi entidad</option>
+                <option>Justificación de un Erasmus+ o del CES</option>
+                <option>Presentar un proyecto europeo (Séneca)</option>
+                <option>Automatizar procesos o aplicar IA (Axioma)</option>
+                <option>Huella de carbono o informe ESG (Olea)</option>
+                <option>No lo tengo claro, prefiero que me lo digáis</option>
+              </select>
+            </div>
+            <div class="form__row">
+              <label for="mensaje">Cuéntanos el caso</label>
+              <textarea id="mensaje" name="mensaje" rows="4" required disabled></textarea>
+            </div>
+          </fieldset>
           <label class="form__check">
             <input type="checkbox" name="privacidad" required disabled />
             <span>He leído y acepto la <a href="privacidad.html">Política de privacidad</a>.</span>
@@ -372,15 +400,18 @@
   <footer class="site-footer">
     <div class="container footer">
       <div class="footer__brand">
-        <img src="assets/logo-califai-light.svg" alt="CALIFAI" width="780" height="240" />
+        <img src="assets/logo-califai-light-compact.svg" alt="CALIFAI" width="650" height="128" />
         <p>Grupo de consultoría con sede en Córdoba: asesoría fiscal, contable y laboral, proyectos europeos, automatización con inteligencia artificial y sostenibilidad.</p>
       </div>
       <div class="footer__col">
         <h3>Marcas</h3>
         <ul>
-          <li><a href="avanta.html">Avanta, asesoría</a></li>
-          <li><a href="avanta-tercer-sector.html">— Tercer sector</a></li>
-          <li><a href="avanta-erasmus.html">— Fondos Erasmus+ y CES</a></li>
+          <li><a href="avanta.html">Avanta, asesoría</a>
+            <ul class="footer__sub">
+              <li><a href="avanta-tercer-sector.html">Tercer sector</a></li>
+              <li><a href="avanta-erasmus.html">Fondos Erasmus+ y CES</a></li>
+            </ul>
+          </li>
           <li><a href="seneca.html">Séneca, proyectos europeos</a></li>
           <li><a href="axioma.html">Axioma, IA y automatización</a></li>
           <li><a href="olea.html">Olea, sostenibilidad y ESG</a></li>
@@ -389,7 +420,7 @@
       <div class="footer__col footer__legal">
         <h3>CALIFAI Consulting</h3>
         <p><strong>CALIFAI CONSULTING, S.L.U.</strong></p>
-        <p>CIF <span class="placeholder">[pendiente]</span><br>Córdoba, Andalucía</p>
+        <p>CIF <span class="tnum">B93929636</span><br>Avda. Guerrita, 14, puerta 1 · 14004 Córdoba</p>
         <ul>
           <li><a href="aviso-legal.html">Aviso legal</a></li>
           <li><a href="privacidad.html">Política de privacidad</a></li>
