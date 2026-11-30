@@ -215,7 +215,7 @@ p { margin: 0 0 1rem; text-wrap: pretty; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
   font-family: var(--font-body); font-weight: 600; font-size: 1rem;
-  min-height: 48px; padding: .75rem 1.5rem; border-radius: 999px; border: 1.5px solid transparent;
+  min-height: 48px; padding: .75rem 1.5rem; border-radius: var(--radius-xs); /* esquina recta de despacho, no píldora de app */ border: 1.5px solid transparent;
   text-decoration: none; cursor: pointer; white-space: nowrap;
   transition: transform .2s var(--ease), background-color .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);
 }
@@ -369,50 +369,60 @@ main { counter-reset: sec; }
 .section__lead { font-size: var(--fs-lead); line-height: 1.45; color: var(--gray); max-width: 58ch; }
 .section--dark .section__lead { color: var(--on-dark-2); }
 
-/* ---------- Hero ---------- */
-/* Papel con grano y un único lavado de oro arriba a la derecha, detrás del arco.
-   Sin fundidos ni halo azul: el hero cierra con un filete, como las bandas.
-   El navy sobre el lavado sigue en 10,69:1. */
+/* ---------- Barra superior ----------
+   La franja fina con domicilio y CIF que lleva cualquier despacho serio. No es
+   pegajosa: se va al hacer scroll y la cabecera queda sola arriba.
+   on-dark-1 sobre medianoche: 14,57:1. */
+.topbar { background: var(--midnight-1); color: var(--on-dark-1); font-size: var(--fs-xs); }
+.topbar__inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 38px; }
+.topbar__item { margin: 0; display: inline-flex; align-items: center; gap: .45rem; line-height: 1.3; font-variant-numeric: lining-nums tabular-nums; }
+.topbar__item svg { width: 15px; height: 15px; color: var(--gold); flex: none; }
+@media (max-width: 640px) { .topbar__item--legal { display: none; } .topbar__inner { justify-content: center; } }
+
+/* ---------- Hero ----------
+   Banda navy de borde a borde, como los héroes de marca: es lo primero que se ve
+   y tiene que leerse como un despacho, no como una revista. Texto blanco
+   (sobre #141F63, 15,6:1), acento en oro (11,6:1), arco solo en trazo con el
+   sol del logo al pie. En escritorio ocupa la primera pantalla junto con la
+   franja de capacidades. */
 .hero {
-  position: relative; overflow: hidden; padding: clamp(var(--sp-7), 8vw, var(--sp-9)) 0;
-  background: radial-gradient(640px 380px at 82% 8%, rgba(246,198,28,.14), transparent 65%), var(--grain), var(--paper);
-  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden; color: #fff;
+  padding: clamp(var(--sp-7), 7vw, var(--sp-8)) 0;
+  background: var(--grain-light), linear-gradient(160deg, #1B2A8E 0%, #141F63 55%, #0E1747 100%);
+  border-bottom: 3px solid var(--gold);
 }
-.hero__inner { position: relative; display: grid; grid-template-columns: 1.4fr .6fr; gap: 4rem; align-items: center; }
-/* Rótulo llano, sin la píldora de antes: el punto de oro basta como señal */
-.hero__eyebrow { display: inline-flex; align-items: center; gap: .55rem; color: var(--accent-ink); font-size: var(--fs-2xs); margin-bottom: var(--sp-4); }
-.hero__eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(246,198,28,.25); }
-/* Fraunces a 440 con el corte óptico de cartel (opsz 144): a este tamaño el
-   600 de antes se veía pastoso */
-.hero__title { font-size: var(--fs-display); line-height: 1.03; letter-spacing: -.014em; font-weight: 440; font-variation-settings: "opsz" 144; color: var(--navy); max-width: 17ch; }
-/* La doble raya del contable bajo el único acento del sitio. El texto sigue en
-   navy (11,39:1 sobre papel): el oro solo subraya, nunca es texto. */
-.hero__title .accent {
-  color: var(--navy);
-  text-decoration: underline double var(--gold);
-  text-decoration-thickness: .045em; text-underline-offset: .13em; text-decoration-skip-ink: auto;
+@media (min-width: 861px) {
+  /* 38 de la barra + 76 de la cabecera + ~66 de la franja de capacidades */
+  /* El contenedor se estira a todo el alto: el texto se centra dentro de la
+     rejilla y el arco baja hasta apoyarse en el filete de oro. */
+  .hero { min-height: clamp(520px, calc(100svh - 180px), 760px); display: flex; align-items: stretch; padding-block: var(--sp-7); }
+  .hero > .container { display: grid; }
+  .hero > .container { width: min(100% - 2.5rem, var(--maxw)); }
 }
-.hero__subtitle { font-size: var(--fs-lead); line-height: 1.45; color: var(--gray); max-width: var(--measure-lead); margin-top: .4rem; text-wrap: pretty; }
-.hero__actions { display: flex; flex-wrap: wrap; gap: 1rem; margin: var(--sp-5) 0 var(--sp-4); }
-/* El caso típico va en una ficha aparte, no como cita con barra: es un ejemplo,
-   no una advertencia, y así no se confunde con los avisos .note */
-.hero__note {
-  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 1.1rem 1.35rem; max-width: 56ch; margin: 0;
-  font-size: var(--fs-sm); line-height: 1.6; color: var(--gray);
+.hero__inner { position: relative; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 3rem; align-items: center; }
+.hero__eyebrow { display: inline-flex; align-items: center; gap: .55rem; color: var(--on-dark-1); font-size: var(--fs-2xs); margin-bottom: var(--sp-4); }
+.hero__eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(246,198,28,.22); }
+/* Fraunces a 560 con corte óptico intermedio: firme y sobrio. El 440 de cartel
+   que había antes quedaba fino, de revista. */
+.hero__title { font-size: clamp(2.25rem, 1.45rem + 2.7vw, 3.75rem); line-height: 1.07; letter-spacing: -.018em; font-weight: 560; font-variation-settings: "opsz" 72; color: #fff; max-width: 21ch; }
+.hero__title .accent { color: var(--gold); }
+.hero__subtitle { font-size: var(--fs-lead); line-height: 1.5; color: var(--on-dark-1); max-width: var(--measure-lead); margin-top: .6rem; text-wrap: pretty; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: var(--sp-5); }
+.hero .btn--primary { background: var(--gold); border-color: var(--gold); color: var(--midnight-1); }
+.hero .btn--primary:hover { background: #FFD84D; border-color: #FFD84D; }
+.hero :focus-visible { outline-color: #FFFFFF; box-shadow: 0 0 0 6px rgba(10,16,32,.85); }
+.hero__art { position: relative; margin: 0; align-self: stretch; display: flex; align-items: flex-end; justify-content: flex-end; }
+.hero__art .arch { max-width: 380px; margin: 0 0 calc(-1 * var(--sp-7)) auto; }
+
+/* El caso típico, que antes iba en el hero: ahora cierra la sección de marcas,
+   justo donde se explica que un solo equipo lleva las cuatro cosas. */
+.case-note {
+  max-width: 68ch; margin: var(--sp-6) auto 0; padding: 1.4rem 1.6rem;
+  background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-sm);
+  box-shadow: inset 3px 0 0 var(--gold);
+  font-size: var(--fs-sm); line-height: 1.65; color: var(--gray);
 }
-.hero__note-lead { display: block; font: 600 1rem/1.35 var(--font-head); color: var(--navy); margin-bottom: .2rem; }
-.hero__art { position: relative; margin: 0; }
-/* Pie del arco: el lema y el colofón con los datos de la sociedad, a la vista */
-.hero__art figcaption { text-align: center; margin-top: .9rem; }
-.hero__badge { display: block; font-size: var(--fs-sm); font-weight: 500; line-height: 1.4; color: var(--navy); }
-/* El colofón va siempre en dos líneas fijas (razón social / CIF y ciudad): en la
-   columna del arco no cabe en una, y partido por el navegador dejaba el
-   separador «·» colgando al final de la primera línea. */
-.hero__colophon { display: block; margin-top: .2rem; font-size: var(--fs-xs); line-height: 1.5; color: var(--gray); font-variant-numeric: lining-nums tabular-nums; }
-.hero__colophon-line { display: block; }
-/* El «·» entre las dos líneas solo se ve sin CSS (lectores de texto, copia) */
-.hero__colophon-sep { display: none; }
+.case-note__lead { display: block; font: 600 1.0625rem/1.35 var(--font-head); color: var(--navy); margin-bottom: .3rem; }
 
 /* ---------- Arco ----------
    Arco de herradura de la Mezquita con dovelas alternas en oro y terracota
@@ -715,6 +725,9 @@ main { counter-reset: sec; }
 .arch--outline .arch__alfiz, .arch--outline .arch__line, .arch--outline .arch__ground,
 .arch--outline .arch__v1, .arch--outline .arch__v2 { stroke: rgba(255,255,255,.2); stroke-width: 1.25; opacity: 1; }
 .arch--outline .arch__sun, .arch--outline .arch__dots { display: none; }
+/* En la portada el arco en trazo conserva el sol del logo, en oro liso */
+.arch--outline.arch--sun .arch__sun { display: block; fill: var(--gold); stroke: none; }
+.hero .arch--outline .arch__alfiz { display: none; }
 /* El antetítulo es un <p>, así que necesita ganar a «.brandhero p» de abajo:
    antes heredaba el cuerpo de entradilla y salía a 20 px en vez de rótulo. */
 .brandhero .brandhero__kicker {
@@ -729,7 +742,7 @@ main { counter-reset: sec; }
 }
 .brandhero__kicker a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.45); }
 .brandhero__kicker a:hover { border-color: #fff; }
-.brandhero h1 { font-size: var(--fs-brand-h1); font-weight: 440; font-variation-settings: "opsz" 144; line-height: 1.03; letter-spacing: -.014em; color: #fff; max-width: 18ch; }
+.brandhero h1 { font-size: var(--fs-brand-h1); font-weight: 560; font-variation-settings: "opsz" 72; line-height: 1.06; letter-spacing: -.018em; color: #fff; max-width: 18ch; }
 /* El «+» de «Erasmus+»: en el corte de cartel (opsz 144) Fraunces lo dibuja como
    una crucecita de pelo que parecía un fallo. En el corte de texto y algo más
    de peso llega al grosor de las letras de al lado. */
@@ -1358,11 +1371,10 @@ p.note > .note__label, p.risk > .risk__label, p.datum > .datum__label { display:
   /* En una columna el arco se va y queda solo su pie, como colofón del hero,
      alineado a la izquierda con el texto. El aire lo pone el propio pie. */
   .hero__inner { gap: 0; }
-  .hero__art .arch { display: none; }
+  .hero__art { display: none; }
   /* A 36 px la doble raya quedaba casi pegada a la entradilla, y el corte de
      cartel (opsz 144) dejaba los perfiles finos demasiado finos */
-  .hero__title { margin-bottom: 1.25rem; font-variation-settings: "opsz" 72; }
-  .hero__art figcaption { text-align: left; border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 1.5rem; }
+  .hero__title { margin-bottom: 1rem; }
   /* El retrato va después del texto y más pequeño. Mientras sea solo el marco
      con el sol, a 160 px: más grande, un arco vacío de 300 px de alto parecía
      una imagen que no había cargado. Con la foto real vuelve a 240 px. */

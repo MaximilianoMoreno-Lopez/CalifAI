@@ -94,6 +94,13 @@ son obvias. Lo que conviene saber antes de tocarlo:
   y ninguna sombra en reposo. La sombra y el borde de acento al pasar el ratón son solo
   para tarjetas que son un enlace entero (`.brand-card`, `.next-pages a`). Nada se eleva
   al pasar por encima; solo los botones suben 1 px.
+- **Primera pantalla de despacho.** Todas las páginas llevan arriba una `.topbar` medianoche
+  con el domicilio y la razón social con el CIF (en móvil, solo el domicilio). El hero de la
+  portada es una banda navy de borde a borde, como los de marca: titular blanco en Fraunces
+  560 con el acento en oro, arco solo en trazo con el sol del logo y filete de oro debajo. En
+  escritorio ocupa la primera pantalla junto con la franja de capacidades. Los botones
+  tienen esquina recta de 6 px, no forma de píldora. El caso típico («Un caso que vemos a
+  menudo») cierra la sección de marcas (`.case-note`).
 - **Hero de marca.** Las seis páginas de marca usan la misma plantilla: `.brandhero__text`
   con antetítulo, h1, entradilla, botones y datos, y `.brandhero__art` con el arco de la
   Mezquita en trazo (`.arch--outline`) y el sello de la marca. El arco solo aparece desde
