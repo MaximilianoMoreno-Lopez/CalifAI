@@ -35,8 +35,8 @@ completo.
 ## Estructura
 
 ```
-index.html                  Portada. Secciones ancladas: hero, franja de capacidades,
-                            marcas, por qué nosotros, honorarios, proceso, nosotros
+index.html                  Portada. Secciones ancladas: hero (con el índice de las
+                            cuatro áreas), marcas, por qué nosotros, honorarios, proceso, nosotros
                             y contacto.
 avanta.html                 Avanta, la asesoría. Perfiles de cliente, servicios en
                             detalle, calendario del año, oferta de igualar precio,
@@ -96,9 +96,11 @@ son obvias. Lo que conviene saber antes de tocarlo:
   al pasar por encima; solo los botones suben 1 px.
 - **Primera pantalla de despacho.** Todas las páginas llevan arriba una `.topbar` medianoche
   con el domicilio y la razón social con el CIF (en móvil, solo el domicilio). El hero de la
-  portada es una banda navy de borde a borde, como los de marca: titular blanco en Fraunces
-  560 con el acento en oro, arco solo en trazo con el sol del logo y filete de oro debajo. En
-  escritorio ocupa la primera pantalla junto con la franja de capacidades. Los botones
+  portada va sobre papel: a la izquierda, el titular navy en Fraunces 580 con los botones;
+  a la derecha, `.index-card`, una carpeta navy con filete de oro que hace de índice de las
+  cuatro áreas (número en oro, nombre, capacidad y enlace; al pasar asoma el hilo del color
+  de la marca) y acaba en «Consultar honorarios». Sin ilustración: el arco en el hero
+  restaba seriedad. En escritorio cabe entero en 1366 × 768. Los botones
   tienen esquina recta de 6 px, no forma de píldora. El caso típico («Un caso que vemos a
   menudo») cierra la sección de marcas (`.case-note`).
 - **Hero de marca.** Las seis páginas de marca usan la misma plantilla: `.brandhero__text`
@@ -212,11 +214,11 @@ primeros son bloqueantes**: sin ellos, todo el trabajo de contenido no convierte
 
        Sin CIF una empresa no te puede dar de alta como proveedor y una ONG no te puede
        imputar como gasto elegible de una subvención.
-4. [ ] **Nombre, apellidos y foto de quien dirige el despacho**, con la universidad del
-       doctorado y el número de colegiado si lo hay. La web promete «hablas con quien hace
-       el trabajo» y es justo lo único que no dice. Hoy el hueco lo ocupa un marcador en
-       `index.html`, y resulta paradójico que la URL revele el apellido mientras el texto
-       lo esconde.
+4. [ ] **Foto del despacho o del equipo** para el marco en arco de «Sobre nosotros».
+       Decidido (30 nov 2026): la portada no lleva la biografía de quien dirige (doctorado,
+       ingeniería, etc.); «Sobre nosotros» y «Mirada de economista» hablan del despacho en
+       general. Si algún día se quiere poner nombre y trayectoria, que lo pida el propio
+       despacho.
 
 Después, por orden de impacto:
 
