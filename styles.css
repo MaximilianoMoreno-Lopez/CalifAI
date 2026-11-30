@@ -80,6 +80,10 @@
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .07 0 0 0 0 .08 0 0 0 0 .12 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --grain-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
+  /* Celosía andalusí (estrella de ocho puntas en trama de 64 px), en trazo navy.
+     Solo de fondo en el hero de la portada, a un 6 % y sin texto encima. */
+  --lattice: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='none' stroke='%231B2A8E' stroke-width='1'%3E%3Crect x='18' y='18' width='28' height='28'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)'/%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3Cpath d='M0 32h12.2M51.8 32H64M32 0v12.2M32 51.8V64M0 0l12 12M64 0 52 12M0 64l12-12M64 64 52 52'/%3E%3C/g%3E%3C/svg%3E");
+
   /* Glifo de los antetítulos: el abanico del sol del logo, en miniatura */
   --eyebrow-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M8 8.4V2.2M8 8.4 4.5 3.1M8 8.4l3.5-5.3M8 8.4 1.9 5.7M8 8.4l6.1-2.7M1.5 9.2h13' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
 
@@ -396,6 +400,16 @@ main { counter-reset: sec; }
   .hero { min-height: clamp(540px, calc(100svh - 114px), 720px); display: flex; align-items: center; }
   .hero > .container { width: min(100% - 2.5rem, var(--maxw)); }
 }
+/* La celosía ocupa la mitad derecha, detrás de la carpeta, y se funde hacia el
+   texto y hacia el borde para que no se lea como papel pintado */
+.hero::before {
+  content: ""; position: absolute; inset: 0 0 0 42%; pointer-events: none;
+  background: var(--lattice) 0 0 / 64px 64px; opacity: .06;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 35%, #000 80%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 35%, #000 80%, transparent);
+}
+@media (max-width: 860px) { .hero::before { display: none; } }
+.hero__inner { z-index: 1; }
 .hero__inner { position: relative; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: clamp(2.5rem, 5vw, 5rem); align-items: center; }
 .hero__eyebrow {
   display: flex; align-items: center; gap: .85rem; margin: 0 0 var(--sp-4);

@@ -99,8 +99,8 @@ son obvias. Lo que conviene saber antes de tocarlo:
   portada va sobre papel: a la izquierda, el titular navy en Fraunces 580 con los botones;
   a la derecha, `.index-card`, una carpeta navy con filete de oro que hace de índice de las
   cuatro áreas (número en oro, nombre, capacidad y enlace; al pasar asoma el hilo del color
-  de la marca) y acaba en «Consultar honorarios». Sin ilustración: el arco en el hero
-  restaba seriedad. En escritorio cabe entero en 1366 × 768. Los botones
+  de la marca) y acaba en «Consultar honorarios». Detrás, una celosía andalusí en
+  trazo navy al 6 % (`--lattice`) que se funde hacia el texto; en móvil no sale. En escritorio cabe entero en 1366 × 768. Los botones
   tienen esquina recta de 6 px, no forma de píldora. El caso típico («Un caso que vemos a
   menudo») cierra la sección de marcas (`.case-note`).
 - **Hero de marca.** Las seis páginas de marca usan la misma plantilla: `.brandhero__text`
